@@ -11,6 +11,7 @@ import { BladderDiary } from './BladderDiary';
 import { OabQuiz } from './OabQuiz';
 import { UrgeTimer } from './UrgeTimer';
 import { BladderSchedule } from './BladderSchedule';
+import { PostpartumWeeks } from './PostpartumWeeks';
 
 const page = (ref: string, fallback: string) => resolve(ref)?.path ?? fallback;
 const letter = (slug: string) => (getArticle(slug) ? `/letters/${slug}` : undefined);
@@ -49,6 +50,9 @@ export function Tool({ id }: { id: string }) {
   }
   if (id === 'exercise-sheet') return <ExerciseSheet />;
   if (id === 'bladder-diary') return <BladderDiary />;
+  if (id === 'weeks-postpartum-calculator') {
+    return <PostpartumWeeks links={{ classes: page('classes/pelvic-floor-101', '/resources/classes'), letter: letter('pelvic-floor-exercises-pregnancy'), plan: resolve('tools/kegel-plan-by-age')?.path }} />;
+  }
   if (id === 'bladder-training-schedule') {
     return <BladderSchedule links={{ urge: resolve('tools/urge-wave-timer')?.path, diary: resolve('tools/bladder-diary')?.path, leaks: page('classes/bladder-leaks', '/resources/classes') }} />;
   }

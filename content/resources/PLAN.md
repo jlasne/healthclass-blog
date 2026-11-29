@@ -154,7 +154,7 @@ gives way to the store link on every page. Report it.
 
 ### After birth
 
-- [ ] 029 · `tools/weeks-postpartum-calculator` · postpartum calculator by week
+- [x] 029 · `tools/weeks-postpartum-calculator` · postpartum calculator by week
 - [ ] 030 · `made-for-you/postpartum` · pelvic floor postpartum
 - [ ] 031 · `made-for-you/after-a-c-section` · pelvic floor after c section
 - [ ] 032 · `made-for-you/after-twins` · pelvic floor after twins
