@@ -83,7 +83,7 @@ export default function Page() {
           </ul>
 
           <h2 id="newsletter">Class Notes, the newsletter</h2>
-          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the page you joined from and the date. If you join in the app, or when you sign up for the live Q&amp;A, we store your email in our database at Convex and pass it to MailCheap. We use your email to send the letters, twice a week, and the reminder before each Live with Dr. Kivlin, and nothing else. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
+          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the page you joined from and the date. If you join in the app, or when you sign up for the live Q&amp;A, we store your email in our database at Convex and pass it to MailCheap. We use your email only to send the letters twice a week and the reminder before each Live with Dr. Kivlin. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
 
           <h2 id="qa">The live Q&amp;A with Dr. Kivlin</h2>
           <p>To sign in, you type the email you added in the app. Our server checks it against our list of paid members and, if it matches, emails you a one-time link through Resend. The answer on the page is the same for every email, so the page never shows whether someone has a plan. We store a scrambled form (a hash) of each link and sign-in key, never the key itself.</p>
