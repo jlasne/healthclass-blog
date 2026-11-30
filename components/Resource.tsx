@@ -38,7 +38,7 @@ export function ResourceRows({ items, showFamily = false }: { items: Resource[];
   );
 }
 
-// the 4 families, as the home page's doors
+// the resource families, as the home page's doors
 export function FamilyDoors({ current }: { current?: FamilyId }) {
   const ids = FAMILY_IDS.filter((f) => f !== current);
   return (
