@@ -48,10 +48,11 @@ export function Cta({ fine, className }: { fine?: string; className?: string }) 
   );
 }
 
-// Dr. Kivlin's headshot: round, with a thin plum ring
+// Dr. Kivlin's headshot: round, with a thin plum ring. The size is set inline so the global img { height: auto }
+// cannot stretch a portrait photo (bio.webp is 960x1152) into an oval: object-fit crops it inside a true circle.
 export function Face({ size = 56, src = '/media/dana/avatar.webp', className }: { size?: number; src?: string; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={className ? `${s.face} ${className}` : s.face} src={src} alt="Dr. Kivlin" width={size} height={size} />
+    <img className={className ? `${s.face} ${className}` : s.face} src={src} alt="Dr. Kivlin" width={size} height={size} style={{ width: size, height: size }} />
   );
 }

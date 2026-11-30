@@ -17,4 +17,4 @@
 .fine { margin: 10px 0 0; font: 500 14px/1.45 var(--sans); color: var(--muted); }
 
 /* Dr. Kivlin's round headshot with a thin plum ring */
-.face { display: block; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--plum); }
+.face { display: block; flex: none; aspect-ratio: 1; max-width: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--plum); }
