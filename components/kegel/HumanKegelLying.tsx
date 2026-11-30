@@ -43,7 +43,7 @@ function css(cls: string, phases: CuePhase[]) {
     const a = at, b = at + p.s;
     words[i].push(i === 0 ? '0%{opacity:1}' : `0%,${pc(a)}%{opacity:0}`, `${pc(i === 0 ? 0 : a + fade)}%,${pc(b - fade)}%{opacity:1}`, i === phases.length - 1 ? '100%{opacity:1}' : `${pc(b)}%,100%{opacity:0}`);
     // the arrow: in with the lift, gone before the let-go
-    if (p.to === 'up') arrow.push(`${pc(a)}%{opacity:0;transform:translateY(2px)}`, `${pc(a + Math.min(0.6, p.s / 3))}%{opacity:1;transform:translateY(0)}`, `${pc(b - fade * 2)}%{opacity:1;transform:translateY(-1.5px)}`, `${pc(b)}%{opacity:0;transform:translateY(-1.5px)}`);
+    if (p.to === 'up') arrow.push(`${pc(a)}%{opacity:0;transform:translateY(1.5px)}`, `${pc(a + Math.min(0.6, p.s / 3))}%{opacity:1;transform:translateY(0)}`, `${pc(b - fade * 2)}%{opacity:1;transform:translateY(-1px)}`, `${pc(b)}%{opacity:0;transform:translateY(-1px)}`);
     prev = p.to;
     at = b;
   });
@@ -127,10 +127,10 @@ export function HumanKegelLying({ id, phases }: { id: string; phases: CuePhase[]
         <path {...fine} d="M267.6 72.4C270.2 69.6 273.4 68.2 276.6 68.2M313.4 112.6C308.6 113 304 115 301.2 118.4M306.6 120C307.8 119 309.4 119 310.4 119.8M334.4 122.4C335.4 123.6 335.8 125 335.6 126.4" />
 
         {/* her body: white, then her top in rose tint (neckline to hem), the chest and the flat belly at rest */}
-        <path fill={WHITE} d="M80 97.8C83 99.2 86 100 89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140 93.4 141 95 142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.4 96.2L199.4 128L66 128Z" />
-        <path transform={off} fill={TOP} d="M89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140 93.4 141 95 142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 196.4 96C197.8 106 198.8 117 199.2 126.6L87.6 126.6C86 118 86.4 108 89 100.2Z" />
-        <path {...line} d="M89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140 93.4 141 95 142.6 96.2" />
-        <path {...line} d="M142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.6 96.2" />
+        <path fill={WHITE} d="M80 97.8C83 99.2 86 100 89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140.4 93.6 141.8 95.4 144 95.6C148.6 95.8 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.4 96.2L199.4 128L66 128Z" />
+        <path transform={off} fill={TOP} d="M89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140.4 93.6 141.8 95.4 144 95.6C148.6 95.8 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 196.4 96C197.8 106 198.8 117 199.2 126.6L87.6 126.6C86 118 86.4 108 89 100.2Z" />
+        {/* the chest, the soft dip under it, the flat belly: one stroke */}
+        <path {...line} d="M89 100.2C96 98.4 102 94.6 108 91.6C114 88.6 120 85.8 126 85.2C132 84.8 136.6 87.6 139 91.4C140.4 93.6 141.8 95.4 144 95.6C148.6 95.8 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.6 96.2" />
         <path {...fine} d="M88.8 100.6C86.4 108 86 118 87.6 127.4M196.6 96.4C198 106 198.8 117 199.2 127.4" />
         {/* the pen's second pass on her chest, a hair off */}
         <path {...fine} strokeWidth={0.8} opacity={0.5} d="M110 93.4C116 90.4 121 88 126.4 87.4" />
@@ -148,15 +148,18 @@ export function HumanKegelLying({ id, phases }: { id: string; phases: CuePhase[]
         <path {...line} d="M97.2 103.8C106 104.2 116 106.6 126 110.4C134 113.4 141 116.2 147.6 117.4C150 117.8 152 117.2 154.4 116.8C162 115.8 170 116.4 178 118C183 119 187.6 119.8 191.6 120" />
         <path {...line} d="M94.8 116.4C97.2 122 101 126 106 127.8" />
         <path {...fine} d="M117 107.6C115 113.6 114.6 120.6 115.6 127.4" />
-        {/* the elbow, the second pass on the forearm */}
-        <path {...fine} d="M147.4 120.6C149 121.8 151 122.2 152.8 121.6" />
+        {/* the second pass on the forearm */}
         <path {...fine} strokeWidth={0.8} opacity={0.5} d="M130 114C138 117 145 119 150 119.4M158 118.4C166 117.8 174 118.6 182 120.2" />
 
-        {/* her near hand, palm down on the mat by her hip, the fingers toward her feet. The thumb is on the far side */}
-        <path fill={WHITE} d="M191 120C195.4 119.6 199.6 119.4 203.6 119.8C207.6 120.4 211.4 122 214.6 124C216.8 125.4 218.6 126.6 218.2 127.6C217.6 128.4 215 128.4 212 128.2L192 128.2Z" />
-        <path {...line} d="M191 120C195.4 119.6 199.6 119.4 203.6 119.8C207.6 120.4 211.4 122 214.6 124C216.8 125.4 218.6 126.6 218.2 127.6C217.6 128.4 215 128.4 212 128.2" />
-        {/* the wrist bone, 2 knuckles, the line between 2 fingers */}
-        <path {...fine} d="M193.6 120.4C194.4 121.4 194.6 122.6 194.2 123.6M200.6 119.8C201.2 120.8 202.2 121.2 203.2 121M206 120.8C206.6 121.8 207.6 122.2 208.6 122M203.6 123.6C206.6 124.8 209.4 126.4 211.2 128.2" />
+        {/* her near hand, palm down on the mat by her hip, the fingers toward her feet. Palm down with the arm by her side, the
+            thumb is on the far side, out of sight: what shows is the wrist dipping in, the back of the hand, the little finger
+            in front and the next fingertip reaching past it */}
+        <path fill={WHITE} d="M190 120C192 120.2 193.4 120.8 194.6 121.2C196.4 120.4 198.8 119.6 201.4 119.3C203.8 119 206.2 119.2 208 119.9C209.2 120.4 210.3 121 211.3 121.6C214.4 122 217 123.4 218.6 125.4C219.6 126.6 219.6 127.9 218.4 128.2L190 128.3Z" />
+        <path {...line} d="M190.4 120C192 120.2 193.4 120.8 194.6 121.2C196.4 120.4 198.8 119.6 201.4 119.3C203.8 119 206.2 119.2 208 119.9C211 121 213.4 123 214.8 125.2C215.6 126.6 215.4 127.9 214.2 128.2" />
+        <path {...line} d="M211.3 121.6C214.4 122 217 123.4 218.6 125.4C219.6 126.6 219.6 127.9 218.4 128.2" />
+        {/* the wrist crease, 2 knuckles, the pen's second pass on the back of the hand */}
+        <path {...fine} d="M195 121.6C194.6 122.8 194.7 124 195.2 125M203.2 119.6C203.8 120.4 205 120.7 206 120.5M207.6 120.4C208.2 121.2 209.2 121.6 210.2 121.5" />
+        <path {...fine} strokeWidth={0.8} opacity={0.5} d="M197 121.4C200 120.4 203.4 120.2 206.4 120.8" />
 
         {/* her head, face up and resting level: the chin a little toward her chest. The forehead, the nose, the lips, the chin */}
         <path fill={WHITE} d="M66.8 90.4L70.2 91.4C70.4 94.4 73.6 96.6 78.6 98.2C82.4 99.4 85.6 100 89.2 100.2L89 128L60 128C52 121 47.6 115 46 111.6L52 100Z" />
@@ -173,8 +176,8 @@ export function HumanKegelLying({ id, phases }: { id: string; phases: CuePhase[]
 
         {/* the arrow: the lift */}
         <g className="hk-arrow" aria-hidden="true">
-          <path {...line} stroke="var(--rose-ink)" strokeWidth={1.4} d="M211.4 105C210.6 103 210.6 100.6 211.6 98.4" />
-          <path {...line} stroke="var(--rose-ink)" strokeWidth={1.4} d="M208.6 101C209.6 99.8 210.6 99 211.8 98.2C212.8 99 213.8 100 214.6 101.2" />
+          <path {...line} stroke="var(--rose-ink)" strokeWidth={1.4} d="M216.2 104.4C215.4 102.6 215.4 100.6 216.4 98.8" />
+          <path {...line} stroke="var(--rose-ink)" strokeWidth={1.4} d="M213.6 101.4C214.6 100.2 215.4 99.4 216.6 98.6C217.6 99.4 218.6 100.4 219.4 101.6" />
         </g>
       </svg>
     </div>
