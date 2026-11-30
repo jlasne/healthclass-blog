@@ -45,8 +45,10 @@ export type Issue = {
 function parseSources(block: string): IssueSource[] {
   return block.split('\n').map((l) => /^(\d+)\.\s+(.*)$/.exec(l.trim())).filter((m): m is RegExpExecArray => Boolean(m)).map((m) => {
     // "Author. [Title](url). Journal, 2020." -> text "Author. Title. Journal, 2020." and the url
-    const lm = /\[(.+?)\]\((.+?)\)/.exec(m[2]);
-    return { n: Number(m[1]), text: m[2].replace(/\[(.+?)\]\((.+?)\)/, '$1'), url: lm?.[2] };
+    // the url may hold brackets of its own (ajog.org/article/S0002-9378(22)00837-7): it ends at the ")" before ". ", ", " or the end
+    const LINK = /\[(.+?)\]\((\S+?)\)(?=[.,]?(?:\s|$))/;
+    const lm = LINK.exec(m[2]);
+    return { n: Number(m[1]), text: m[2].replace(LINK, '$1'), url: lm?.[2] };
   });
 }
 
