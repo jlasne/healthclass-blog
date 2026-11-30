@@ -63,6 +63,46 @@ last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages 
 listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
 gives way to "Get the app" and the store link on every page. Report it.
 
+## Kegel exercises: 1 day in 3
+
+This starts the day `/resources/kegel-exercises` is live on `main`, with its first 3 pages (lying down, the bridge,
+belly breathing). From then on, 1 daily page out of 3 is a new Kegel exercise, until every line of "The planned Kegel
+exercises" below is ticked. Then the routine goes back to the list alone.
+
+- **Which day.** Read the last 2 commits on `main` named `Resources: <title>` (`git log --oneline -n 30 origin/main`).
+  If neither added a page in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line
+  of the planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
+- **Format.** Same format as the 3 first pages: copy the front matter and the sections of
+  `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
+  count, 3 mistakes and their fix, when to stop, keep going). The steps, counts and cue come from the app's classes
+  (`www/js/content-pf101.js` and `www/js/content-leaks.js` in jlasne/healthclass), credited to the class.
+- **Figure.** The cat in the position (`cat:`, a pose from `lib/cats.json`) with the cue loop: the existing cue
+  component. Leave out `figure:` until a drawn person exists for that exercise and the founders have seen it. Today
+  only belly breathing has one (`figure: human-breathing`).
+- **One page per search.** A move that already has a page (`classes/slow-holds`, `classes/quick-flicks`) gets no second
+  page: link it from the hub. When a Kegel page answers a search of "The list", tick that line too, with
+  "(done in `kegel-exercises/<slug>`)". The day the section goes live, do this for 072, 078 and 092, answered by the
+  first 3 pages.
+- **Checks and publish:** steps 2 and 4 to 7, as for any page. Commit `Resources: <title>`, and tick the line here.
+
+### The planned Kegel exercises
+
+From the moves in the app's classes. Check each search on the day (step 2) and keep the page if people search it.
+
+- [x] `kegel-exercises/kegels-lying-down` · kegel exercises lying down
+- [x] `kegel-exercises/bridge-with-a-kegel` · glute bridge with a kegel
+- [x] `kegel-exercises/belly-breathing` · pelvic floor breathing exercise
+- [ ] `kegel-exercises/kegels-sitting` · kegel exercises sitting (also answers 093)
+- [ ] `kegel-exercises/kegels-standing` · kegel exercises standing (also answers 094)
+- [ ] `kegel-exercises/the-knack` · the knack pelvic floor (the squeeze before a cough, a sneeze or a lift)
+- [ ] `kegel-exercises/360-breathing` · 360 breathing pelvic floor (also answers 071)
+- [ ] `kegel-exercises/ball-squeeze` · pelvic floor exercise with a ball between the knees (also answers 079)
+- [ ] `kegel-exercises/bridge-with-a-ball` · bridge with a ball between the knees
+- [ ] `kegel-exercises/clamshell` · clamshell exercise for the pelvic floor
+- [ ] `kegel-exercises/dead-bug` · dead bug exercise for the pelvic floor
+- [ ] `kegel-exercises/bird-dog` · bird dog exercise (the class calls it Superman)
+- [ ] `kegel-exercises/plank-on-your-knees` · plank on your knees for the pelvic floor
+
 ## The rules (the review)
 
 - **Education only.** Teach, never diagnose or treat. No page promises a cure. A tool's result says "This is not a

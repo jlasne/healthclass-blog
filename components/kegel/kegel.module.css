@@ -18,6 +18,12 @@
 .rows > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -.5px 0 var(--hair); }
 .rows dt { font: 600 14px/1.4 var(--sans); color: var(--plum); }
 .rows dd { margin: 0; font: 400 16px/1.4 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+/* a drawn person lies wide: she takes the full width, the count goes under her */
+.figWide { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.figWide .figArt { width: min(600px, 100%); justify-self: center; }
+.figWide .cue { width: min(360px, 100%); margin-top: 4px; }
+.figWide .cue .svg { width: min(190px, 56%); margin: 0 auto; }
+.figWide .figFacts { margin-top: 20px; }
 @media (max-width: 720px) {
   .fig { grid-template-columns: 1fr; gap: 4px; margin-top: 20px; }
   .figArt > img { width: min(260px, 82%); }
@@ -37,6 +43,7 @@
 .bar path { stroke: var(--plum); stroke-width: 4.2; }
 .bar .pass { stroke-width: 1.4; opacity: .55; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin: 0; padding: 0; list-style: none; font: 500 14px/1.4 var(--sans); color: var(--muted-dk); font-variant-numeric: tabular-nums lining-nums; }
+.caption { margin: 2px 0 0; font: 500 14px/1.4 var(--sans); color: var(--muted-dk); }
 .legend li + li::before { content: "\2192"; margin: 0 8px; color: var(--plum); }
 @media (prefers-reduced-motion: reduce) {
   .words { display: none; }

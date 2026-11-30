@@ -3,7 +3,8 @@
 // the word for each phase shows above it ("Squeeze 3 s", "Let go 3 s"). Pure CSS: each loop gets its own keyframes,
 // built from the page's counts, and they only run under prefers-reduced-motion: no-preference. Under reduced motion
 // the bar rests and the words stay in the line under it. Timing from the app's player: a squeeze reaches the top in
-// 0.6 s, a let-go settles in 1.2 s, a breath moves the whole phase long.
+// 0.6 s, a let-go settles in 1.2 s, a breath moves the whole phase long. With a drawn person above it (belly breathing),
+// the person carries the words: the loop then shows only the bar and a caption under it.
 import type { CuePhase } from '@/lib/resources';
 import s from './kegel.module.css';
 
@@ -39,17 +40,19 @@ function keyframes(id: string, phases: CuePhase[]) {
   return `@media (prefers-reduced-motion:no-preference){${css.join('')}}`;
 }
 
-export function CueLoop({ id, phases }: { id: string; phases: CuePhase[] }) {
+export function CueLoop({ id, phases, words = true, caption }: { id: string; phases: CuePhase[]; words?: boolean; caption?: string }) {
   const cls = `kq-${id.replace(/[^a-z0-9-]/gi, '')}`;
   const said = phases.map((p, i) => `${i ? p.word.toLowerCase() : p.word} ${p.s} ${p.s === 1 ? 'second' : 'seconds'}`).join(' then ');
   return (
     <div className={`${s.cue} ${cls}`}>
       <style dangerouslySetInnerHTML={{ __html: keyframes(cls, phases) }} />
-      <div className={s.words} aria-hidden="true">
-        {phases.map((p, i) => (
-          <span key={i} data-w={i} className={s.word}>{p.word} <b>{p.s} s</b></span>
-        ))}
-      </div>
+      {words && (
+        <div className={s.words} aria-hidden="true">
+          {phases.map((p, i) => (
+            <span key={i} data-w={i} className={s.word}>{p.word} <b>{p.s} s</b></span>
+          ))}
+        </div>
+      )}
       <svg className={s.svg} viewBox="0 0 320 92" role="img" aria-label={`${said}. On repeat.`}>
         {/* the resting line, faint, so the lift reads against it */}
         <path className={s.ghost} d="M26 38C96 75 222 77 294 37" />
@@ -59,11 +62,15 @@ export function CueLoop({ id, phases }: { id: string; phases: CuePhase[] }) {
           <path className={s.pass} d="M70 57C122 72 196 73 250 58" />
         </g>
       </svg>
-      <ol className={s.legend} aria-label="One rep">
-        {phases.map((p, i) => (
-          <li key={i}>{p.word} {p.s} s</li>
-        ))}
-      </ol>
+      {caption ? (
+        <p className={s.caption}>{caption}</p>
+      ) : (
+        <ol className={s.legend} aria-label="One rep">
+          {phases.map((p, i) => (
+            <li key={i}>{p.word} {p.s} s</li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

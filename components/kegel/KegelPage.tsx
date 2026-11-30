@@ -72,7 +72,8 @@ export function KegelPage({ r }: { r: Resource }) {
         </div>
       </div>
 
-      <LettersCard title={r.cta.title} />
+      {/* a page whose figure is a drawn person keeps its cat here, by the free letters */}
+      <LettersCard title={r.cta.title} pose={r.figure ? r.cat : undefined} />
     </article>
   );
 }
