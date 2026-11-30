@@ -91,7 +91,7 @@ for (const p of pages) {
   if (fam === 'kegel-exercises') {
     need('position'); need('cue'); need('counts'); need('line');
     // a drawn person in place of the cat: only the figures that exist in components/kegel/
-    if (data.figure && !['human-breathing'].includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: human-breathing)`);
+    if (data.figure && !['human-breathing', 'human-bridge'].includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: human-breathing, human-bridge)`);
     for (const c of data.cue ?? []) if (!c.word || !(c.s > 0) || !['up', 'down', 'rest'].includes(c.to)) fails.push(`${file}: each cue phase needs a word, seconds (s) and to: up, down or rest`);
   }
   if (fam === 'made-for-you') { need('goal'); need('fit'); if (data.fit && !known.has(data.fit)) warns.push(`${file}: fit ${data.fit} is not written yet`); }

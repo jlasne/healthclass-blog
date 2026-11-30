@@ -5,15 +5,22 @@ import { Cat } from '@/components/Cat';
 import type { Resource } from '@/lib/resources';
 import { CueLoop } from './CueLoop';
 import { HumanBreathing } from './HumanBreathing';
+import { HumanBridge } from './HumanBridge';
 import s from './kegel.module.css';
 
+// under a drawn person, one line on what the smile bar is
+const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
+  'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
+  'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
+};
+
 export function ExerciseFigure({ r }: { r: Resource }) {
-  const human = r.figure === 'human-breathing' && !!r.cue?.length;
+  const human = !!r.figure && !!r.cue?.length;
   return (
     <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
       <div className={s.figArt}>
-        {human ? <HumanBreathing id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
-        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? 'Your pelvic floor drops a little as your belly rises.' : undefined} /> : null}
+        {human ? (r.figure === 'human-bridge' ? <HumanBridge id={r.slug} phases={r.cue!} /> : <HumanBreathing id={r.slug} phases={r.cue!} />) : <Cat pose={r.cat} width={300} priority />}
+        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? CAPTION[r.figure!] : undefined} /> : null}
       </div>
       <div className={s.figFacts}>
         <h2 id="fig-t" className={s.k}>The exercise</h2>
