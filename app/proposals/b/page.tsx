@@ -60,7 +60,7 @@ export default function ProposalB() {
           {kit.map((t) => (
             <li key={t.slug}>
               <a href={t.href}>
-                <span className={s.toolName}>{t.name} <HandArrow seed={t.name.length} /></span>
+                <span className={s.toolName}>{t.name.split(' ').slice(0, -1).join(' ')} <span className={s.keep}>{t.name.split(' ').pop()}<HandArrow seed={t.name.length} /></span></span>
                 <span className={s.toolLine}>{t.line}</span>
               </a>
             </li>

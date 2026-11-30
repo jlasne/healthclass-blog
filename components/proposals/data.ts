@@ -20,17 +20,25 @@ export function letters(): LetterRow[] {
     .map((l) => ({ ...l, dateLabel: fmtDate(l.date, 'short') }));
 }
 
-// the free tools, with short names and one plain line each (written for these pages, from each tool's own page)
+// a tool's name, from its own page: the real title in content/resources, cut at a colon
+// ("Kegel timer: squeeze, let go, repeat" reads "Kegel timer"). B and C both name tools this way.
+export function toolName(slug: string) {
+  const r = getResource('tools', slug);
+  return r ? r.title.split(':')[0].trim() : null;
+}
+
+// the free tools, with one plain line each (written for these pages, from each tool's own page)
 const TOOLS = [
-  { slug: 'kegel-timer', name: 'Kegel timer', line: 'Squeeze while the circle fills. Let go while it empties.' },
-  { slug: 'leak-type-quiz', name: 'Leak type quiz', line: '3 questions about when you leak. Your answer shows on the page.' },
-  { slug: 'kegel-plan-by-age', name: 'Kegel plan by age', line: '2 questions. You get a 12-week plan.' },
-  { slug: 'bladder-diary', name: 'Bladder diary', line: 'Print 3 pages. Write each drink, pee and leak.' },
+  { slug: 'kegel-timer', line: 'Squeeze while the circle fills. Let go while it empties.' },
+  { slug: 'leak-type-quiz', line: '3 questions about when you leak. Your answer shows on the page.' },
+  { slug: 'kegel-plan-by-age', line: '2 questions. You get a 12-week plan.' },
+  { slug: 'bladder-diary', line: 'Print 3 pages. Write each drink, pee and leak.' },
 ];
 export function tools() {
   return TOOLS.map((t) => {
     const r = getResource('tools', t.slug);
-    return r ? { ...t, href: r.path } : null;
+    const name = toolName(t.slug);
+    return r && name ? { ...t, name, href: r.path } : null;
   }).filter((t): t is NonNullable<typeof t> => Boolean(t));
 }
 
