@@ -5,17 +5,32 @@ import { Cat } from '@/components/Cat';
 import type { Resource } from '@/lib/resources';
 import { CueLoop } from './CueLoop';
 import { HumanBreathing } from './HumanBreathing';
+import { HumanBridge } from './HumanBridge';
 import { HumanKegelLying } from './HumanKegelLying';
 import s from './kegel.module.css';
 
+// under a drawn person, one line on what the smile bar is
+const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
+  'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
+  'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
+  'human-kegel-lying': 'Your pelvic floor lifts as you squeeze and drops as you let go.',
+};
+
+// each drawn person, by its front matter `figure`
+const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
+  'human-breathing': HumanBreathing,
+  'human-bridge': HumanBridge,
+  'human-kegel-lying': HumanKegelLying,
+};
+
 export function ExerciseFigure({ r }: { r: Resource }) {
-  const human = (r.figure === 'human-breathing' || r.figure === 'human-kegel-lying') && !!r.cue?.length;
-  const lying = r.figure === 'human-kegel-lying';
+  const human = !!r.figure && !!r.cue?.length;
+  const Fig = FIGURE[r.figure ?? 'human-breathing'];
   return (
     <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
       <div className={s.figArt}>
-        {human ? (lying ? <HumanKegelLying id={r.slug} phases={r.cue!} /> : <HumanBreathing id={r.slug} phases={r.cue!} />) : <Cat pose={r.cat} width={300} priority />}
-        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? (lying ? 'Your pelvic floor lifts as you squeeze and drops as you let go.' : 'Your pelvic floor drops a little as your belly rises.') : undefined} /> : null}
+        {human ? <Fig id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
+        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? CAPTION[r.figure!] : undefined} /> : null}
       </div>
       <div className={s.figFacts}>
         <h2 id="fig-t" className={s.k}>The exercise</h2>
