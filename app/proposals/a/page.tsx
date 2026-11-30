@@ -36,10 +36,7 @@ export default function ProposalA() {
         </div>
         <div className={s.sign}>
           <Face size={52} />
-          <div>
-            <span className={s.name}>Dr. Kivlin</span>
-            <span className={s.who}>Dr. Kivlin, board-certified urologist</span>
-          </div>
+          <span className={s.name}>Dr. Kivlin</span>
         </div>
         <Cta className={s.cta} fine={`Free. ${cadence}.`} />
       </section>
