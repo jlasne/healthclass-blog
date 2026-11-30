@@ -11,7 +11,7 @@ import matter from 'gray-matter';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'content/resources');
-const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you'];
+const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you', 'kegel-exercises'];
 const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer', 'bladder-training-schedule', 'weeks-postpartum-calculator'];
 const TONES = ['rosy', 'plum', 'blush', 'sky'];
 const cats = JSON.parse(fs.readFileSync(path.join(root, 'lib/cats.json'), 'utf8'));
@@ -87,6 +87,13 @@ for (const p of pages) {
   if (fam === 'classes' && data.kind !== 'exercise' && data.kind !== 'tool') { need('weeks'); need('status'); }
   if (fam === 'classes' && data.kind === 'tool') { need('status'); need('facts'); }
   if (fam === 'classes' && data.kind === 'exercise') { need('facts'); if (!/<Try[\s>]/.test(content)) fails.push(`${file}: an exercise page needs a <Try> box`); }
+  // a Kegel exercise: the position, the cue loop (one rep: word, seconds, up | down | rest) and the count
+  if (fam === 'kegel-exercises') {
+    need('position'); need('cue'); need('counts'); need('line');
+    // a drawn person in place of the cat: only the figures that exist in components/kegel/
+    if (data.figure && !['human-breathing'].includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: human-breathing)`);
+    for (const c of data.cue ?? []) if (!c.word || !(c.s > 0) || !['up', 'down', 'rest'].includes(c.to)) fails.push(`${file}: each cue phase needs a word, seconds (s) and to: up, down or rest`);
+  }
   if (fam === 'made-for-you') { need('goal'); need('fit'); if (data.fit && !known.has(data.fit)) warns.push(`${file}: fit ${data.fit} is not written yet`); }
 }
 
