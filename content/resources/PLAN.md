@@ -75,16 +75,17 @@ exercises" below is ticked. Then the routine goes back to the list alone.
   planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
   `--first-parent -m` lists pages in the order they reached `main`, so a merged branch with older commits counts on
   the day of its merge.
+- **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
+  that page's woman today in place of a new Kegel page ("Drawing the woman" below; start from the branch
+  `origin/claude/figure-<slug>` when it exists), and take today's page from "The list" (step 1). Still one new page and
+  one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
+  commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
+  `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new pages, and the
+  report says so once. Adding `figure:` to an old page adds no `.mdx`, so "Which day" ignores it.
 - **Format.** Same format as the 3 first pages: copy the front matter and the sections of
   `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
   count, 3 mistakes and their fix, when to stop, keep going). The steps, counts and cue come from the app's classes
   (`www/js/content-pf101.js` and `www/js/content-leaks.js` in jlasne/healthclass), credited to the class.
-- **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw that page's
-  woman today ("Drawing the woman" below) in place of a new Kegel page, and take today's page from "The list" (step 1).
-  Still one new page and one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the
-  note from its line, and commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1`
-  and report it. At `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new
-  pages, and the report says so once. Adding `figure:` to an old page adds no `.mdx`, so "Which day" ignores it.
 - **Figure.** Every new Kegel page gets its own hand-drawn woman, at the same quality as the 3 that exist (belly
   breathing, lying down, the bridge), before it is published: follow "Drawing the woman" below. Keep `cat:` (a pose
   from `lib/cats.json`) in the front matter too: cards and the share image use it.
