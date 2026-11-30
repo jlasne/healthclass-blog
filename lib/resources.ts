@@ -93,6 +93,18 @@ export type Week = { title: string; line: string };
 // kegel exercises: one phase of the cue loop (the word, its seconds, where the pelvic floor goes: up on a squeeze,
 // down on an in-breath, rest at its resting line)
 export type CuePhase = { word: string; s: number; to: 'up' | 'down' | 'rest' };
+// kegel exercises: the 4 levels, easiest first (the founders' folders, from the difficulty on each NAFC sheet).
+// The hub groups the pages by level in this order; each page shows its level by its title and in "The exercise".
+export type Level = 'easy' | 'moderate' | 'difficult' | 'very-difficult';
+// label: the name people see; short: after the label in "The exercise" ("Easy, for every fitness level");
+// line: under the group's title on the hub, who the level is for
+export const LEVELS: Record<Level, { label: string; short: string; line: string }> = {
+  easy: { label: 'Easy', short: 'for every fitness level', line: 'For every fitness level. Start here.' },
+  moderate: { label: 'Moderate', short: 'once the Easy moves feel easy', line: 'Once the Easy moves feel easy. Your arms and legs move more, and some moves need balance.' },
+  difficult: { label: 'Difficult', short: 'for a steady core', line: 'For a steady core. Your legs leave the floor, or you add a band, light weights or a lunge.' },
+  'very-difficult': { label: 'Very difficult', short: 'once the Difficult moves feel steady', line: 'Once the Difficult moves feel steady. A side plank, or both legs up against a band or a ball.' },
+};
+export const LEVEL_IDS = Object.keys(LEVELS) as Level[];
 export type Resource = {
   family: FamilyId;
   slug: string;
@@ -133,6 +145,7 @@ export type Resource = {
   goal?: string;
   fit?: string;            // the class that fits, as "classes/slug"
   // kegel exercises
+  level?: Level;           // easy | moderate | difficult | very-difficult (LEVELS above)
   position?: string;       // the position, in a few words ("Lying on your back, knees bent")
   line?: string;           // one line for the hub's list
   cue?: CuePhase[];        // one rep of the exercise, looped by the cue animation
@@ -200,6 +213,7 @@ function load(): Resource[] {
         weeks: data.weeks,
         goal: data.goal ? String(data.goal) : undefined,
         fit: data.fit ? String(data.fit) : undefined,
+        level: data.level ? (String(data.level) as Level) : undefined,
         position: data.position ? String(data.position) : undefined,
         line: data.line ? String(data.line) : undefined,
         cue: data.cue,

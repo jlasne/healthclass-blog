@@ -14,6 +14,8 @@ const dir = path.join(root, 'content/resources');
 const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you', 'kegel-exercises'];
 const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer', 'bladder-training-schedule', 'weeks-postpartum-calculator'];
 const TONES = ['rosy', 'plum', 'blush', 'sky'];
+// the 4 levels of a Kegel exercise (LEVELS in lib/resources.ts), easiest first
+const LEVELS = ['easy', 'moderate', 'difficult', 'very-difficult'];
 const cats = JSON.parse(fs.readFileSync(path.join(root, 'lib/cats.json'), 'utf8'));
 // the app facts pages can show as {app.key} (lib/app-facts.ts)
 const facts = new Set([...fs.readFileSync(path.join(root, 'lib/app-facts.ts'), 'utf8').matchAll(/^\s{2}([a-zA-Z]+): /gm)].map((m) => m[1]));
@@ -92,9 +94,10 @@ for (const p of pages) {
   if (fam === 'classes' && data.kind !== 'exercise' && data.kind !== 'tool') { need('weeks'); need('status'); }
   if (fam === 'classes' && data.kind === 'tool') { need('status'); need('facts'); }
   if (fam === 'classes' && data.kind === 'exercise') { need('facts'); if (!/<Try[\s>]/.test(content)) fails.push(`${file}: an exercise page needs a <Try> box`); }
-  // a Kegel exercise: the position, the cue loop (one rep: word, seconds, up | down | rest) and the count
+  // a Kegel exercise: the level, the position, the cue loop (one rep: word, seconds, up | down | rest) and the count
   if (fam === 'kegel-exercises') {
-    need('position'); need('cue'); need('counts'); need('line');
+    need('position'); need('cue'); need('counts'); need('line'); need('level');
+    if (data.level && !LEVELS.includes(data.level)) fails.push(`${file}: level must be one of ${LEVELS.join(', ')} (the page's group in PLAN.md)`);
     // a drawn person in place of the cat: only the figures that exist in components/kegel/
     if (data.figure && !FIGURES.includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: ${FIGURES.join(', ')})`);
     if (data.figure && !CAPTIONS.includes(data.figure)) fails.push(`${file}: figure ${data.figure} has no caption in CAPTION (components/kegel/ExerciseFigure.tsx)`);

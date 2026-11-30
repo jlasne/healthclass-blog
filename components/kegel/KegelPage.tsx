@@ -1,12 +1,12 @@
 // A Kegel exercises page (content/resources/kegel-exercises/<slug>.mdx): the resource template, kept simple for an
-// exercise. The header, the short answer, the exercise at a glance (the cat in the position, the cue loop, the count),
+// exercise. The header (with the level), the short answer, the exercise at a glance (the cat in the position, the cue loop, the count),
 // the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the free letters.
 // No app call to action: the app is not out yet.
 import { Logo } from '@/components/Logo';
 import { Mdx } from '@/components/Mdx';
 import { DoctorNote, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
-import { FAMILIES, type Resource } from '@/lib/resources';
+import { FAMILIES, LEVELS, type Resource } from '@/lib/resources';
 import { ExerciseFigure } from './ExerciseFigure';
 import { LettersCard, NafcCredit } from './LettersCard';
 import s from './kegel.module.css';
@@ -20,6 +20,7 @@ export function KegelPage({ r }: { r: Resource }) {
           <div className="post-hd__top">
             <a className="post-hd__back" href="/resources">Resources</a>
             <a className={s.crumb} href={`/resources/${r.family}`}>{fam.name}</a>
+            {r.level && <a className={s.crumb} href={`/resources/${r.family}#level-${r.level}`}>Level: {LEVELS[r.level].label}</a>}
             <span className="post-hd__meta">Updated <time dateTime={r.updated}>{fmtDate(r.updated)}</time> · {r.minutes} min read</span>
           </div>
           <h1 className="h1">{r.title}</h1>
