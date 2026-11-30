@@ -41,7 +41,7 @@ function keyframes(id: string, phases: CuePhase[]) {
 
 export function CueLoop({ id, phases }: { id: string; phases: CuePhase[] }) {
   const cls = `kq-${id.replace(/[^a-z0-9-]/gi, '')}`;
-  const said = phases.map((p) => `${p.word} ${p.s} ${p.s === 1 ? 'second' : 'seconds'}`).join(', then ');
+  const said = phases.map((p, i) => `${i ? p.word.toLowerCase() : p.word} ${p.s} ${p.s === 1 ? 'second' : 'seconds'}`).join(' then ');
   return (
     <div className={`${s.cue} ${cls}`}>
       <style dangerouslySetInnerHTML={{ __html: keyframes(cls, phases) }} />
@@ -50,7 +50,7 @@ export function CueLoop({ id, phases }: { id: string; phases: CuePhase[] }) {
           <span key={i} data-w={i} className={s.word}>{p.word} <b>{p.s} s</b></span>
         ))}
       </div>
-      <svg className={s.svg} viewBox="0 0 320 92" role="img" aria-label={`${said}, on repeat.`}>
+      <svg className={s.svg} viewBox="0 0 320 92" role="img" aria-label={`${said}. On repeat.`}>
         {/* the resting line, faint, so the lift reads against it */}
         <path className={s.ghost} d="M26 38C96 75 222 77 294 37" />
         <g className={s.bar}>

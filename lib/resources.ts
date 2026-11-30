@@ -78,7 +78,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     h1: 'Kegel exercises, *step by step*.',
     line: 'One exercise per page: the position, the steps and the count. Written from the exercises in the class.',
     seoTitle: 'Kegel exercises for women: step by step, with the counts',
-    description: 'Kegel exercises for women, one per page: lying down, the bridge and belly breathing. The steps, the count, the mistakes to fix and when to stop.',
+    description: 'Kegel exercises for women, one per page. Lying down, the bridge and belly breathing come first. Each has the steps, the count and the fixes.',
     cat: 'lie-back',
     tone: 'rosy',
     icon: 'timer',

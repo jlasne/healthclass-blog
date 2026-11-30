@@ -9,7 +9,7 @@ export function ExerciseFigure({ r }: { r: Resource }) {
   return (
     <section className={s.fig} aria-labelledby="fig-t">
       <div className={s.figArt}>
-        <Cat pose={r.cat} width={300} alt={r.position ? `The class cat, ${r.position.toLowerCase()}` : ''} priority />
+        <Cat pose={r.cat} width={300} priority />
         {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} /> : null}
       </div>
       <div className={s.figFacts}>
