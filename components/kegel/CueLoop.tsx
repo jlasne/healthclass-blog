@@ -53,7 +53,8 @@ export function CueLoop({ id, phases, words = true, caption }: { id: string; pha
           ))}
         </div>
       )}
-      <svg className={s.svg} viewBox="0 0 320 92" role="img" aria-label={`${said}. On repeat.`}>
+      {/* with a drawn person above, her label already says the timing: the bar is then decoration */}
+      <svg className={s.svg} viewBox="0 0 320 92" {...(caption ? { 'aria-hidden': true } : { role: 'img', 'aria-label': `${said}. On repeat.` })}>
         {/* the resting line, faint, so the lift reads against it */}
         <path className={s.ghost} d="M26 38C96 75 222 77 294 37" />
         <g className={s.bar}>
