@@ -69,9 +69,10 @@ This starts the day `/resources/kegel-exercises` is live on `main`, with its fir
 belly breathing). From then on, 1 daily page out of 3 is a new Kegel exercise, until every line of "The planned Kegel
 exercises" below is ticked. Then the routine goes back to the list alone.
 
-- **Which day.** Read the last 2 commits on `main` named `Resources: <title>` (`git log --oneline -n 30 origin/main`).
-  If neither added a page in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line
-  of the planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
+- **Which day.** List the last 2 resource pages added on `main`:
+  `git log origin/main --diff-filter=A --name-only --format= -- content/resources/ | grep '\.mdx$' | head -2`.
+  If neither is in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line of the
+  planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
 - **Format.** Same format as the 3 first pages: copy the front matter and the sections of
   `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
   count, 3 mistakes and their fix, when to stop, keep going). The steps, counts and cue come from the app's classes

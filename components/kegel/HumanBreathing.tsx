@@ -20,8 +20,8 @@ const WHITE = '#FFFFFF';
 // the drawing's units: 354 wide (x 4 to 358). The pen: 1.6 units, as a share of the width for the strokes that scale
 const W = 354;
 const PEN = 1.6;
-// the belly: its 2 ends sit on y 96, its top near y 91.6. At the top of an in-breath it is k times as tall: 5 units up
-const BELLY = { y0: 96, k: 2.14 };
+// the belly: its 2 ends sit on y 96, its top near y 93.4 (a flat belly at rest). At the top of an in-breath it is k times as tall: 5 units up
+const BELLY = { y0: 96, k: 2.92 };
 const RISE = 5;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -136,13 +136,13 @@ export function HumanBreathing({ id, phases }: { id: string; phases: CuePhase[] 
 
         {/* the belly: rises on the in-breath, its 2 ends stay on the line at y 96 */}
         <g className="hb-belly">
-          <path transform={off} fill={TOP} d="M142.4 96C148.6 95.8 152 92.2 160 91.8C168 91.4 177 91.3 184 91.8C190 92.3 193.8 95.4 196.4 96L196.4 101L142.4 101Z" />
-          <path className="hb-pen" {...line} vectorEffect="non-scaling-stroke" d="M142.4 96C148.6 95.8 152 92.2 160 91.8C168 91.4 177 91.3 184 91.8C190 92.3 193.8 95.4 198.6 96.2" />
+          <path transform={off} fill={TOP} d="M142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 196.4 96L196.4 101L142.4 101Z" />
+          <path className="hb-pen" {...line} vectorEffect="non-scaling-stroke" d="M142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.6 96.2" />
         </g>
 
         {/* the hand on her belly (the far hand: its wrist goes behind her belly). Rides up with the belly */}
         <g className="hb-hand">
-          <g transform="translate(0 2)">
+          <g transform="translate(0 3.8)">
           <path fill={WHITE} d="M150.6 91.6C152.6 88.6 155.6 86.6 159.4 85.6C165 84 171 83.6 176 84.2C179.6 84.8 182.6 86 185 87.6C186.4 88.4 187.4 89.2 187.2 90C187 90.8 186 91 185 90.6C184.6 91.6 183.4 91.8 182.4 91.2L169 91.6C168.6 92 167.6 92 167 91.8L156 91.8L152.6 93Z" />
           <path {...line} d="M150.6 91.6C152.6 88.6 155.6 86.6 159.4 85.6C165 84 171 83.6 176 84.2C179.6 84.8 182.6 86 185 87.6C186.4 88.4 187.4 89.2 187.2 90C187 90.8 186 91 185 90.6C184.6 91.6 183.4 91.8 182.4 91.2" />
           <path {...fine} d="M175.6 86.8C179.2 87.2 182.4 88.4 185 89.8M173.6 88.8C177.2 89 180.2 89.8 182.6 91M157.6 89.2C161.4 88.8 165.4 89.2 168.8 90.2C169.8 90.6 169.6 91.6 168.4 91.6" />
