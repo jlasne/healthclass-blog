@@ -259,7 +259,7 @@ From the moves in the app's classes. Check each search on the day (step 2) and k
 ### Breath and core
 
 - [ ] 071 · `classes/360-breathing` · 360 breathing pelvic floor
-- [ ] 072 · `classes/belly-breathing` · diaphragmatic breathing pelvic floor
+- [x] 072 · `classes/belly-breathing` · diaphragmatic breathing pelvic floor (done in `kegel-exercises/belly-breathing`)
 - [ ] 073 · `classes/transverse-abdominis` · transverse abdominis exercises
 - [ ] 074 · `classes/pelvic-floor-101-week-3` · Pelvic Floor 101 week 3 (title from the app)
 - [ ] 075 · `made-for-you/singers` · pelvic floor for singing
@@ -268,7 +268,7 @@ From the moves in the app's classes. Check each search on the day (step 2) and k
 
 ### Strength
 
-- [ ] 078 · `classes/glute-bridge` · pelvic floor and glute exercises
+- [x] 078 · `classes/glute-bridge` · pelvic floor and glute exercises (done in `kegel-exercises/bridge-with-a-kegel`)
 - [ ] 079 · `classes/ball-squeeze-between-knees` · pelvic floor exercise with ball between knees
 - [ ] 080 · `classes/pelvic-floor-101-week-4` · Pelvic Floor 101 week 4 (title from the app)
 - [ ] 081 · `classes/pelvic-floor-101-week-5` · Pelvic Floor 101 week 5 (title from the app)
@@ -288,7 +288,7 @@ From the moves in the app's classes. Check each search on the day (step 2) and k
 
 ### Every position
 
-- [ ] 092 · `classes/pelvic-floor-exercises-lying-down` · pelvic floor exercises lying down
+- [x] 092 · `classes/pelvic-floor-exercises-lying-down` · pelvic floor exercises lying down (done in `kegel-exercises/kegels-lying-down`)
 - [ ] 093 · `classes/pelvic-floor-exercises-sitting` · can you do pelvic floor exercises sitting down
 - [ ] 094 · `classes/pelvic-floor-exercises-standing` · pelvic floor exercises standing
 - [ ] 095 · `classes/pelvic-floor-exercises-with-a-ball` · pelvic floor exercises with ball
