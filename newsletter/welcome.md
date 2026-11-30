@@ -15,7 +15,7 @@ Every Wednesday and Sunday, you get 1 short letter with 3 parts:
 2. **1 exercise.** A 2-minute move to try the same day.
 3. **1 question.** One I hear in clinic, with my answer.
 
-Your first read is ready today: [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor). It takes 3 minutes and shows you where your pelvic floor is.
+The letter [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor) shows where your pelvic floor is. It takes 3 minutes to read.
 
 It's free: 2 emails a week. You can leave in 1 click at the bottom of any letter.
 
