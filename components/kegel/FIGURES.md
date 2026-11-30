@@ -17,6 +17,10 @@ and its description. There is no shared module on purpose: the 3 drawings are ap
 
 ## Which one to copy
 
+Every line of "The planned Kegel exercises" in `content/resources/PLAN.md` ends with "figure:", the file to copy for
+that page. "Once drawn" names a woman from an earlier line (a sitting or standing woman, the first bird dog): copy her
+if she exists by then, else the file after "else". The table below adds what to redraw for the first planned pages.
+
 Start from the closest file, keep everything that does not change (the ink, the head, the face, the hair strands, the
 mat, the words, the arrow, the CSS scaffolding) and redraw only what the new position needs.
 

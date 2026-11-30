@@ -2,7 +2,7 @@
 // as hairline rows. No panel, no disc: the drawings sit on the page like the letters' sketches. A page with a drawn
 // person (front matter `figure`) shows her in place of the cat, wide, with the count under her.
 import { Cat } from '@/components/Cat';
-import type { Resource } from '@/lib/resources';
+import { LEVELS, type Resource } from '@/lib/resources';
 import { CueLoop } from './CueLoop';
 import { HumanBreathing } from './HumanBreathing';
 import { HumanBridge } from './HumanBridge';
@@ -35,6 +35,9 @@ export function ExerciseFigure({ r }: { r: Resource }) {
       <div className={s.figFacts}>
         <h2 id="fig-t" className={s.k}>The exercise</h2>
         <dl className={s.rows}>
+          {r.level && (
+            <div><dt>Level</dt><dd>{LEVELS[r.level].label}, {LEVELS[r.level].short}</dd></div>
+          )}
           {r.position && (
             <div><dt>Position</dt><dd>{r.position}</dd></div>
           )}

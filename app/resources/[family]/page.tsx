@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Cat } from '@/components/Cat';
 import { JsonLd } from '@/components/JsonLd';
 import { Em, FamilyDoors, ResourceRows } from '@/components/Resource';
-import { KegelHub } from '@/components/kegel/KegelHub';
+import { HUB_FAQ, KegelHub } from '@/components/kegel/KegelHub';
 import { FAMILIES, FAMILY_IDS, getResources, isFamily } from '@/lib/resources';
 import { breadcrumbs, graph, meta, orgId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
@@ -39,6 +39,8 @@ export default async function Page({ params }: { params: Promise<{ family: strin
           hasPart: items.map((r) => ({ '@type': 'WebPage', name: r.title, url: absoluteUrl(r.path) })),
         },
         breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: f.name, path: `/resources/${family}` }]),
+        // the Kegel hub's questions (components/kegel/KegelHub.tsx), the same way a resource page sends its FAQ
+        ...(family === 'kegel-exercises' ? [{ '@type': 'FAQPage', '@id': absoluteUrl(`/resources/${family}#faq`), mainEntity: HUB_FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
       )}
     />
   );

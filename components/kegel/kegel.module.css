@@ -80,3 +80,10 @@
 .more { color: var(--muted-dk); }
 .links { margin: 10px 0 0; padding-left: 20px; line-height: 1.7; }
 .links li::marker { color: var(--rose); }
+/* the exercises by level: one group per level, Easy first; the numbers run on across the groups */
+.levels { margin-top: 8px; counter-reset: ex; }
+.levels .list { counter-reset: none; margin-top: 4px; }
+.level { scroll-margin-top: 96px; }
+.hub .level { margin-bottom: 28px; }
+.levelH { margin: 22px 0 0; font: 600 12.5px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+.hub .levelLine { margin: 6px 0 0; line-height: 1.5; color: var(--muted-dk); font: 400 16px/1.5 var(--sans); }
