@@ -1,16 +1,14 @@
-import QRCode from 'qrcode';
 import { Cat } from '@/components/Cat';
+import { HandBar } from '@/components/HandBar';
 import { Stores } from '@/components/Stores';
-import { NewsletterForm } from '@/components/NewsletterForm';
 import { JsonLd } from '@/components/JsonLd';
 import { app, graph, meta } from '@/lib/seo';
-import { dana, site } from '@/lib/site';
-import { getArticles, fmtDate } from '@/lib/articles';
-import { sentIssues } from '@/lib/newsletter';
-import { getResource, getResources } from '@/lib/resources';
+import { appLive, dana, lettersCta, site } from '@/lib/site';
+import { homeTools, latestLetters, leakStat } from '@/lib/home';
+import s from './home.module.css';
 
-// One page, one goal: the title, then the email (before launch: the free letters, the site's one call to action),
-// then the 3 wins and Dr. Kivlin. Then 3 doors.
+// One page, one goal. The outcome she wants, the mission and who teaches it, one button. Then one sourced number,
+// then quiet lists of the newest letters and free tools: every new page gets a link from the home page.
 export const metadata = {
   ...meta({
     title: `${site.appName}: the pelvic floor class by a urologist`,
@@ -20,108 +18,92 @@ export const metadata = {
   title: { absolute: `${site.appName} · The pelvic floor class by a urologist` },
 };
 
-// the 3 things women come for (the current wording), each with its cat (still frames)
-const WINS = [
-  { text: 'Laugh without worrying', cat: 'laugh' },
-  { text: 'Get back to sport', cat: 'stretch' },
-  { text: 'Feel in control', cat: 'lift' },
-];
-
-// the tools door counts the tools and the latest letters change: the page refreshes every hour
+// the newest letters change: the page refreshes every hour
 export const revalidate = 3600;
 
-// the 3 newest letters (articles and Class Notes issues together) and 3 free tools: every new page gets a link here
-const TOOLS = ['leak-type-quiz', 'kegel-timer', 'fiber-calculator'];
-
-export default async function Home() {
-  const latest = [
-    ...getArticles().map((a) => ({ href: `/letters/${a.slug}`, title: a.title, tone: a.tone, cat: a.cat, date: a.date, tag: a.topic })),
-    ...sentIssues().map((i) => ({ href: `/letters/${i.slug}`, title: i.subject, tone: i.tone, cat: i.cat, date: i.date, tag: `Class Notes · No. ${i.n}` })),
-  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const tools = TOOLS.map((t) => getResource('tools', t)).filter((r): r is NonNullable<typeof r> => Boolean(r));
-  const toolCount = getResources().filter((r) => r.family === 'tools').length;
-  const live = Boolean(site.appStoreUrl || site.playStoreUrl);
-  const qr = await QRCode.toString(`https://${site.magicHost}`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
+export default function Home() {
+  const letters = latestLetters(5);
+  const tools = homeTools();
   return (
-    <>
-      <section className="lp" id="get">
-        <div className="wrap lp__in">
-          <h1 className="h1 lp__h1">The pelvic floor class for <em>women</em>.</h1>
-          {live ? (
-            <div className="lp__get">
-              <Stores />
-              <div className="qr" aria-label={`QR code: scan to open ${site.magicHost} on your phone`} role="img">
-                <span dangerouslySetInnerHTML={{ __html: qr }} />
-                <small>Scan with your phone</small>
-              </div>
-            </div>
+    <div className={s.paper}>
+      <div className={s.page}>
+        {/* id="get": other pages link to /#get */}
+        <section className={s.hero} id="get" aria-labelledby="home-title">
+          <h1 id="home-title" className={s.title}>
+            Laugh, jump and sneeze without <em>worrying</em>.
+          </h1>
+          <div className={s.mark}>
+            <HandBar width={156} seed={5} draw className={s.bar} />
+            <Cat pose="laugh" width={96} className={s.cat} priority />
+          </div>
+          <p className={s.mission}>Health Class teaches every woman what she should know about her pelvic floor.</p>
+          <p className={s.by}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={s.face} src={dana.avatar} alt="" width={44} height={44} />
+            <span>
+              By <a href="/dana-kivlin">{dana.name}</a>, urologist and urogynecologist, certified in menopause medicine.
+            </span>
+          </p>
+          {appLive ? (
+            <div className={s.cta}><Stores /></div>
           ) : (
-            // before launch: no app call to action, the free letters (MailCheap) instead
-            <div className="lp__get">
-              <p className="lp__soon">Free letters from {dana.name}, every Wednesday and Sunday.</p>
-              <NewsletterForm source="/#get" tag="app-waitlist" fine="A 3-minute read. Unsubscribe in 1 click." privacy={false} />
+            <div className={s.cta}>
+              <a className={s.btn} href={lettersCta.href}>{lettersCta.label}</a>
+              <p className={s.note}>Free. {site.newsletter.cadence}. A 3-minute read.</p>
             </div>
           )}
-          <ul className="lp__wins" aria-label="What women come for">
-            {WINS.map((w) => (
-              <li key={w.text}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/cats/still/${w.cat}.svg`} alt="" width={44} height={44} />
-                <span>{w.text}</span>
+        </section>
+
+        <section className={s.proof} aria-label="Why it matters">
+          <p className={s.stat}>
+            <span className={s.big}>{leakStat.big}</span> {leakStat.line}
+          </p>
+          <p className={s.src}>
+            Source: <a href={leakStat.url} rel="noopener">{leakStat.source}</a>, {leakStat.sourceNote}.{' '}
+            <a href={leakStat.letter}>Read the letter</a>
+          </p>
+        </section>
+
+        <section className={s.list} aria-labelledby="home-letters">
+          <div className={s.hd}>
+            <h2 id="home-letters" className={s.h2}>Newest letters</h2>
+            <a className={s.all} href="/letters">All letters</a>
+          </div>
+          <ul className={s.rows}>
+            {letters.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>
+                  <span className={s.rowTitle}>{l.title}</span>
+                  <span className={s.rowMeta}>{l.meta}</span>
+                </a>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="sec--tight" aria-label="More from Dr. Kivlin" style={{ paddingBottom: 72 }}>
-        <div className="wrap doors">
-          <a className="door" href="/dana-kivlin">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="door__face" src={dana.avatar} alt="" width={76} height={76} />
-            <div><b>Meet {dana.name}</b><span>Urologist · {dana.practice}</span></div>
-          </a>
-          <a className="door" href="/letters">
-            <span className="tone-disc tone--sky" aria-hidden="true"><Cat pose="read" width={76} /></span>
-            <div><b>Read the letters</b><span>Free, every Wednesday and Sunday</span></div>
-          </a>
-          <a className="door" href="/resources/tools">
-            <span className="tone-disc tone--plum" aria-hidden="true"><Cat pose="think" width={76} /></span>
-            <div><b>Try the free tools</b><span>{toolCount} tools, no email needed</span></div>
-          </a>
-        </div>
-      </section>
-      <section className="sec--tight" aria-labelledby="latest" style={{ paddingTop: 0, paddingBottom: 72 }}>
-        <div className="wrap">
-          <div className="sec__hd"><div><h2 id="latest" className="h2">Latest letters</h2><p>Short and sourced, from a urologist.</p></div><a className="link" href="/letters">All letters →</a></div>
-          <div className="related">
-            {latest.map((l) => (
-              <a key={l.href} className={`card tone--${l.tone}`} href={l.href}>
-                <span className="card__art" aria-hidden="true"><Cat pose={l.cat} width={118} /></span>
-                <b>{l.title}</b>
-                <span>{l.tag} · {fmtDate(l.date, 'short')}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-      {tools.length > 0 && (
-        <section className="sec--tight" aria-labelledby="tools" style={{ paddingTop: 0, paddingBottom: 72 }}>
-          <div className="wrap">
-            <div className="sec__hd"><div><h2 id="tools" className="h2">Free tools</h2><p>No email needed. The result shows on the page.</p></div><a className="link" href="/resources">All resources →</a></div>
-            <div className="related">
-              {tools.map((r) => (
-                <a key={r.path} className={`card tone--${r.tone}`} href={r.path}>
-                  <span className="card__art" aria-hidden="true"><Cat pose={r.cat} width={118} /></span>
-                  <b>{r.title}</b>
-                  <span>{r.excerpt.length > 70 ? `${r.excerpt.slice(0, 67).trim()}...` : r.excerpt}</span>
-                </a>
-              ))}
-            </div>
-          </div>
         </section>
-      )}
+
+        {tools.length > 0 && (
+          <section className={s.list} aria-labelledby="home-tools">
+            <div className={s.hd}>
+              <h2 id="home-tools" className={s.h2}>Free tools</h2>
+              <a className={s.all} href="/resources/tools">All tools</a>
+            </div>
+            <ul className={s.rows}>
+              {tools.map((t) => (
+                <li key={t.href}>
+                  <a href={t.href}>
+                    <span className={s.rowTitle}>{t.title}</span>
+                    <span className={s.rowMeta}>{t.meta}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className={s.more}>
+              Classes, comparisons and more: <a href="/resources">all resources</a>
+            </p>
+          </section>
+        )}
+      </div>
       <JsonLd data={graph(app)} />
-    </>
+    </div>
   );
 }
