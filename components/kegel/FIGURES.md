@@ -1,0 +1,112 @@
+# The drawn women on the Kegel pages
+
+Every Kegel exercise page (`content/resources/kegel-exercises/`) shows a hand-drawn woman doing the move, in place of
+the cat. The founders approved the first one (belly breathing) and asked for the same quality on every page. This file
+is how a session draws the next one alone. `content/resources/PLAN.md` ("Drawing the woman") says when.
+
+## The 3 figures
+
+| Id (`figure:`) | File | What moves, and how |
+|---|---|---|
+| `human-breathing` | `HumanBreathing.tsx` | On her back, knees bent. Soft tissue only: the belly rises by a `scaleY` around the line its 2 ends sit on, the hand on it rides up. Nothing else moves. |
+| `human-kegel-lying` | `HumanKegelLying.tsx` | On her back, knees bent, arm by her side. The body is still. A small plum curve in her pelvis (the hammock) lifts and flattens on the squeeze, with a rose arrow. |
+| `human-bridge` | `HumanBridge.tsx` | On her back, then a bridge. Whole-body motion by joints: the trunk turns around her upper back, the shin around the ankle, the thigh follows both (2-circle solve for the knee). Plus the hammock, as in lying down. |
+
+Each is one self-contained file: the drawing, its keyframes built from the page's cue, its reduced-motion still frame
+and its description. There is no shared module on purpose: the 3 drawings are approved as they are. Copy, do not import.
+
+## Which one to copy
+
+Start from the closest file, keep everything that does not change (the ink, the head, the face, the hair strands, the
+mat, the words, the arrow, the CSS scaffolding) and redraw only what the new position needs.
+
+| Planned page | Copy | What to redraw |
+|---|---|---|
+| `kegels-sitting`, `kegels-standing`, `the-knack` | `HumanKegelLying.tsx` (still body, moving hammock) | The body upright on a chair or on her feet, seen from the side. The head group turned so she faces right, hair falling to her shoulders (not spread on a mat). Drop the mat for standing on a floor line; a plain chair in plum line and plum tint for sitting. |
+| `360-breathing` | `HumanBreathing.tsx` | The ribs and belly widen: a `scaleY` (side view) around the line on her back, as the belly does today. Hands on her lower ribs. |
+| `ball-squeeze` | `HumanKegelLying.tsx` | A ball between her knees (sky fill, plum line), squeezed a little on the squeeze (`scaleX` of the ball only). |
+| `bridge-with-a-ball` | `HumanBridge.tsx` | The ball rides with the knee: put it in the thigh's group, so it turns with her knee. |
+| `clamshell` | `HumanBridge.tsx` (joints) | Side-lying, head on her lower arm. The top knee opens by a rotation around the hip; the feet stay together. |
+| `dead-bug` | `HumanBridge.tsx` (joints) | On her back, arms up, knees over hips. One arm turns around the shoulder, the opposite leg around the hip (and knee), then back. |
+| `bird-dog` | `HumanBridge.tsx` (joints) | On all fours. One arm reaches forward around the shoulder, the opposite leg back around the hip. Back flat. |
+| `plank-on-your-knees` | `HumanBridge.tsx` (joints) | Forearms and knees on the mat. The trunk turns around the knee to lift into a straight line from head to knees. |
+
+## Register a new figure (5 places)
+
+1. The file: `components/kegel/Human<Name>.tsx`, exporting `Human<Name>({ id, phases })`. CSS class prefix: 2 or 3
+   letters of its own (`hb-`, `hk-`, `bb-` are taken), so 2 figures never share a rule.
+2. `components/kegel/ExerciseFigure.tsx`: the import, an entry in `FIGURE`, and an entry in `CAPTION`. The caption is
+   one line on what the smile bar under her does ("Your pelvic floor lifts as you squeeze and drops as you let go.").
+3. `lib/resources.ts`: add the id to the `figure?:` union type.
+4. The page's front matter: `figure: human-<slug>`. Keep `cat:` too: the cat still shows on the page's cards and its
+   share image.
+5. Run `npm run check:resources`: it reads the ids in `FIGURE` and `CAPTION` and fails on a `figure:` missing from either.
+
+## The quality checklist
+
+Every line must pass, at every moment of the loop. Look at the shots, not at the code.
+
+**Style: the cat's ink**
+- One plum pen line: `stroke` `INK` (plumDeep #4A2433), `strokeWidth` 1.6 for outlines, 1.15 for details, round caps
+  and joins. A little uneven: curves drawn by hand, never perfect arcs or straight rules.
+- The second pass of the pen, a hair off, on 2 to 4 long lines (0.8 wide, opacity 0.5): the mat, a thigh, a forearm.
+- Fills flat and few, each set 1.5 units off its line (`transform="translate(1.5 1.5)"`): skin white, top in rose tint,
+  leggings and hair in plum tint, the mat in sky. A few plum strands in the hair (0.9 wide).
+- Colors: only the named token constants, with their names in a comment: `INK` plumDeep, `SKY` skySoft, `TOP` roseTint,
+  `PLUM` plumTint, `HAIR` plum, `WHITE`, and `var(--rose-ink)` for the arrow and the seconds. Nothing else
+  (`brand/tokens.json`; `npm run brand:check`).
+- The same face: copy the head group (closed eye, lashes, brow, nostril, lips, ear, jaw) from an existing file. Turn
+  it as a group; never redraw it.
+- The words above her in `var(--hand)`, 21 px, the seconds in rose ink. The arrow: 2 short rose strokes, in with the
+  movement, gone before the let-go.
+- The drawing is 354 units wide (`viewBox="4 24 354 116"` or taller if the pose needs it), so she has the same size on
+  the page as the other women.
+
+**Anatomy: a real body at every frame**
+- Proportions: head about 1/7 of her height, the thigh longer than the shin, the upper arm reaches mid-trunk, the hand
+  reaches mid-thigh with the arm long. Measure against `HumanBridge.tsx`.
+- Joints stay joined: limbs move only by a rotation around a joint (shoulder, elbow, hip, knee, ankle, the upper back).
+  Never stretch or `scale` a limb. Only soft tissue (the belly, the ribs, a ball) may scale.
+- 2 parts that meet at a joint end in round caps centred on it, one over the other, so nothing gaps as it turns. When
+  2 joints move together (hip and knee), solve the angles from fixed lengths, as `knee()` in `HumanBridge.tsx`, and
+  sample every 0.1 s.
+- What touches the mat stays on it: head, a planted foot, an elbow. Clip a turning part to the mat top if it could
+  dip below it (`clipPath` in `HumanBridge.tsx`).
+- Hands and feet read: a palm, a thumb on the right side, toes. Arms reach where they should (a hand on the belly
+  touches the belly).
+
+**Movement: one clock with the page**
+- Keyframes built in the same server render from the page's `cue` (`phases`), with the same total as `CueLoop.tsx`,
+  so the woman, the words and the smile bar move together.
+- The order and the seconds come from the cue: a squeeze tops out in 0.6 s, a let-go settles in 1.2 s, a breath moves
+  the whole phase (0.9 of it), a big body movement 0.8 of its phase (1.6 s at most), eased.
+- Transform and opacity only. `transform-box: view-box` with the joint as origin, or the rotation written out as
+  `translate(joint) rotate() translate(-joint)`.
+- Under `prefers-reduced-motion: reduce` nothing moves. The still frame shows the top of the movement, a faint dashed
+  line where the moving part rests (`strokeDasharray="2.4 2.2"`, opacity 0.45), the arrow, and the words side by side
+  without touching (compute the gap from the word length, as `HumanKegelLying.tsx`).
+
+**Words for the reader**
+- `role="img"` and an `aria-label` built from the cue: the position, then each phase with its seconds, then "On repeat."
+- The label and the caption follow the copy rules: no em or en dashes, sentences under 30 words, plain words, nothing
+  the page does not say.
+
+**Our own drawing**
+- Never trace or copy a figure from NAFC, another exercise sheet, a photo or another site. Draw from the joints and
+  the existing women.
+
+## The screenshot check
+
+With the site built and running (`npx next start -p 3005`):
+
+```
+node tests/figure-shots.mjs http://localhost:3005 <slug> <closest existing slug>
+```
+
+It pauses every animation at 4 moments of the loop (taken from the cue), shoots the figure at 390 px and 1280 px wide,
+adds the reduced-motion still frame, and puts the new figure above the existing one at the same moments in
+`tests/screens/figures/<slug>-390.png` and `<slug>-1280.png`.
+
+Open both files with the Read tool and go through the checklist: same line weight, same face and fills as the row
+below, joints joined, nothing cut or below the mat, words clear of each other and of her body, the arrow where the
+movement is. Fix what fails and run it again. One fix and a new pair of shots is a round.

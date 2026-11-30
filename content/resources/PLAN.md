@@ -75,18 +75,52 @@ exercises" below is ticked. Then the routine goes back to the list alone.
   planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
   `--first-parent -m` lists pages in the order they reached `main`, so a merged branch with older commits counts on
   the day of its merge.
+- **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
+  that page's woman today in place of a new Kegel page ("Drawing the woman" below; start from the branch
+  `origin/claude/figure-<slug>` when it exists), and take today's page from "The list" (step 1). Still one new page and
+  one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
+  commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
+  `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new pages, and the
+  report says so once. Adding `figure:` to an old page adds no `.mdx`, so "Which day" ignores it.
 - **Format.** Same format as the 3 first pages: copy the front matter and the sections of
   `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
   count, 3 mistakes and their fix, when to stop, keep going). The steps, counts and cue come from the app's classes
   (`www/js/content-pf101.js` and `www/js/content-leaks.js` in jlasne/healthclass), credited to the class.
-- **Figure.** The cat in the position (`cat:`, a pose from `lib/cats.json`) with the cue loop: the existing cue
-  component. Leave out `figure:` until a drawn person exists for that exercise and the founders have seen it. Today
-  only belly breathing has one (`figure: human-breathing`).
+- **Figure.** Every new Kegel page gets its own hand-drawn woman, at the same quality as the 3 that exist (belly
+  breathing, lying down, the bridge), before it is published: follow "Drawing the woman" below. Keep `cat:` (a pose
+  from `lib/cats.json`) in the front matter too: cards and the share image use it.
 - **One page per search.** A move that already has a page (`classes/slow-holds`, `classes/quick-flicks`) gets no second
   page: link it from the hub. When a Kegel page answers a search of "The list", tick that line too, with
   "(done in `kegel-exercises/<slug>`)". The day the section goes live, do this for 072, 078 and 092, answered by the
   first 3 pages.
 - **Checks and publish:** steps 2 and 4 to 7, as for any page. Commit `Resources: <title>`, and tick the line here.
+
+### Drawing the woman
+
+Read `components/kegel/FIGURES.md` first: the 3 figures, which one to copy for each planned page, how to register a
+new one, and the full quality checklist.
+
+1. **Copy** the closest figure in `components/kegel/` (the table in FIGURES.md) to `Human<Name>.tsx`, id
+   `human-<slug>`. Keep its ink, head, face, hair, mat, words, arrow and CSS. Redraw only what the position needs. Our
+   own drawing: never trace NAFC, another exercise sheet, a photo or another site.
+2. **Move it by joints, on the page's clock.** Limbs turn around a joint, never stretch; only soft tissue scales. The
+   keyframes come from the page's `cue`, with CueLoop's timing (squeeze 0.6 s, let-go 1.2 s, a breath the whole phase),
+   in the order and seconds of the cue.
+3. **Reduced motion and words.** The still frame: the top of the movement, a dashed line where the moving part rests,
+   the arrow, both words side by side. An `aria-label` built from the cue, and a caption in `CAPTION`. Both follow the
+   copy rules.
+4. **Register** it in 5 places (FIGURES.md): the file, `FIGURE` and `CAPTION` in `components/kegel/ExerciseFigure.tsx`,
+   the `figure` type in `lib/resources.ts`, and `figure: human-<slug>` in the page. `npm run check:resources` must pass.
+5. **Screenshots.** Build, run the site, then `node tests/figure-shots.mjs http://localhost:3005 <slug> <closest slug>`.
+   It shoots 4 moments of the loop and the still frame, at 390 px and 1280 px, the new figure above the existing one.
+   Open `tests/screens/figures/<slug>-390.png` and `-1280.png` with the Read tool and go through the checklist in
+   FIGURES.md: style, anatomy at every frame, joints joined, timing, still frame, colors from the tokens only. Fix,
+   build and shoot again. One fix and a new pair of shots is a round.
+6. **Fallback.** If after 2 rounds a checklist line still fails, publish the page that day with the cat and the cue
+   loop (no `figure:` line), and leave the unfinished file out of `main`: push it to the branch
+   `claude/figure-<slug>` so the retry starts from it. Tick the page's line with `(figure owed, tries: 1)`. Say it in
+   the founders' report: the page, the checklist line that failed, the branch. The next Kegel day retries it ("A figure
+   owed first").
 
 ### The planned Kegel exercises
 
