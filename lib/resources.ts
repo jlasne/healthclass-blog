@@ -79,7 +79,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     line: 'One exercise per page: the position, the steps and the count. Written from the exercises in the class.',
     seoTitle: 'Kegel exercises for women: step by step, with the counts',
     description: 'Kegel exercises for women, one per page: lying down, the bridge and belly breathing. The steps, the count, the mistakes to fix and when to stop.',
-    cat: 'sleep',
+    cat: 'lie-back',
     tone: 'rosy',
     icon: 'timer',
   },

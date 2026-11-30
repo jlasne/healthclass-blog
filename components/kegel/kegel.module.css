@@ -21,6 +21,7 @@
 @media (max-width: 720px) {
   .fig { grid-template-columns: 1fr; gap: 4px; margin-top: 20px; }
   .figArt > img { width: min(260px, 82%); }
+  .figFacts { margin-top: 24px; }
 }
 
 /* ---------------------------------------------------------------- the cue loop: the smile bar lifts and lets go */
