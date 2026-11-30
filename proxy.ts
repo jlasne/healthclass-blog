@@ -3,7 +3,7 @@
 // /nl (newsletter)... (lib/site.ts linkSources). ?s=<source> works too. The source rides along to the App Store (ct),
 // to Google Play (install referrer utm_source) and to the site (utm_source), and each click is counted in PostHog
 // (event link_click: source, platform, destination; anonymous, no cookie, no IP kept).
-// Until a store is live, phones land on the home page (store buttons open the waitlist).
+// Until a store is live, phones and computers land on /letters (the free letters).
 // Every other path on the bare domain, like healthclass.app/privacy, goes to the same path on www.
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { linkSources, site } from '@/lib/site';
@@ -25,7 +25,15 @@ function count(ev: NextFetchEvent, props: Record<string, string | boolean>) {
 
 export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const host = (req.headers.get('host') ?? '').toLowerCase().split(':')[0];
-  if (host !== site.magicHost) return NextResponse.next();
+  // Until the app is out, the home page is the letters page (founder, 2026-11-30). Temporary redirect, query kept.
+  if (host !== site.magicHost) {
+    if (req.nextUrl.pathname === '/') {
+      const to = req.nextUrl.clone();
+      to.pathname = '/letters';
+      return NextResponse.redirect(to, 307);
+    }
+    return NextResponse.next();
+  }
 
   const url = req.nextUrl;
   // Search engines and link checkers get a permanent redirect to www for every path, so Google keeps one home page
@@ -61,7 +69,7 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
     if (!ref.has('utm_medium')) ref.set('utm_medium', 'magic-link');
     dest.searchParams.set('referrer', ref.toString());
   } else {
-    dest = new URL('/', WWW);
+    dest = new URL('/letters', WWW);
     utm.forEach(([k, v]) => dest.searchParams.set(k, v));
     if (!dest.searchParams.has('utm_source')) dest.searchParams.set('utm_source', source);
     if (!dest.searchParams.has('utm_medium')) dest.searchParams.set('utm_medium', 'magic-link');

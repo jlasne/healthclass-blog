@@ -1,23 +1,19 @@
 Subject: You're in. 1 question before you delete me
 Preview: If your bladder could text me 1 word, what would it say?
 
-Hi {{first_name|there}},
+Hi,
 
-You're in. Before you forget me, hit reply and answer 1 question in 1 word.
+You're in. Hit reply and answer 1 quick question before you forget me.
 
 If your bladder could text me 1 word, what would it say?
 
-Leaky, urgent and happy all count. I read every reply.
+I read every reply and your words pick what I write next, starting with your first letter on Wednesday or Sunday at 7:00 AM Eastern.
 
-I'm Dr. Kivlin, a board-certified urologist known on Instagram as Dr. Hapee Bladder.
+So hit reply with your 1 word.
 
-Every Wednesday and Sunday at 7:00 AM Eastern, you get a free letter from me that takes 3 minutes to read.
+Dr. Kivlin, Dr. Hapee Bladder on Instagram
 
-Your word helps me pick what to write next. So hit reply: what does your bladder say?
-
-Dr. Kivlin
-
-P.S. Move this email to your main inbox, so my next letter finds you.
+P.S. Move this email to your main inbox, so my letters find you.
 
 ---
 Class Notes is education, not medical advice. In an emergency, call 911.
