@@ -4,6 +4,7 @@ import { Logo } from '@/components/Logo';
 import { Mdx } from '@/components/Mdx';
 import { JsonLd } from '@/components/JsonLd';
 import { Tool } from '@/components/tools';
+import { KegelPage } from '@/components/kegel/KegelPage';
 import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
@@ -59,6 +60,8 @@ export default async function Page({ params }: P) {
   const { family, slug } = await params;
   const r = getResource(family, slug);
   if (!r) notFound();
+  // a Kegel exercise: its own simple template (components/kegel/), the same metadata and structured data
+  if (r.family === 'kegel-exercises') return <><KegelPage r={r} /><JsonLd data={graph(...ld(r))} /></>;
   const fam = FAMILIES[r.family];
   return (
     <article className={`res res--${r.family} tone--${r.tone}`}>

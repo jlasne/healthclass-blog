@@ -1,0 +1,74 @@
+/* Kegel exercises: the hub, the exercise figure, the cue loop. Paper, plum ink, hairline rows. No panels, no discs
+   behind the drawings, no pills: the drawings sit on the page, like the letters' sketches. Tokens from app/globals.css. */
+
+/* ---------------------------------------------------------------- the page header: the family as a plain link */
+.crumb { color: var(--plum); text-decoration: none; font-weight: 600; }
+.crumb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumb::after { content: "·"; margin-left: 10px; color: var(--muted); font-weight: 400; }
+.page :global(.post-hd__top) { padding-right: 0; }
+.page :global(.post-hd .h1) { margin-top: 18px; }
+
+/* ---------------------------------------------------------------- the exercise at a glance */
+.fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 36px; align-items: center; margin: 28px 0 8px; }
+.figArt { display: grid; justify-items: center; }
+.figArt > img { width: min(300px, 100%); height: auto; }
+.figFacts { min-width: 0; }
+.k { margin: 0 0 6px; font: 600 12.5px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
+.rows { margin: 0; }
+.rows > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 0; box-shadow: inset 0 -.5px 0 var(--hair); }
+.rows dt { font: 600 14px/1.4 var(--sans); color: var(--plum); }
+.rows dd { margin: 0; font: 400 16px/1.4 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+@media (max-width: 720px) {
+  .fig { grid-template-columns: 1fr; gap: 4px; margin-top: 20px; }
+  .figArt > img { width: min(260px, 82%); }
+}
+
+/* ---------------------------------------------------------------- the cue loop: the smile bar lifts and lets go */
+.cue { width: min(320px, 100%); margin-top: 2px; text-align: center; }
+.words { display: grid; height: 40px; align-items: end; }
+.word { grid-area: 1 / 1; opacity: 0; font: 700 30px/1 var(--hand); color: var(--plum-deep); }
+.word:first-child { opacity: 1; }
+.word b { font-weight: 700; color: var(--rose-ink); }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.svg path { fill: none; stroke-linecap: round; }
+.ghost { stroke: var(--hair-2); stroke-width: 1.4; stroke-dasharray: 2 7; }
+.bar { transform-box: fill-box; transform-origin: 50% 0%; }
+.bar path { stroke: var(--plum); stroke-width: 4.2; }
+.bar .pass { stroke-width: 1.4; opacity: .55; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; margin: 0; padding: 0; list-style: none; font: 500 14px/1.4 var(--sans); color: var(--muted-dk); font-variant-numeric: tabular-nums lining-nums; }
+.legend li + li::before { content: "\2192"; margin: 0 8px; color: var(--plum); }
+@media (prefers-reduced-motion: reduce) {
+  .words { display: none; }
+}
+
+/* ---------------------------------------------------------------- the end of a page */
+.credit { margin: 28px 0 0; padding-top: 18px; box-shadow: inset 0 .5px 0 var(--hair); font: 400 15px/1.5 var(--sans); color: var(--muted-dk); }
+.credit a { color: var(--plum); text-underline-offset: 3px; }
+.ctaCat { display: grid; place-items: end center; height: 300px; padding-bottom: 20px; }
+.ctaCat img { width: 230px; height: auto; }
+@media (max-width: 760px) {
+  .ctaCat { height: auto; place-items: end end; padding-bottom: 16px; }
+  .ctaCat img { width: 120px; }
+}
+
+/* ---------------------------------------------------------------- the hub */
+.hero { padding-top: clamp(28px, 5vw, 64px); }
+.heroCat { width: clamp(200px, 26vw, 280px); margin: 6px auto 4px; }
+.heroCat img { width: 100%; height: auto; }
+.hub { padding-bottom: 32px; }
+.hub section { margin: 0 0 40px; }
+.hub section > p { margin: 10px 0 0; line-height: 1.65; }
+.hub :global(.h3) { margin: 0 0 4px; }
+.list { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: ex; }
+.list li { counter-increment: ex; box-shadow: inset 0 -.5px 0 var(--hair); }
+.list a { position: relative; display: grid; gap: 4px; padding: 18px 28px 18px 44px; color: inherit; text-decoration: none; }
+.list a::before { content: counter(ex); position: absolute; left: 4px; top: 14px; font: 700 30px/1 var(--hand); color: var(--plum); }
+.list a::after { content: "\2192"; position: absolute; right: 4px; top: 50%; margin-top: -12px; font-size: 20px; color: var(--plum); transition: transform .3s var(--spring); }
+.list a:hover::after { transform: translateX(4px); }
+.list b { font: 600 clamp(19px, 2vw, 22px)/1.3 var(--serif); color: var(--ink); }
+.list a:hover b { color: var(--rose-ink); }
+.list span { color: var(--ink-2); }
+.list .pos { font: 600 13.5px/1.3 var(--sans); color: var(--plum); }
+.more { color: var(--muted-dk); }
+.links { margin: 10px 0 0; padding-left: 20px; line-height: 1.7; }
+.links li::marker { color: var(--rose); }
