@@ -41,6 +41,7 @@ export default function ProposalC() {
   const topics = TOPICS.map((t) => ({ ...t, links: t.pages.map((href) => ({ href, title: titleOf(href) })).filter((l): l is { href: string; title: string } => Boolean(l.title)) })).filter((t) => t.links.length);
   const latest = letters().slice(0, 5);
   return (
+    <div className={s.paper}>
     <div className={s.page}>
       <section className={s.top} aria-labelledby="c-title">
         <h1 id="c-title" className={s.title}>Short letters on your <em>pelvic floor</em>.</h1>
@@ -99,6 +100,7 @@ export default function ProposalC() {
           <Cta className={s.cta} />
         </div>
       </section>
+    </div>
     </div>
   );
 }

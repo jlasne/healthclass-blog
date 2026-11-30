@@ -1,3 +1,6 @@
+/* the paper, plain: covers the shared glow behind the page */
+.paper { background: var(--bg); width: 100%; }
+
 /* Proposal B: a lesson first. The move sits under the title on a phone, beside it on a computer. */
 .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 22px 20px 88px; }
 
@@ -17,7 +20,7 @@
 .cat { position: absolute; right: -6px; top: -8px; width: 104px; height: auto; }
 .steps { margin: 0; padding: 0 100px 0 0; list-style: none; counter-reset: none; }
 .steps li { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; font: 400 19px/1.35 var(--serif); color: var(--ink); letter-spacing: -.005em; }
-.n { flex: none; width: 22px; font: 700 26px/1 var(--hand); color: var(--plum); text-align: center; }
+.n { flex: none; width: 22px; font: italic 400 24px/1 var(--serif); color: var(--plum); text-align: center; }
 .dose { margin: 10px 0 0 34px; font: 600 16px/1.4 var(--sans); color: var(--plum); }
 .bar { margin: 6px 0 0 30px; }
 

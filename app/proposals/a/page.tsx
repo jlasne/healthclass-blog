@@ -18,6 +18,7 @@ export const metadata = meta({
 export default function ProposalA() {
   const list = letters();
   return (
+    <div className={s.paper}>
     <div className={s.page}>
       <section className={s.note} aria-labelledby="a-title">
         <Cat pose="write" width={132} className={s.cat} priority />
@@ -31,7 +32,7 @@ export default function ProposalA() {
             6 in 10 American women leaked in the past year.
             <a className={s.ref} href={SRC.leaks.url} aria-label={`Source: ${SRC.leaks.label}`}>1</a>
           </p>
-          <p>Twice a week, I send a short letter. Each has 1 idea, 1 exercise and 1 reader question.</p>
+          <p>Twice a week, I send a 3-minute letter. Each has 1 idea, 1 exercise and 1 reader question.</p>
         </div>
         <div className={s.sign}>
           <Face size={52} />
@@ -61,6 +62,7 @@ export default function ProposalA() {
           1. {SRC.leaks.label}, a national survey of 5,006 women. <a href={SRC.leaks.letter}>Read the letter</a>
         </p>
       </section>
+    </div>
     </div>
   );
 }

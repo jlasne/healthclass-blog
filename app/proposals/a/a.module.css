@@ -1,3 +1,6 @@
+/* the paper, plain: covers the shared glow behind the page */
+.paper { background: var(--bg); width: 100%; }
+
 /* Proposal A: a short note on the paper. One narrow column, left aligned, like a page of writing paper. */
 .page { width: 100%; max-width: 640px; margin: 0 auto; padding: 28px 20px 88px; }
 

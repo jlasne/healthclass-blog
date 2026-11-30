@@ -22,6 +22,7 @@ export default function ProposalB() {
   const list = letters().slice(0, 6);
   const kit = tools();
   return (
+    <div className={s.paper}>
     <div className={s.page}>
       <section className={s.hero} aria-labelledby="b-title">
         <div className={s.intro}>
@@ -84,6 +85,7 @@ export default function ProposalB() {
           1. {SRC.kegel.label}. <a href={SRC.kegel.letter}>Read the full letter</a>
         </p>
       </section>
+    </div>
     </div>
   );
 }

@@ -1,3 +1,6 @@
+/* the paper, plain: covers the shared glow behind the page */
+.paper { background: var(--bg); width: 100%; }
+
 /* Proposal C: a sketchbook index. Text links on the paper, small cat sketches in a margin column. */
 .page { width: 100%; max-width: 920px; margin: 0 auto; padding: 26px 20px 88px; }
 
@@ -30,7 +33,7 @@
 
 .rows { margin: 12px 0 0; padding: 0; list-style: none; }
 .rows li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
-.date { font: 700 20px/1.1 var(--hand); color: var(--muted); }
+.date { font: 500 14px/1.3 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
 .rows a { font: 400 21px/1.25 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
 .rows a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
 .more { display: inline-block; margin-top: 16px; font: 600 17px/1.3 var(--sans); color: var(--plum); text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 4px; }
