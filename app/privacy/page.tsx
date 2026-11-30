@@ -45,7 +45,7 @@ export default function Page() {
               <li>Only a few things reach us: your email if you add it, the programs you ask us to tell you about, which first-question screen you reached (a number, never your answers), your purchases and your chats with us.</li>
               <li>On the website, we collect your email if you join Class Notes or sign in to the Q&amp;A, and the questions you send Dr. Kivlin.</li>
               <li>We sell no data, show no ads and run no tracking across apps or websites.</li>
-              <li>In the app, Settings, then Delete my data, erases everything on your phone, deletes your chat with us and asks our server to erase the rest. You can also email {site.email}.</li>
+              <li>Delete my data (in the app&rsquo;s Settings) erases everything on your phone and deletes your chat with us. It also asks our server to erase the rest. You can also email {site.email}.</li>
             </ul>
           </div>
 
