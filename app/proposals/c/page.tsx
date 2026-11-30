@@ -22,7 +22,7 @@ export const metadata = meta({
 const TOPICS: { name: string; cat?: string; pages: string[] }[] = [
   { name: 'Leaks', cat: 'laugh', pages: ['/letters/bladder-leaks-common-not-normal', '/letters/do-kegels-work-for-bladder-leaks', '/letters/the-knack-squeeze-before-you-sneeze', '/resources/tools/leak-type-quiz'] },
   { name: 'Kegels', pages: ['/letters/how-to-do-kegels-correctly', '/letters/pelvic-floor-relaxation-let-go', '/letters/how-long-do-kegels-take-to-work', '/resources/tools/kegel-timer'] },
-  { name: 'Pregnancy', pages: ['/letters/pelvic-floor-exercises-pregnancy', '/letters/train-before-the-baby'] },
+  { name: 'Pregnancy', pages: ['/letters/pelvic-floor-exercises-pregnancy'] },
   { name: 'After birth', pages: ['/resources/made-for-you/postpartum', '/resources/tools/weeks-postpartum-calculator'] },
   { name: 'Bladder habits', pages: ['/letters/stop-peeing-midstream-myth', '/resources/tools/bladder-diary', '/letters/fiber-and-your-pelvic-floor'] },
 ];
@@ -37,7 +37,14 @@ function titleOf(href: string) {
 }
 
 export default function ProposalC() {
-  const topics = TOPICS.map((t) => ({ ...t, links: t.pages.map((href) => ({ href, title: titleOf(href) })).filter((l): l is { href: string; title: string } => Boolean(l.title)) })).filter((t) => t.links.length);
+  // a row never shows the same title twice (an issue can repeat a letter's title: the letter keeps its place)
+  const topics = TOPICS.map((t) => {
+    const seen = new Set<string>();
+    const links = t.pages
+      .map((href) => ({ href, title: titleOf(href) }))
+      .filter((l): l is { href: string; title: string } => Boolean(l.title) && !seen.has(l.title!.toLowerCase()) && Boolean(seen.add(l.title!.toLowerCase())));
+    return { ...t, links };
+  }).filter((t) => t.links.length);
   const latest = letters().slice(0, 5);
   return (
     <div className={s.paper}>
