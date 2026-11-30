@@ -1,6 +1,6 @@
 ---
-subject: "Six weeks is the start"
-preview: "Every trial behind Kegels ran 3 to 6 months. Here is the 12-week timeline, stage by stage."
+subject: "Your 12-week Kegel plan, stage by stage"
+preview: "The trials that show Kegels work ran 3 to 6 months. Here is what to expect at each stage."
 slug: "six-weeks-is-the-start"
 topic: "Kegels"
 cat: "calendar"
@@ -8,9 +8,9 @@ tone: "plum"
 ---
 Hi {{first_name|there}},
 
-"How long until it works?"
+Plan on 12 weeks for your Kegels to work, and feel changes along the way.
 
-Here is the answer from the research: plan on 12 weeks, and feel changes along the way.
+See the sketch: [read the full letter](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
 
 The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE asks for at least 3 months of training as the first treatment for stress or mixed leaks [2].
 
@@ -28,7 +28,7 @@ The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE 
 
 The real risk is stopping. In an app trial, 41% of women still trained every day at 3 months [4]. So build the habit on purpose:
 
-1. **Anchor it.** Same moments every day: coffee, lunch, brushing your teeth.
+1. **Anchor it.** Same moments every day: coffee, lunch and brushing your teeth.
 2. **Shrink it on hard days.** 1 set of 8 still counts.
 3. **Track it.** A tick on a calendar is enough.
 
@@ -40,11 +40,9 @@ Pick 3 moments you already have every day. Do 8 lifts at each one. Write the 3 m
 
 "Do I have to do Kegels forever?"
 
-To keep the results, yes, but less often. After 12 weeks, a routine of at least 3 days a week is the lowest dose published for maintenance [5]. Think of it as 6 weeks to learn, 6 more to build, then a lighter routine for life.
+Yes, with fewer days a week to keep the results. After 12 weeks, a routine of at least 3 days a week is the lowest dose published for maintenance [5]. Think of it as 6 weeks to learn and 6 more to build. Then a lighter routine for life.
 
-Read the full letter, with the sketch: [Six weeks is the start](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
-
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+[Read the full letter, with the sketch](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
 
 Dr. Kivlin
 

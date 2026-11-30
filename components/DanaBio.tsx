@@ -2,11 +2,7 @@ import { Cat } from '@/components/Cat';
 import { Icon } from '@/components/Icon';
 import { Smile } from '@/components/Smile';
 import { Newsletter } from '@/components/Newsletter';
-import { GetApp } from '@/components/Waitlist';
-import { dana, site } from '@/lib/site';
-
-// before launch the app button opens the launch-day email sheet
-const live = Boolean(site.appStoreUrl || site.playStoreUrl);
+import { dana, lettersCta, site } from '@/lib/site';
 
 // Dr. Kivlin's page body, in her own words (her bio, November 2026): who she is and where to follow her, why the
 // class, her recommendations (her fiber guide, her Amazon list, her chair), then the letter. Used by /dana-kivlin.
@@ -72,18 +68,19 @@ export function DanaBio() {
       <section className="sec" aria-labelledby="recs">
         <div className="wrap">
           <div className="sec__hd"><div><h2 id="recs" className="h2">My recommendations</h2><p>What I give my patients, and what I use myself.</p></div></div>
-          {/* the app first and big; the 3 other picks smaller beside it (stacked below on a phone) */}
+          {/* my free letters first and big (no app call to action until the app is out); the 3 other picks smaller
+              beside it (stacked below on a phone) */}
           <div className="recs">
             <div className="card recs__app tone--rosy">
-              <span className="card__art" aria-hidden="true"><Cat pose="cheer" width={168} /></span>
-              <span className="eyebrow">My app</span>
-              <b>Pelvic Health Class: for Women</b>
+              <span className="card__art" aria-hidden="true"><Cat pose="write" width={168} /></span>
+              <span className="eyebrow">My free letters</span>
+              <b>{site.newsletter.name}</b>
               <ul className="recs__wins">
-                <li>Laugh without worrying</li>
-                <li>Get back to sport</li>
-                <li>Feel in control</li>
+                <li>{site.newsletter.cadence}</li>
+                <li>1 idea, 1 exercise, 1 question</li>
+                <li>From me, a urologist</li>
               </ul>
-              <GetApp className="btn recs__cta" label={live ? 'Get the app' : 'Get the launch-day email'} />
+              <a className="btn recs__cta" href={lettersCta.href}>{lettersCta.label}</a>
             </div>
             <div className="recs__side">
               <a className="recs__mini tone--sky" href="/dana-kivlin/fiber">

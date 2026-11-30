@@ -18,7 +18,8 @@ export const site = {
   locale: 'en_US',
   // support and every reply: one inbox (Resend). Dr. Hapee Bladder's letter is sent from DrDana@healthclass.app (MailCheap).
   email: 'info@healthclass.app',
-  // the app's store pages. Empty until the listings go live: the buttons then say "Coming soon" and offer the letter.
+  // the app's store pages. Empty until the listings go live: until then the site's one call to action is
+  // "Get the free letters" (to /letters), and no page shows a store button.
   appStoreUrl: '',
   playStoreUrl: '',
   // the store IDs, for the iPhone Smart App Banner and the Play deep link (e.g. '6740000000', 'app.healthclass')
@@ -97,11 +98,15 @@ export const dana = {
   podcasts: [] as { show: string; episode: string; date: string; url: string }[],
 };
 
+// The site's one call to action until the app is out (founder, November 30, 2026): the free letters, at /letters.
+// appLive turns true once a store listing is set above: GetApp, AppBand and the home page then go back to the app.
+export const appLive = Boolean(site.appStoreUrl || site.playStoreUrl);
+export const lettersCta = { label: 'Get the free letters', href: '/letters' } as const;
+
 export const nav = [
   // icon: an Icon name, or 'face' for Dr. Kivlin's round photo
   { href: '/letters', label: 'Letters', icon: 'mail' },
   { href: '/resources', label: 'Resources', icon: 'book' },
-  { href: '/live', label: 'Live', icon: 'video' },
   { href: '/dana-kivlin', label: 'Dr. Kivlin', icon: 'face' },
 ] as const;
 
