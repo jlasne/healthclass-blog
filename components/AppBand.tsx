@@ -1,8 +1,35 @@
-import { Cat } from './Cat';
+import { Cat, type Pose } from './Cat';
 import { Stores } from './Stores';
+import { appLive, dana, lettersCta } from '@/lib/site';
 
-// The app, in one card at the end of each letter: the outcome, her 3 goals, the store buttons, the phone peeking in.
+// The card at the end of each letter and resource page. Before launch the site has no app call to action
+// (founder, November 30, 2026): the card offers Class Notes, the free letters, with "Get the free letters" to /letters.
+// Once a store listing is set in lib/site.ts, the letters' card goes back to the app (the store buttons, the phone).
+export function LettersCta({ id, title, pose = 'write' }: { id: string; title: React.ReactNode; pose?: Pose }) {
+  return (
+    <section className="sec sec--tight" aria-labelledby={id}>
+      <div className="wrap">
+        <div className="appcard" data-rise>
+          <div className="appcard__copy">
+            <span className="eyebrow">Class Notes</span>
+            <h2 id={id} className="h2">{title}</h2>
+            <p className="appcard__line">Free letters from {dana.name}, every Wednesday and Sunday.</p>
+            <ul className="appcard__facts" aria-label="What each letter gives you">
+              <li>1 idea</li>
+              <li>1 exercise</li>
+              <li>1 reader question</li>
+            </ul>
+            <a className="btn" href={lettersCta.href}>{lettersCta.label}</a>
+          </div>
+          <div className="appcard__cat" aria-hidden="true"><Cat pose={pose} width={230} /></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AppBand() {
+  if (!appLive) return <LettersCta id="app-band" title={<>Laugh, run and jump <em>again</em>.</>} pose="write" />;
   return (
     <section className="sec sec--tight" aria-labelledby="app-band">
       <div className="wrap">

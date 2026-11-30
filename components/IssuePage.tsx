@@ -2,9 +2,15 @@ import { Mdx } from './Mdx';
 import { Cat } from './Cat';
 import { Newsletter } from './Newsletter';
 import { PreferredSource } from './PreferredSource';
-import { dana } from '@/lib/site';
+import { appLive, dana } from '@/lib/site';
 import { type Issue } from '@/lib/newsletter';
 import { fmtDate } from '@/lib/articles';
+
+// Until the app is out, the web page drops the email's app line ("The app opens soon ... launch-day email").
+// The email itself keeps it: compose() reads issue.body, not issue.web.
+const APP_LINE = /app opens soon|launch-day email/i;
+const webBody = (md: string) =>
+  appLive ? md : md.split(/\n{2,}/).filter((p) => !APP_LINE.test(p)).join('\n\n');
 
 // One Class Notes issue on the site: the same letter that went out by email, with its sources listed here (the email
 // only links to this page). Reads like a letter: kind and number up top, the cat, the body, Dr. Kivlin's sign-off.
@@ -34,7 +40,7 @@ export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Iss
 
       <div className="read">
         <div className="prose">
-          <Mdx source={issue.web} slug={issue.slug} />
+          <Mdx source={webBody(issue.web)} slug={issue.slug} />
         </div>
 
         <div className="signoff">
