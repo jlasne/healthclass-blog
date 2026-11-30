@@ -9,11 +9,13 @@ Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, cal
 4. **Value before the ask.** The idea and the exercise come first.
 5. **1 action per issue**: read the full letter, use the tool the issue is about, or reply with 1 word. Ask it near the top (in the first 3 paragraphs) and again at the end, with the same link. A choice of letters that answers 1 question counts as 1 action (issue 12).
 6. **2 to 5 links**, the "Want the sources?" link the sender adds included. Link text says what happens next: "Read the full letter, with the sketch", never "click here".
-7. **Sentences of 25 words or fewer, with 1 comma at most.** Write in waves: never 3 sentences in a row of the same length band (short 3 to 8 words, medium 9 to 16, long 17 to 25).
+7. **Sentences of 25 words or fewer, with 1 comma at most.** Write in waves: never 3 sentences in a row of the same length band (short 3 to 8 words, medium 9 to 16, long 17 to 25). The ask line counts as a sentence, and a paragraph break does not start a new run (only a list, a bold heading or the greeting does).
 8. **No em dashes, no en dashes, no semicolons.** Use "to" for ranges: "3 to 6 months".
 9. **Zero words to avoid.** The weasel words first: very, really, just, actually, quite, maybe, some, many, often, simply, a bit. Also hype words (unlock, boost, master, hack, journey, essential), office words (utilize, regarding, in order to) and robot transitions (moreover, additionally, ultimately). The full list is in `check.mjs`.
 10. **No app line until the app is out.** No "the app opens soon", no launch-day email link, no store link. The site and the sender also drop any such paragraph.
-11. **Body under 350 words.** Numbers over adjectives, simple words a 9-year-old knows, Dr. Kivlin's first person.
+11. **No question answered right away** ("New here? Start with..." or "How long until it works? 12 weeks."). Say it straight: "Plan on 12 weeks." A question to the reader that you leave open is fine ("Which group will you be in?").
+12. **The subject keeps its promise.** If the subject says "week by week", the body goes week by week.
+13. **Body under 350 words.** Numbers over adjectives, simple words a 9-year-old knows, Dr. Kivlin's first person.
 
 ## Body order
 `Hi {{first_name|there}},`, the first line, the ask (1 line with the link), the idea with a source mark like [1] after each number, **Try it today: name**, **A question I hear in clinic** (answered in 3 to 5 lines), **See a doctor if** (only when the topic has warning signs), the ask again, `Dr. Kivlin` (the sign-off), then **Sources** as a numbered list, copied exactly from the letter or the resource.
@@ -26,4 +28,4 @@ Bold lines, never # headings. No header and no footer: MailCheap adds the author
 Facts come only from content/articles, content/resources and the fiber guide (lib/fiber.ts). Never invent a fact, a number, a quote or a study. No prices, no free trial.
 
 ## Before an issue ships
-Run `node newsletter/check.mjs` (issues 05 to the last, plus welcome.md) and fix every line it prints. It checks the subject length, sentence length, commas, dashes, semicolons, the words to avoid, the links, the 1 action, the waves, the first line and any app line. Then read the issue out loud once.
+Run `node newsletter/check.mjs` (issues 05 to the last, plus welcome.md) and fix every line it prints. It checks the subject length, sentence length, commas, dashes, semicolons, the words to avoid, the links, the 1 action, the waves, short questions answered right away, the first line and any app line. On welcome.md it checks that the 1-word reply is asked near the top and at the end and that its link reads as a fact, never as a second ask. Then read the issue out loud once.

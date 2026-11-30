@@ -94,11 +94,27 @@ function check(file, raw, { issue = true } = {}) {
     if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
     else if (at.at(-1) < paras.length - 3) fails.push('the last ask is not at the end');
   }
+  // welcome: the 1 action is a 1-word reply, asked near the top and again at the end. A link there is a read, never an ask.
+  if (!issue) {
+    const at = paras.map((p, i) => (/\breply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
+    if (at.length < 2 || at[0] > 2) fails.push(`the reply ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
+    else if (at.at(-1) < paras.length - 3) fails.push('the last reply ask is not at the end');
+    for (const p of paras.filter((x) => /\]\(https?:/.test(x))) {
+      if (/^(?:\[)?(read|see|click|open|start|try|go|visit|check)\b/i.test(p) || /:\s*\[/.test(p)) fails.push(`a link phrased as an ask (2 actions): "${p}"`);
+    }
+  }
+  // a question answered right away ("The secret? Consistency."): a question of 4 words or fewer with more text after it
+  for (const line of [subj, ...body.split('\n')]) {
+    const m = /(?:^|[.!]\s+)((?:\S+\s+){0,3}\S+\?)\s+\S/.exec(line.replace(/^\s*(?:[-*]|\d+\.)\s+/, '').replace(/\*\*/g, ''));
+    if (m && !/^["“]/.test(m[1])) fails.push(`a question answered right away: "${line.trim()}"`);
+  }
   const replies = sentences(body).filter((s) => /\breply\b/i.test(s));
   if (issue && replies.length && targets.length) fails.push(`a reply ask next to a link ask (2 actions): "${replies[0]}"`);
   // waves: never 3 sentences in a row in the same length band. A list, a bold heading or the greeting starts a new run.
-  const runs = body.split(/\n(?=\s*(?:[-*]|\d+\.)\s|\*\*[^*]+\*\*\s*$|Hi \{\{)|(?<=\n\s*(?:[-*]|\d+\.)\s[^\n]*)\n|(?<=\*\*\s*)\n/m)
-    .filter((b) => !/^\s*(?:[-*]|\d+\.)\s/.test(b) && !/^\s*\*\*[^*]+\*\*\s*$/.test(b) && !/^\s*Hi \{\{/.test(b));
+  // The greeting line is taken out first, so the prose right after it is checked too.
+  const runs = body.replace(/^\s*Hi \{\{[^\n]*\n/, '')
+    .split(/\n(?=\s*(?:[-*]|\d+\.)\s|\*\*[^*]+\*\*\s*$)|(?<=\n\s*(?:[-*]|\d+\.)\s[^\n]*)\n|(?<=\*\*\s*)\n/m)
+    .filter((b) => !/^\s*(?:[-*]|\d+\.)\s/.test(b) && !/^\s*\*\*[^*]+\*\*\s*$/.test(b));
   for (const run of runs) {
     const prose = sentences(run);
     for (let i = 2; i < prose.length; i++) {
