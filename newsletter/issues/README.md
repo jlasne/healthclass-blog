@@ -1,11 +1,29 @@
 # Class Notes issues: one file per email
-The sender takes the next `NN-slug.md` in file-name order every Wednesday and Sunday, 7:00 AM Eastern (MailCheap). Skip this README: it is not an issue.
-Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, calendar, write...), `tone` (rosy, plum, blush or sky), `subject` (2 to 7 words, under 60 characters), `preview` (one number or promise, under 110 characters), `slug` (kebab-case, unique, equal to the file name without `NN-`: the issue's web address).
-Body order: `Hi {{first_name|there}},`, a hook, the idea with a source mark like [1] after each number, **Try it today: name**, **A question I hear in clinic** (answered in 3 to 5 lines), **See a doctor if** (only when the topic has warning signs).
-Then one main link (the letter, the resource or the fiber guide), the app line once, `Dr. Kivlin` (the sign-off), and **Sources** as a numbered list, copied exactly from the letter or the resource. The email does not show the list: it links to the issue's page, https://www.healthclass.app/letters/<slug>, which shows every sent issue with its sources (the sender and the site both read this file).
-Letter issues end with "Read the full letter, with the sketch:" and the letter's link at https://www.healthclass.app/letters/<slug>.
-Rules: body under 350 words, sentences under 30 words, no em or en dashes, numbers over adjectives, simple words, Dr. Kivlin's first person.
-Naming: name her Dr. Kivlin (credential line: Dr. Kivlin, board-certified urologist). The letter and Instagram persona are Dr. Hapee Bladder. Never Dr. Dana.
+The sender takes the next `NN-slug.md` in file-name order every Wednesday and Sunday, 7:00 AM Eastern (MailCheap). Skip this README: it is not an issue. Never edit a file that was already sent (01 to 04 went out Nov 18, 22, 25 and 29).
+Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, calendar, write...), `tone` (rosy, plum, blush or sky), `subject`, `preview`, `slug` (kebab-case, unique, equal to the file name without `NN-`: the issue's web address). The subject is also the page title and the preview is the page's first line, so both must be true to the body.
+
+## The rules (from the email writing skill)
+1. **Subject under 50 characters**, the payoff in the first 5 words. A number, a result or a real question. No labels like "Issue 12".
+2. **Preview adds 1 new fact** from the body. It never repeats the subject.
+3. **First line about her**: "you" or "your" with a number, a result or a tension.
+4. **Value before the ask.** The idea and the exercise come first.
+5. **1 action per issue**: read the full letter, use the tool the issue is about, or reply with 1 word. Ask it near the top (in the first 3 paragraphs) and again at the end, with the same link. A choice of letters that answers 1 question counts as 1 action (issue 12).
+6. **2 to 5 links**, the "Want the sources?" link the sender adds included. Link text says what happens next: "Read the full letter, with the sketch", never "click here".
+7. **Sentences of 25 words or fewer, with 1 comma at most.** Write in waves: never 3 sentences in a row of the same length band (short 3 to 8 words, medium 9 to 16, long 17 to 25).
+8. **No em dashes, no en dashes, no semicolons.** Use "to" for ranges: "3 to 6 months".
+9. **Zero words to avoid.** The weasel words first: very, really, just, actually, quite, maybe, some, many, often, simply, a bit. Also hype words (unlock, boost, master, hack, journey, essential), office words (utilize, regarding, in order to) and robot transitions (moreover, additionally, ultimately). The full list is in `check.mjs`.
+10. **No app line until the app is out.** No "the app opens soon", no launch-day email link, no store link. The site and the sender also drop any such paragraph.
+11. **Body under 350 words.** Numbers over adjectives, simple words a 9-year-old knows, Dr. Kivlin's first person.
+
+## Body order
+`Hi {{first_name|there}},`, the first line, the ask (1 line with the link), the idea with a source mark like [1] after each number, **Try it today: name**, **A question I hear in clinic** (answered in 3 to 5 lines), **See a doctor if** (only when the topic has warning signs), the ask again, `Dr. Kivlin` (the sign-off), then **Sources** as a numbered list, copied exactly from the letter or the resource.
+The email does not show the list: the sender adds 1 line, "**Want the sources?** See all 3 on this letter's page", linking to https://www.healthclass.app/letters/<slug>, which shows every sent issue with its sources.
+Letter issues link to the letter at https://www.healthclass.app/letters/<letter-slug>.
+
+## Naming and facts
+Name her Dr. Kivlin (credential line: Dr. Kivlin, board-certified urologist). The sender and Instagram persona are Dr. Hapee Bladder. Never Dr. Dana.
 Bold lines, never # headings. No header and no footer: MailCheap adds the author, the unsubscribe link and the postal address.
-Facts come only from content/articles, content/resources and the fiber guide (lib/fiber.ts). No prices, no free trial.
-Before an issue ships: count the words, grep for em and en dashes, check sentence length and subject length.
+Facts come only from content/articles, content/resources and the fiber guide (lib/fiber.ts). Never invent a fact, a number, a quote or a study. No prices, no free trial.
+
+## Before an issue ships
+Run `node newsletter/check.mjs` (issues 05 to the last, plus welcome.md) and fix every line it prints. It checks the subject length, sentence length, commas, dashes, semicolons, the words to avoid, the links, the 1 action, the waves, the first line and any app line. Then read the issue out loud once.
