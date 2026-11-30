@@ -1,6 +1,6 @@
 ---
-subject: "Build a 25-gram day"
-preview: "Your goal is 25 to 35 grams of fiber a day. Here is 1 day from my food chart that gets you there."
+subject: "A 25.5-gram fiber day, meal by meal"
+preview: "Your goal is 25 to 35 grams a day. Here is 1 day from my food chart that gets you there."
 slug: "build-a-25-gram-day"
 topic: "Fiber"
 cat: "write"
@@ -8,7 +8,9 @@ tone: "blush"
 ---
 Hi {{first_name|there}},
 
-25 to 35 grams of fiber a day. That is the goal in the guide I give every patient [1].
+Your goal is 25 to 35 grams of fiber a day, from the guide I give every patient [1].
+
+Build your own day with my food chart: [open my fiber guide](https://www.healthclass.app/dana-kivlin/fiber)
 
 Here is 1 day from my food chart that reaches 25.5 grams:
 
@@ -19,7 +21,7 @@ Here is 1 day from my food chart that reaches 25.5 grams:
 
 That day mixes both kinds of fiber. Soluble fiber is the softener: it forms a gel and keeps moisture in your stool. Insoluble fiber is the bulker: it bulks up stool and stretches the bowel to trigger movement [1].
 
-Why does a urologist care? Less constipation means a lower risk of pelvic floor problems, like bladder leaks and vaginal prolapse [1].
+As a urologist, I care about your fiber because less constipation means a lower risk of pelvic floor problems. Those include bladder leaks and vaginal prolapse [1].
 
 4 steps I go over with my patients:
 
@@ -28,7 +30,7 @@ Why does a urologist care? Less constipation means a lower risk of pelvic floor 
 3. **Go slow.** Add only a few grams a week. Your body adjusts and bloating stays low.
 4. **Food first.** The best health data is on fiber from food. Supplements alone are not enough.
 
-Far from 25 today? Climb there over a few weeks.
+If you are far from 25 today, climb there over a few weeks.
 
 **Try it today: count your grams**
 
@@ -40,11 +42,21 @@ Far from 25 today? Climb there over a few weeks.
 
 "Which foods help constipation the most?"
 
-My short list: raspberries and blackberries, kiwi, oatmeal, and pears, apples and prunes. Prunes add sorbitol, a natural laxative. Then chia and flax seeds, beans and legumes, and greens like broccoli and Brussels sprouts. If you start anywhere, start there.
+My short list starts here:
 
-Open my fiber guide and build your own day: [Fiber, the superfood](https://www.healthclass.app/dana-kivlin/fiber)
+- Raspberries and blackberries.
+- Kiwi and oatmeal.
+- Pears, apples and prunes. Prunes add sorbitol, a natural laxative.
 
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+Next on the list:
+
+- Chia and flax seeds.
+- Beans and legumes.
+- Greens like broccoli and Brussels sprouts.
+
+If you start anywhere, start there.
+
+[Open my fiber guide and build your own day](https://www.healthclass.app/dana-kivlin/fiber)
 
 Dr. Kivlin
 

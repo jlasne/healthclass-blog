@@ -1,6 +1,6 @@
 ---
-subject: "56 versus 6"
-preview: "56% of women who trained reported cure. 6% without training. If you keep 1 number, keep this one."
+subject: "56 versus 6: the Kegel number to keep"
+preview: "In a Cochrane review, 56% of women who trained reported cure. Without training, 6% did."
 slug: "56-versus-6"
 topic: "Kegels"
 cat: "cheer"
@@ -8,39 +8,39 @@ tone: "rosy"
 ---
 Hi {{first_name|there}},
 
-If you remember 1 number from my letters, make it this one: 56%.
+If you keep 1 number from my letters, make it 56%.
 
-In a Cochrane review, 56% of women with stress leaks who did pelvic floor muscle training reported cure. In the groups without training, 6% did [1].
+In a Cochrane review, 56% of women with stress leaks who did pelvic floor muscle training reported cure. Without training, 6% did [1].
 
-A Cochrane review pools the best trials on one question. This number comes from 4 trials and 165 women, after 3 to 6 months of training [1].
+See the sketch: [read 56 versus 6](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
 
-Cure is the high bar. Count the women who were cured or improved, and it was 74% with training against 11% without (3 trials, 242 women). Women who trained also had about 1 fewer leak every 24 hours (7 trials, 432 women) [1].
+A Cochrane review pools the best trials on 1 question. This number comes from 4 trials and 165 women, after 3 to 6 months of training [1].
+
+Cure is the high bar. Count the women who were cured or improved: 74% with training against 11% without (3 trials, 242 women). Women who trained also had about 1 fewer leak every 24 hours (7 trials, 432 women) [1].
 
 That is why every guideline puts it first:
 
-- **NICE, UK:** at least 3 months of supervised training, first, for stress or mixed leaks [2].
-- **ACOG, US:** effective first-line care for stress, urgency and mixed leaks [3].
-- **AUA, US:** pelvic floor exercises are a non-surgical option [4].
+- **NICE (UK):** at least 3 months of supervised training first, for stress or mixed leaks [2].
+- **ACOG (US):** effective first-line care for stress, urgency and mixed leaks [3].
+- **AUA (US):** pelvic floor exercises are a non-surgical option [4].
 
 First-line means: start here, before pills or procedures.
 
-One catch. In a Swedish trial of 123 women, 55.7% of those given a training app rated themselves much improved, versus 5% without it. Yet at 3 months, 41% of app users still trained every day [5]. The method works. The habit is the hard part.
+One catch. In a Swedish trial of 123 women, 55.7% of those with a training app rated themselves much improved. Without it, 5% did. Yet at 3 months, 41% of app users still trained every day [5]. The method works. The habit is the hard part.
 
 **Try it today: today's 3 sets**
 
-8 lifts of 3 seconds, each followed by 6 seconds of let-go. Once in the morning, once at lunch, once in the evening. That is the NICE floor: 8 contractions, 3 times a day [2].
+8 lifts of 3 seconds. Give each one 6 seconds of let-go. Do a set in the morning, at lunch and in the evening. That is the NICE floor: 8 contractions 3 times a day [2].
 
 **A question I hear in clinic**
 
 "Do Kegels work for urge leaks too?"
 
-US guidelines (ACOG) call pelvic floor training effective first-line care for stress, urgency and mixed leaks [3]. The strongest cure numbers come from women with stress leaks. Urgency leaks have their own plan, so build it with your doctor.
+US guidelines (ACOG) call pelvic floor training effective first-line care for stress, urgency and mixed leaks [3]. The strongest cure numbers come from women with stress leaks, and urge leaks have their own plan. Build it with your doctor.
 
 56 versus 6. Which group will you be in, 12 weeks from today?
 
-Read the full letter, with the sketch: [56 versus 6](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
-
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+[Read 56 versus 6, with the sketch](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
 
 Dr. Kivlin
 
