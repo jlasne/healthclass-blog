@@ -11,7 +11,7 @@ is being set up.
    Naming: the sender is Dr. Hapee Bladder; the letters name her Dr. Kivlin and sign "Dr. Kivlin". Never Dr. Dana.
    Authenticate the domain (SPF, DKIM, DMARC) in MailCheap's deliverability settings.
 2. Turn on confirmed opt-in if you want it (MailCheap sends the confirmation email itself).
-3. Paste `welcome.md` as the welcome email.
+3. Paste `welcome.md` in Settings, Welcome email: the Subject line, the Preview line, then the body below them. Fill in the legal entity name and the postal address in the footer first (or drop that line if MailCheap adds its own address footer).
 4. Create a **signups-only** API key, then: `npx convex env set MAILCHEAP_API_KEY <key>` (and
    `MAILCHEAP_NEWSLETTER <slug>` if the account has more than one newsletter).
 5. Optional: MailCheap can read `https://www.healthclass.app/feed.xml` for an RSS digest.

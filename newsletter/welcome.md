@@ -1,27 +1,23 @@
-Subject: You're in: letters every Wednesday and Sunday
-Preview: Each one brings 1 idea, 1 exercise and 1 question.
+Subject: You're in. 1 question before you delete me
+Preview: If your bladder could text me 1 word, what would it say?
 
 Hi {{first_name|there}},
 
-Your first letter comes on the next Wednesday or Sunday, at 7:00 AM Eastern.
+You're in. Before you forget me, hit reply and answer 1 question in 1 word.
 
-Before it does, tell me 1 thing: what brought you here? Reply with 1 word.
+If your bladder could text me 1 word, what would it say?
 
-I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. On Instagram, I'm Dr. Hapee Bladder.
+Leaky, urgent and happy all count. I read every reply.
 
-Every Wednesday and Sunday, you get 1 short letter with 3 parts:
+I'm Dr. Kivlin, a board-certified urologist known on Instagram as Dr. Hapee Bladder.
 
-1. **1 idea.** What the research says in plain words, with its source.
-2. **1 exercise.** A 2-minute move to try the same day.
-3. **1 question.** One I hear in clinic, with my answer.
+Every Wednesday and Sunday at 7:00 AM Eastern, you get a free letter from me that takes 3 minutes to read.
 
-The letter [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor) shows where your pelvic floor is. It takes 3 minutes to read.
+Your word helps me pick what to write next. So hit reply: what does your bladder say?
 
-It's free: 2 emails a week. You can leave in 1 click at the bottom of any letter.
+Dr. Kivlin
 
-So, what brought you here? Reply with 1 word, like leaks or pregnancy. I read the replies, and they decide what I write next.
-
-Dr. Kivlin, board-certified urologist
+P.S. Move this email to your main inbox, so my next letter finds you.
 
 ---
 Class Notes is education, not medical advice. In an emergency, call 911.
