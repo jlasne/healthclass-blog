@@ -14,12 +14,19 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
 };
 
+// each drawn person, by its front matter `figure`
+const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
+  'human-breathing': HumanBreathing,
+  'human-bridge': HumanBridge,
+};
+
 export function ExerciseFigure({ r }: { r: Resource }) {
   const human = !!r.figure && !!r.cue?.length;
+  const Fig = FIGURE[r.figure ?? 'human-breathing'];
   return (
     <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
       <div className={s.figArt}>
-        {human ? (r.figure === 'human-bridge' ? <HumanBridge id={r.slug} phases={r.cue!} /> : <HumanBreathing id={r.slug} phases={r.cue!} />) : <Cat pose={r.cat} width={300} priority />}
+        {human ? <Fig id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
         {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? CAPTION[r.figure!] : undefined} /> : null}
       </div>
       <div className={s.figFacts}>

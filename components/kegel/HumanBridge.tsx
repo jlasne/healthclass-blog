@@ -145,7 +145,7 @@ function css(cls: string, phases: CuePhase[]) {
     `.${cls} svg{display:block;width:100%;height:auto;overflow:visible}`,
     `.${cls} .bb-j{transform-box:view-box;transform-origin:0 0}`,
     `.${cls} .bb-pf{transform-box:fill-box;transform-origin:0 50%}`,
-    `.${cls} .bb-pf path{stroke-width:${r2((PEN / W) * 100)}cqw}`,
+    `.${cls} .bb-pf path{stroke-width:${r2((2.4 / W) * 100)}cqw}`, // the pelvic floor: 2.4 units, a little bolder than the pen
     `.${cls} .bb-arrow{transform-box:fill-box}`,
     `.${cls} text{font-family:var(--hand);font-weight:700;font-size:21px;fill:${INK}}`,
     `.${cls} text tspan{fill:var(--rose-ink)}`,
