@@ -45,7 +45,7 @@ function emailPart(raw) {
 function sentences(body) {
   const text = body
     .replace(/\{\{first_name\|there\}\}/g, 'there')
-    .replace(/\b(Dr|Mr|Mrs|Ms|vs|e\.g|i\.e)\. /g, '$1\u00a0')
+    .replace(/\b(Dr|Mr|Mrs|Ms|vs|e\.g|i\.e|P\.S)\. /g, '$1\u00a0')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\s*\[\d+\]/g, '')
     .replace(/\*\*/g, '')
