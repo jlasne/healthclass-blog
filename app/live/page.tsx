@@ -17,6 +17,8 @@ export const metadata = meta({
   title: 'Live with Dr. Kivlin: every month of 2027, for members',
   description: 'A live with Dr. Kivlin, board-certified urologist, every month of 2027. Members get the replay of every live from the day they join.',
   path: '/live',
+  // hidden (founder, November 30, 2026): reachable by its address, linked nowhere, not in the sitemap, never in search
+  noindex: true,
 });
 
 const fmt = (t: number) => new Date(t).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short' });
@@ -63,13 +65,13 @@ export default async function Page() {
           <span className="eyebrow">Only for the list</span>
           <h2 id="how" className="h2">How to <em>join</em>.</h2>
           <ol className="join-steps">
-            <li className="tone--rosy"><b>Go premium in the app</b><span>{appLive ? 'Monthly or Yearly.' : 'The app opens soon.'}</span></li>
+            <li className="tone--rosy"><b>Go premium in the app</b><span>Monthly or Yearly.</span></li>
             <li className="tone--sky"><b>Join the free letter</b><span>Every Wednesday and Sunday.</span></li>
             <li className="tone--plum"><b>Get your code in the app</b><span>The letter reminds you the week of the live.</span></li>
           </ol>
           <div className="live-how__join">
             <NewsletterForm source="/live#how" tag="live-date" cta="Join the letter" />
-            <a className="link live__app" href="/#get">{appLive ? 'Get the app' : 'The app opens soon: see it'}</a>
+            {appLive ? <a className="link live__app" href="/#get">Get the app</a> : <a className="link live__app" href="/letters">Get the free letters</a>}
           </div>
         </section>
         <JsonLd data={graph(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Live', path: '/live' }]))} />
