@@ -29,8 +29,8 @@ export default function Page() {
       <section className="hero hero--center hero--band">
         <div className="read">
           <div className="hero__cat" aria-hidden="true"><Cat pose="reading" width={260} priority /></div>
-          <h1 className="h1 h1--xl">Your pelvic floor, <em>explained</em>.</h1>
-          <p className="lede">Short letters for women. Free, every Wednesday and Sunday.</p>
+          <h1 className="h1 h1--xl">Health for women: feel <em>strong</em> in every moment of your life.</h1>
+          <p className="lede">2 short letters a week about your pelvic floor, bladder and body. Free.</p>
           <div className="hero__form"><NewsletterForm source="/letters#hero" tag="letters-hero" /></div>
         </div>
       </section>
