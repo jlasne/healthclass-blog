@@ -47,8 +47,7 @@ export function Footer() {
           <div>
             <h2>The class</h2>
             <ul>
-              <li><a href="/#get">Get the app</a></li>
-              <li><a href="/live">Live with Dr. Kivlin</a></li>
+              <li><a href="/letters">Get the free letters</a></li>
               <li><a href="/faq">FAQ and help</a></li>
             </ul>
           </div>
