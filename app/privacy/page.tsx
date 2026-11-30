@@ -45,7 +45,7 @@ export default function Page() {
               <li>Only a few things reach us: your email if you add it, the programs you ask us to tell you about, which first-question screen you reached (a number, never your answers), your purchases and your chats with us.</li>
               <li>On the website, we collect your email if you join Class Notes or sign in to the Q&amp;A, and the questions you send Dr. Kivlin.</li>
               <li>We sell no data, show no ads and run no tracking across apps or websites.</li>
-              <li>In the app, Settings, then Delete my data, erases everything on your phone and asks our server to erase the rest. You can also email {site.email}.</li>
+              <li>In the app, Settings, then Delete my data, erases everything on your phone, deletes your chat with us and asks our server to erase the rest. You can also email {site.email}.</li>
             </ul>
           </div>
 
@@ -68,9 +68,9 @@ export default function Page() {
           <p>When you buy, renew, cancel or end a plan, Superwall tells our website server (hosted by Convex) the event, the product, the end date, the anonymous app user ID and, if you added it in the app, your email. We use this only to let paid members into the monthly live Q&amp;A.</p>
 
           <h2 id="analytics">App usage and crashes</h2>
-          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives the random app ID, your phone&rsquo;s platform and app version, the screens you open, the buttons you tap (their names, never what you type), session lengths, your streak, whether you have a plan, purchase results and crash reports. It discards your IP address. It never receives your answers, your log, your program, your email or your photos. We use it to fix crashes and to make the class easier to follow. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID; to erase the old one at PostHog, email us. The website itself sends nothing to PostHog.</p>
+          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives the random app ID, your phone&rsquo;s platform and app version, the screens you open, the buttons you tap (their names, never what you type), session lengths, your streak, whether you have a plan, purchase results and crash reports. It discards your IP address. It never receives your answers, your log, your program, your email or your photos. We use it to fix crashes and to make the class easier to follow. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID. To erase the old one at PostHog, email us. The website itself sends nothing to PostHog.</p>
 
-          <h2 id="chat">Support chat (iPhone)</h2>
+          <h2 id="chat">Support chat</h2>
           <p>On iPhone and Android, Today and Settings open a chat with our team, run by Reception. When the app opens, Reception receives your phone&rsquo;s details: app version, phone model, iOS or Android version, language, region, time zone and whether notifications are on. When you chat, Reception receives what you write and the photos you send. From your first chat, it also receives your email if you added it, your plan, the day you joined, your week and day, your reminder time and your break dates. Never your answers to the first questions or your log. If you mention your health in the chat, we use it only to answer you.</p>
 
           <h2 id="website">The website</h2>
@@ -83,11 +83,11 @@ export default function Page() {
           </ul>
 
           <h2 id="newsletter">Class Notes, the newsletter</h2>
-          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the page you joined from and the date. If you join in the app, or when you sign up for the live Q&amp;A, we store your email in our database at Convex and pass it to MailCheap. We use your email to send the letters, twice a week, and nothing else. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
+          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the page you joined from and the date. If you join in the app, or when you sign up for the live Q&amp;A, we store your email in our database at Convex and pass it to MailCheap. We use your email to send the letters, twice a week, and the reminder before each Live with Dr. Kivlin, and nothing else. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
 
           <h2 id="qa">The live Q&amp;A with Dr. Kivlin</h2>
           <p>To sign in, you type the email you added in the app. Our server checks it against our list of paid members and, if it matches, emails you a one-time link through Resend. The answer on the page is the same for every email, so the page never shows whether someone has a plan. We store a scrambled form (a hash) of each link and sign-in key, never the key itself.</p>
-          <p>When you send a question, we store it with your email, the date and, only if you choose, your first name. Dr. Kivlin reads the questions without email addresses. The session runs on a video platform under its own privacy policy, named in your invite; joining is optional and your camera can stay off.</p>
+          <p>When you send a question, we store it with your email, the date and, only if you choose, your first name. Dr. Kivlin reads the questions without email addresses. The session runs on a video platform under its own privacy policy, named in your invite. Joining is optional and your camera can stay off.</p>
 
           <h2 id="processors">Who processes data for us</h2>
           <div className="tbl">
@@ -99,7 +99,7 @@ export default function Page() {
                 <tr><td>PostHog (EU)</td><td>App analytics and crash reports</td><td>Random app ID, screens, button names, purchase results, crashes</td></tr>
                 <tr><td>Supabase</td><td>App database</td><td>Email, Notify me requests, screen numbers</td></tr>
                 <tr><td>Convex</td><td>Website database</td><td>Newsletter emails, paid members, Q&amp;A questions, sign-in hashes</td></tr>
-                <tr><td>Vercel</td><td>Website hosting, visit counts</td><td>Technical request data; page views with no cookies and no IP address</td></tr>
+                <tr><td>Vercel</td><td>Website hosting, visit counts</td><td>Technical request data. Page views with no cookies and no IP address</td></tr>
                 <tr><td>MailCheap</td><td>The website signup form, sending Class Notes</td><td>Email, signup page and date</td></tr>
                 <tr><td>Resend</td><td>Sending Q&amp;A sign-in links</td><td>Email</td></tr>
                 <tr><td>Reception</td><td>Support chat on iPhone and Android</td><td>See Support chat above</td></tr>
