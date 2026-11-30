@@ -1,0 +1,58 @@
+/* Proposal B: a lesson first. The move sits under the title on a phone, beside it on a computer. */
+.page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 22px 20px 88px; }
+
+.hero { display: grid; grid-template-areas: "intro" "move" "cta"; gap: 0; }
+.intro { grid-area: intro; }
+.move { grid-area: move; position: relative; margin-top: 20px; }
+.cta { grid-area: cta; margin-top: 20px; }
+
+.title { margin: 0; font: 400 clamp(38px, 6.4vw, 72px)/1.04 var(--serif); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.title em { font-style: italic; color: var(--plum); }
+.lede { margin: 12px 0 0; font: 400 18px/1.45 var(--sans); color: var(--ink-2); max-width: 30em; }
+.ref { display: inline-block; margin-left: 2px; font: 600 12px/1 var(--sans); color: var(--plum); vertical-align: super; text-decoration: none; }
+.ref:hover { text-decoration: underline; }
+
+.by { display: flex; align-items: center; gap: 12px; margin-top: 14px; font: 600 15px/1.3 var(--sans); color: var(--plum-deep); }
+
+.cat { position: absolute; right: -6px; top: -8px; width: 104px; height: auto; }
+.steps { margin: 0; padding: 0 100px 0 0; list-style: none; counter-reset: none; }
+.steps li { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; font: 400 19px/1.35 var(--serif); color: var(--ink); letter-spacing: -.005em; }
+.n { flex: none; width: 22px; font: 700 26px/1 var(--hand); color: var(--plum); text-align: center; }
+.dose { margin: 10px 0 0 34px; font: 600 16px/1.4 var(--sans); color: var(--plum); }
+.bar { margin: 6px 0 0 30px; }
+
+.rule { margin: 56px 0 36px; }
+.h2 { margin: 0; font: 400 clamp(28px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.sub { margin: 6px 0 14px; font: 400 16px/1.45 var(--sans); color: var(--muted); }
+
+.tools { margin: 0; padding: 0; list-style: none; }
+.tools li { border-bottom: 1px solid var(--hair); }
+.tools a { display: block; padding: 14px 0; text-decoration: none; }
+.toolName { display: inline-flex; align-items: center; gap: 10px; font: 600 19px/1.3 var(--sans); color: var(--plum); }
+.toolLine { display: block; margin-top: 3px; font: 400 16px/1.45 var(--sans); color: var(--ink-2); }
+.tools a:hover .toolName { text-decoration: underline; text-underline-offset: 4px; }
+
+.letters { margin: 12px 0 0; padding: 0; list-style: none; }
+.letters li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.letters a { font: 400 21px/1.25 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.letters a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: 4px; }
+.letters span { font: 500 14px/1.3 var(--sans); color: var(--muted); }
+.all { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font: 600 17px/1 var(--sans); color: var(--plum); text-decoration: none; }
+.all:hover { text-decoration: underline; text-underline-offset: 4px; }
+.src { margin: 26px 0 0; font: 500 13px/1.5 var(--sans); color: var(--muted); }
+.src a { color: var(--plum); }
+
+@media (min-width: 860px) {
+  .page { padding-top: 64px; }
+  .hero { grid-template-columns: 1.05fr 1fr; grid-template-areas: "intro move" "cta move"; column-gap: 64px; align-items: start; }
+  .cta { margin-top: 28px; }
+  .move { margin-top: 0; padding: 120px 0 0 32px; border-left: 1.5px solid var(--hair); }
+  .cat { left: 24px; right: auto; top: -12px; width: 140px; }
+  .steps { padding-right: 0; }
+  .steps li { font-size: 24px; padding: 9px 0; }
+  .lede { font-size: 20px; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .letters { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .letters li { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .letters span { flex: none; }
+}
