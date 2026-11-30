@@ -1,6 +1,6 @@
 ---
 subject: "Stop stopping your pee"
-preview: "As a urologist, I would retire this Kegel tip. Here are 3 better ways to find the muscle."
+preview: "No guideline recommends stopping your pee midstream. Here are 3 better ways."
 slug: "stop-stopping-your-pee"
 topic: "Habits"
 cat: "worry"

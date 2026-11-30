@@ -1,6 +1,6 @@
 ---
-subject: "New here? Start with these 3 letters"
-preview: "From Dr. Kivlin, board-certified urologist: the 3 letters I would read first."
+subject: "Start Class Notes with these 3 letters"
+preview: "6 in 10 US women leaked in the past year. Letter 1 starts there."
 slug: "start-here"
 topic: "Start here"
 cat: "hello"

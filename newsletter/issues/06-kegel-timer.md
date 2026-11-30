@@ -12,7 +12,7 @@ You know the 2 halves of a Kegel now: the lift and the let-go. The hard part is 
 
 Our site now has a free Kegel timer. It runs in your browser: [open the Kegel timer](https://www.healthclass.app/resources/tools/kegel-timer)
 
-1. Pick a routine. New to Kegels? Start with Starter holds.
+1. Pick a routine. If Kegels are new to you, start with Starter holds.
 2. Press Start. While the circle fills, squeeze and lift. While it empties, let go.
 3. Breathe out as you lift. Breathe in as you relax.
 
