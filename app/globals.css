@@ -1318,3 +1318,8 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
   .issue-nav { grid-template-columns: 1fr; }
   .issue-nav a[data-next] { text-align: left; }
 }
+
+/* /letters hero: the "Health for women" kicker over a shorter headline, sized to read in 3 lines on a phone */
+.hero--center .eyebrow--center { justify-content: center; margin-top: 6px; }
+.letters-h1 { margin-top: 14px; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.08; max-width: 14ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.letters-h1 + .lede { text-wrap: balance; max-width: 30ch; }

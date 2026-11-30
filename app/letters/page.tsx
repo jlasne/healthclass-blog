@@ -29,9 +29,10 @@ export default function Page() {
       <section className="hero hero--center hero--band">
         <div className="read">
           <div className="hero__cat" aria-hidden="true"><Cat pose="reading" width={260} priority /></div>
-          <h1 className="h1 h1--xl">Health for women: feel <em>strong</em> in every moment of your life.</h1>
-          <p className="lede">2 short letters a week about your pelvic floor, bladder and body. Free.</p>
-          <div className="hero__form"><NewsletterForm source="/letters#hero" tag="letters-hero" /></div>
+          <span className="eyebrow eyebrow--center">Health for women</span>
+          <h1 className="h1 h1--xl letters-h1">Feel <em>strong</em> in every moment of your life.</h1>
+          <p className="lede">2 short letters a week about your pelvic floor, bladder and body.</p>
+          <div className="hero__form"><NewsletterForm source="/letters#hero" tag="letters-hero" fine="Free, every Wednesday and Sunday. Unsubscribe in 1 click." /></div>
         </div>
       </section>
       <section className="read archive" aria-label="All letters" style={{ paddingBottom: 72 }}>
