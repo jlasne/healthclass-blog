@@ -1,0 +1,45 @@
+/* Proposal A: a short note on the paper. One narrow column, left aligned, like a page of writing paper. */
+.page { width: 100%; max-width: 640px; margin: 0 auto; padding: 28px 20px 88px; }
+
+.note { position: relative; }
+.cat { position: absolute; top: -6px; right: -8px; width: 96px; height: auto; }
+.title {
+  margin: 0; padding-right: 92px; font: 400 clamp(38px, 7vw, 64px)/1.04 var(--serif); letter-spacing: -.03em;
+  color: var(--ink); text-wrap: balance;
+}
+.title em { font-style: italic; color: var(--plum); }
+.bar { margin: 14px 0 0 2px; }
+
+.lines { margin-top: 18px; }
+.lines p { margin: 0 0 10px; font: 400 20px/1.45 var(--sans); color: var(--ink-2); max-width: 30em; }
+.ref {
+  display: inline-block; margin-left: 2px; font: 600 12px/1 var(--sans); color: var(--plum);
+  vertical-align: super; text-decoration: none;
+}
+.ref:hover { text-decoration: underline; }
+
+.sign { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.name { display: block; font: 700 40px/1 var(--hand); color: var(--plum); transform: rotate(-3deg); transform-origin: left center; }
+.who { display: block; margin-top: 6px; font: 500 14px/1.35 var(--sans); color: var(--muted); }
+
+.cta { margin-top: 22px; }
+
+.rule { margin: 56px 0 40px; }
+
+.h2 { margin: 0 0 8px; font: 400 clamp(28px, 4vw, 36px)/1.1 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { border-bottom: 1px solid var(--hair); }
+.rows a { display: flex; flex-direction: column; gap: 3px; padding: 15px 0; text-decoration: none; }
+.rowTitle { font: 400 21px/1.25 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.rows a:hover .rowTitle { color: var(--plum); text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 4px; }
+.rowMeta { font: 500 14px/1.3 var(--sans); color: var(--muted); }
+.src { margin: 22px 0 0; font: 500 13px/1.5 var(--sans); color: var(--muted); }
+.src a { color: var(--plum); }
+
+@media (min-width: 720px) {
+  .page { padding-top: 64px; }
+  .cat { width: 132px; top: -24px; right: -40px; }
+  .title { padding-right: 96px; }
+  .rows a { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .rowMeta { flex: none; }
+}
