@@ -1,5 +1,7 @@
-/* the paper, plain: covers the shared glow behind the page */
-.paper { background: var(--bg); width: 100%; }
+/* the paper, plain: a fixed layer of plain paper over the shared glow (body::before), from the header to the
+   footer, so no glow band or hard edge shows around the content */
+.paper { width: 100%; }
+.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
 
 /* Proposal A: a short note on the paper. One narrow column, left aligned, like a page of writing paper. */
 .page { width: 100%; max-width: 640px; margin: 0 auto; padding: 28px 20px 88px; }
@@ -23,7 +25,6 @@
 
 .sign { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 .name { display: block; font: 700 40px/1 var(--hand); color: var(--plum); transform: rotate(-3deg); transform-origin: left center; }
-.who { display: block; margin-top: 6px; font: 500 14px/1.35 var(--sans); color: var(--muted); }
 
 .cta { margin-top: 22px; }
 

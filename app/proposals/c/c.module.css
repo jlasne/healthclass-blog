@@ -1,5 +1,7 @@
-/* the paper, plain: covers the shared glow behind the page */
-.paper { background: var(--bg); width: 100%; }
+/* the paper, plain: a fixed layer of plain paper over the shared glow (body::before), from the header to the
+   footer, so no glow band or hard edge shows around the content */
+.paper { width: 100%; }
+.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
 
 /* Proposal C: a sketchbook index. Text links on the paper, small cat sketches in a margin column. */
 .page { width: 100%; max-width: 920px; margin: 0 auto; padding: 26px 20px 88px; }

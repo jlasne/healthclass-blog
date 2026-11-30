@@ -1,5 +1,7 @@
-/* the paper, plain: covers the shared glow behind the page */
-.paper { background: var(--bg); width: 100%; }
+/* the paper, plain: a fixed layer of plain paper over the shared glow (body::before), from the header to the
+   footer, so no glow band or hard edge shows around the content */
+.paper { width: 100%; }
+.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
 
 /* Proposal B: a lesson first. The move sits under the title on a phone, beside it on a computer. */
 .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 22px 20px 88px; }
@@ -31,7 +33,9 @@
 .tools { margin: 0; padding: 0; list-style: none; }
 .tools li { border-bottom: 1px solid var(--hair); }
 .tools a { display: block; padding: 14px 0; text-decoration: none; }
-.toolName { display: inline-flex; align-items: center; gap: 10px; font: 600 19px/1.3 var(--sans); color: var(--plum); }
+.toolName { display: block; font: 600 19px/1.3 var(--sans); color: var(--plum); }
+.keep { white-space: nowrap; }
+.toolName svg { margin-left: 8px; vertical-align: -3px; }
 .toolLine { display: block; margin-top: 3px; font: 400 16px/1.45 var(--sans); color: var(--ink-2); }
 .tools a:hover .toolName { text-decoration: underline; text-underline-offset: 4px; }
 
