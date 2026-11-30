@@ -76,8 +76,8 @@ exercises" below is ticked. Then the routine goes back to the list alone.
   `--first-parent -m` lists pages in the order they reached `main`, so a merged branch with older commits counts on
   the day of its merge.
 - **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
-  that page's woman today in place of a new Kegel page ("Drawing the woman" below; start from the branch
-  `origin/claude/figure-<slug>` when it exists), and take today's page from "The list" (step 1). Still one new page and
+  that page's woman today in place of a new Kegel page ("Drawing the woman" below; start again from the closest
+  existing figure), and take today's page from "The list" (step 1). Still one new page and
   one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
   commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
   `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new pages, and the
@@ -117,9 +117,8 @@ new one, and the full quality checklist.
    FIGURES.md: style, anatomy at every frame, joints joined, timing, still frame, colors from the tokens only. Fix,
    build and shoot again. One fix and a new pair of shots is a round.
 6. **Fallback.** If after 2 rounds a checklist line still fails, publish the page that day with the cat and the cue
-   loop (no `figure:` line), and leave the unfinished file out of `main`: push it to the branch
-   `claude/figure-<slug>` so the retry starts from it. Tick the page's line with `(figure owed, tries: 1)`. Say it in
-   the founders' report: the page, the checklist line that failed, the branch. The next Kegel day retries it ("A figure
+   loop (no `figure:` line), and leave the unfinished file out of `main` (delete it before the commit). Tick the page's line with `(figure owed, tries: 1)`. Say it in
+   the founders' report: the page and the checklist line that failed. The next Kegel day retries it ("A figure
    owed first").
 
 ### The planned Kegel exercises
