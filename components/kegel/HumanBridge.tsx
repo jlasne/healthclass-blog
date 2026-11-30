@@ -189,7 +189,7 @@ export function HumanBridge({ id, phases }: { id: string; phases: CuePhase[] }) 
     'A woman lies on her back on a mat, knees bent, feet flat and arms long by her sides, palms down.',
     iIn >= 0 ? `She breathes in for ${sec(phases[iIn].s)}.` : '',
     iLift >= 0 ? `She breathes out and lifts her pelvic floor for ${sec(phases[iLift].s)}: a small curve inside her pelvis rises toward her head.` : '',
-    iHips >= 0 ? `Then her hips rise for ${sec(phases[iHips].s)}, until her shoulders, hips and knees make a line. Her head and shoulders stay on the mat.` : '',
+    iHips >= 0 ? `Then her hips rise and hold for ${sec(phases[iHips].s)}, with her shoulders, hips and knees in one line. Her head and shoulders stay on the mat.` : '',
     iGo >= 0 ? `She lowers her hips and lets go for ${sec(phases[iGo].s)}.` : '',
     'On repeat.',
   ].filter(Boolean).join(' ');
@@ -225,6 +225,11 @@ export function HumanBridge({ id, phases }: { id: string; phases: CuePhase[] }) 
 
         {/* her trunk, from under her chest to her hips: turns around her upper back on the mat. Her top in rose tint to
             the hem, then her leggings; the round of her hip and her bottom; her back */}
+        {/* the mat top, as a clip: the turning trunk never draws below the mat (still, so it does not turn) */}
+        <clipPath id={`${cls}-mat`}>
+          <path d="M12 128.4C80 127.4 160 128.8 230 127.8S320 128.6 350 128.2L360 128.2L360 0L0 0L0 128.4Z" />
+        </clipPath>
+        <g clipPath={`url(#${cls}-mat)`}>
         <g className="bb-j bb-trunk">
           <path fill={WHITE} d="M128 89.6C134 91.4 139 93.8 142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 198.6 96.2C203 96.5 207 96.3 212 96A16 16 0 0 1 212 128L110 128L114 104Z" />
           <path transform={off} fill={TOP} d="M128 91.4C134 92.8 139 94.6 142.4 96C148.6 95.9 152 93.8 160 93.5C168 93.3 177 93.2 184 93.5C190 93.8 193.8 95.6 196.4 96C197.8 106 198.8 117 199.2 126.6L112 126.6L114 104Z" />
@@ -233,6 +238,7 @@ export function HumanBridge({ id, phases }: { id: string; phases: CuePhase[] }) 
           <path {...fine} d="M196.6 96.4C198 106 198.8 117 199.2 127.4" />
           <path {...line} d="M112 127.6C140 127.9 172 127.5 200 127.9C204 128 208 128.1 212 128A16 16 0 0 0 226 120" />
           <path {...pass} d="M150 126.2C170 126 188 126.4 206 126.6" />
+        </g>
         </g>
 
         {/* her chest and shoulders: still, on the mat. Its right edge has no line: the trunk carries on under it */}
