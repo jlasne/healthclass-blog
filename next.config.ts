@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       { source: '/:path*', headers: security },
       // pages that must never show in search: Google may crawl them (robots.txt allows it) and reads this noindex
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // /live is hidden (founder, November 30, 2026): reachable by its address, linked nowhere, never in search
+      { source: '/live', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/live/access', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/qa/access', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       // the cats and the fonts never change under the same name

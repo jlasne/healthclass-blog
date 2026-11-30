@@ -38,7 +38,7 @@ export async function GET(req: Request) {
 
   if (!key) {
     const next = issues[0];
-    return Response.json({ status: 'no_key', note: 'Set MAILCHEAP_API_KEY (Full access) in Vercel.', next: next ? compose(next, now) : null }, { status: dry ? 200 : 503 });
+    return Response.json({ status: 'no_key', note: 'Set MAILCHEAP_API_KEY (Full access) in Vercel.', next: next ? compose(next) : null }, { status: dry ? 200 : 503 });
   }
 
   const list = await mc<{ campaigns: Campaign[] }>(key, `/campaigns?limit=200${newsletter ? `&newsletter=${encodeURIComponent(newsletter)}` : ''}`);
@@ -49,11 +49,11 @@ export async function GET(req: Request) {
   const next = issues.find((i) => !seen.has(i.slug));
   const left = issues.filter((i) => !seen.has(i.slug)).length;
 
-  if (dry) return Response.json({ status: 'dry', today, alreadyToday: already?.subject ?? null, left, next: next ? compose(next, now) : null });
+  if (dry) return Response.json({ status: 'dry', today, alreadyToday: already?.subject ?? null, left, next: next ? compose(next) : null });
   if (already) return Response.json({ status: 'already_scheduled_today', subject: already.subject });
   if (!next) return Response.json({ status: 'queue_empty', note: 'Add issues to newsletter/issues.' });
 
-  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ ...(newsletter ? { newsletter } : {}), format: 'markdown', publishTo: 'both', ...compose(next, now) }) });
+  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ ...(newsletter ? { newsletter } : {}), format: 'markdown', publishTo: 'both', ...compose(next) }) });
   // 7:00 AM New York today; if the cron ran late, 10 minutes from now
   const at = nyHour(now) < 7 ? `${today}T${HOUR}` : new Date(now.getTime() + 10 * 60_000).toISOString();
   await mc(key, `/campaigns/${c.id}/schedule`, { method: 'POST', body: JSON.stringify({ scheduledAt: at, timeZone: TZ }) });

@@ -1,7 +1,8 @@
 # Resources: the daily plan
 
 One new page a day under `/resources`, in the order below, until the list is done. Each page targets a search that
-Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the app".
+Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the free letters" (to
+`/letters`) until the app is out. No app call to action on the site before then.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
 ## The 4 families
@@ -59,8 +60,8 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
 **Every day**, also check whether "Pelvic Health Class: for Women" is live on the App Store and on Google Play. When a
-listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the app" pop-up then
-gives way to the store link on every page. Report it.
+listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
+gives way to "Get the app" and the store link on every page. Report it.
 
 ## The rules (the review)
 

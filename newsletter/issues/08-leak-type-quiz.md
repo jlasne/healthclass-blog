@@ -1,6 +1,6 @@
 ---
-subject: "Which leak is yours?"
-preview: "3 questions about when you leak. Your answers point to a pattern: stress, urge or mixed. No email."
+subject: "Find your leak type in 3 questions"
+preview: "Of US women who leak, 31.3% have both kinds. Your result shows on the page."
 slug: "leak-type-quiz"
 topic: "Tools"
 cat: "think"
@@ -8,39 +8,39 @@ tone: "plum"
 ---
 Hi {{first_name|there}},
 
-In my first letter, I said your type of leak decides your first step. Here is a quick way to find it.
+Which leak do you have? The answer decides your first step, as I said in my first letter.
+
+Find out in 3 questions: [take the leak type quiz](https://www.healthclass.app/resources/tools/leak-type-quiz)
 
 Leaks come in 2 main patterns:
 
-- **Stress leaks** happen with effort. A cough, a sneeze, a laugh or a heavy bag.
+- **Stress leaks** come with effort: a cough or a sneeze, a laugh or a heavy bag.
 - **Urge leaks** come with a sudden, strong need to go. The leak follows, on the way to the toilet.
 - **Mixed leaks** are both.
 
-Among US women who leak, 37.5% have stress leaks only, 22% have urge leaks only and 31.3% have both [1].
+Among US women who leak, 37.5% have stress leaks only. 22% have urge leaks only and 31.3% have both [1].
 
-Our site now has a free 3-question quiz about when you leak. Your result shows on the page, with no email.
+The quiz is free. It asks about when you leak, and your result shows on the page with no email.
 
 What to do with your result:
 
-- **Stress leaks:** guidelines list pelvic floor training for at least 3 months as the first step [2]. The Knack, a squeeze timed before a sneeze, helps on the spot.
-- **Urge leaks:** see your doctor first. Bladder habits help many women: what you drink, when you go, and how you calm an urge [3].
+- **Stress leaks:** guidelines list pelvic floor training for at least 3 months as the first step [2]. The Knack helps on the spot: a squeeze timed before a sneeze.
+- **Urge leaks:** see your doctor first. Bladder habits help: what you drink, when you go and how you calm an urge [3].
 - **Mixed leaks:** start with the one that bothers you most.
 
 **Try it today: 3 days of leak notes**
 
-For 3 days, write down each leak: the time, what you were doing, and whether an urge came first. Bring the notes to your doctor. They help more than any quiz.
+For 3 days, write down each leak. Note the time, what you were doing and whether an urge came first. Bring the notes to your doctor. They help more than any quiz.
 
 **A question I hear in clinic**
 
-"Can a quiz really tell me which leak I have?"
+"Can a quiz tell me which leak I have?"
 
 It can point to a pattern. The quiz follows the shape of the 3 Incontinence Questions, from a 2006 study of 301 women. They found 86% of the stress leaks and 75% of the urge leaks that a full doctor's evaluation found [4]. So about 1 answer in 4 to 7 lands in the wrong group. It is not a diagnosis: a doctor confirms.
 
 **See a doctor if** you leak with no effort and no urge, or your bladder never feels empty.
 
-Take the 3-question quiz: [Leak type quiz](https://www.healthclass.app/resources/tools/leak-type-quiz)
-
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+3 questions, then your pattern: [take the leak type quiz](https://www.healthclass.app/resources/tools/leak-type-quiz)
 
 Dr. Kivlin
 

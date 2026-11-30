@@ -8,13 +8,16 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
 import type { Pose } from '@/components/Cat';
-import { getResources } from './resources';
 import { absoluteUrl, dana } from './site';
 
 const DIR = path.join(process.cwd(), 'newsletter', 'issues');
 // the sign-off line at the end of an issue: "Dr. Kivlin" (older files: "Dana"). The page shows its own sign-off
 // block, so the web body drops it; the email body ends with "Dr. Kivlin".
 const SIGNOFF = /\n+(?:Dr\. Kivlin|Dana)\s*$/;
+// no call to action for the mobile app until it is out: any paragraph about the app opening soon or the launch-day
+// email is dropped from the page and from the email (issues 01 to 04 went out with one; their files stay as sent).
+const APP_LINE = /app opens soon|launch-day|healthclass\.app\/#get|\(\/#get\)/i;
+const dropAppLines = (md: string) => md.split(/\n{2,}/).filter((p) => !APP_LINE.test(p)).join('\n\n');
 
 // the first send: Wednesday, November 18, 2026. Then Sunday, Wednesday, Sunday... (the cron's schedule).
 const FIRST_SEND = Date.UTC(2026, 10, 18);
@@ -42,8 +45,10 @@ export type Issue = {
 function parseSources(block: string): IssueSource[] {
   return block.split('\n').map((l) => /^(\d+)\.\s+(.*)$/.exec(l.trim())).filter((m): m is RegExpExecArray => Boolean(m)).map((m) => {
     // "Author. [Title](url). Journal, 2020." -> text "Author. Title. Journal, 2020." and the url
-    const lm = /\[(.+?)\]\((.+?)\)/.exec(m[2]);
-    return { n: Number(m[1]), text: m[2].replace(/\[(.+?)\]\((.+?)\)/, '$1'), url: lm?.[2] };
+    // the url may hold brackets of its own (ajog.org/article/S0002-9378(22)00837-7): it ends at the ")" before ". ", ", " or the end
+    const LINK = /\[(.+?)\]\((\S+?)\)(?=[.,]?(?:\s|$))/;
+    const lm = LINK.exec(m[2]);
+    return { n: Number(m[1]), text: m[2].replace(LINK, '$1'), url: lm?.[2] };
   });
 }
 
@@ -60,10 +65,11 @@ export function getIssues(): Issue[] {
     .map((r, index): Issue => {
       const slug = String(r.data.slug || r.file.replace(/^\d+-/, '').replace(/\.md$/, ''));
       const raw = r.content.trim();
-      const [main, srcBlock = ''] = raw.split(/\n\*\*Sources\*\*\s*\n/);
+      const [letter, srcBlock = ''] = raw.split(/\n\*\*Sources\*\*\s*\n/);
+      const main = dropAppLines(letter.trim());
       const sources = parseSources(srcBlock);
       const page = absoluteUrl(`/letters/${slug}`);
-      const marks = sources.length ? `\n\n**Want the sources?** They are on the web: [${page.replace('https://', '')}](${page})` : '';
+      const marks = sources.length ? `\n\n**Want the sources?** [See ${sources.length > 1 ? `all ${sources.length}` : 'it'} on this letter's page](${page})` : '';
       const web = main
         .replace(/^Hi \{\{first_name\|there\}\},\s*/, '')
         .replace(SIGNOFF, '')
@@ -92,17 +98,8 @@ export const getIssue = (slug: string) => getIssues().find((i) => i.slug === slu
 // the issues already sent (their day has come), newest first: the archive and the sitemap list these
 export const sentIssues = (now = new Date()) => getIssues().filter((i) => i.date <= nyToday(now)).reverse();
 
-// "New on Health Class": the resource pages published in the days since the last issue (from content/resources),
-// added under the issue's sign-off, so every letter also points to what is new on the site.
-export function newResources(sinceDays = 4, today = new Date()) {
-  const from = new Date(today.getTime() - sinceDays * 864e5).toISOString().slice(0, 10);
-  return getResources().filter((r) => r.date > from).slice(0, 3);
-}
-
-export function compose(issue: Issue, today = new Date()) {
-  const fresh = newResources(4, today);
-  const extra = fresh.length
-    ? `\n\n---\n\n**New on Health Class**\n\n${fresh.map((r) => `- [${r.title}](${absoluteUrl(r.path)}): ${r.excerpt}`).join('\n')}`
-    : '';
-  return { subject: issue.subject, previewText: issue.preview, content: issue.body + extra, archiveSlug: issue.slug };
+// what the cron sends: the letter, the sources line and the sign-off. Nothing is added under it, so every email keeps
+// 1 action and 2 to 5 links (the "New on Health Class" block is gone for that reason).
+export function compose(issue: Issue) {
+  return { subject: issue.subject, previewText: issue.preview, content: dropAppLines(issue.body), archiveSlug: issue.slug };
 }
