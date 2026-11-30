@@ -94,11 +94,13 @@ function check(file, raw, { issue = true } = {}) {
     if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
     else if (at.at(-1) < paras.length - 3) fails.push('the last ask is not at the end');
   }
-  // welcome: the 1 action is a 1-word reply, asked near the top and again at the end. A link there is a read, never an ask.
+  // welcome: the 1 action is a reply, asked near the top (and again at the end when the email runs past 60 words).
+  // A link there is a read, never an ask. The founder wants it short (2026-11-30), so a short welcome asks once.
   if (!issue) {
     const at = paras.map((p, i) => (/\breply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
-    if (at.length < 2 || at[0] > 2) fails.push(`the reply ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
-    else if (at.at(-1) < paras.length - 3) fails.push('the last reply ask is not at the end');
+    const short = body.split(/\s+/).filter(Boolean).length <= 60;
+    if (short ? !at.length || at[0] > 2 : at.length < 2 || at[0] > 2) fails.push(`the reply ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
+    else if (!short && at.at(-1) < paras.length - 3) fails.push('the last reply ask is not at the end');
     for (const p of paras.filter((x) => /\]\(https?:/.test(x))) {
       if (/^(?:\[)?(read|see|click|open|start|try|go|visit|check)\b/i.test(p) || /:\s*\[/.test(p)) fails.push(`a link phrased as an ask (2 actions): "${p}"`);
     }

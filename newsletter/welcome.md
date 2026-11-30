@@ -1,19 +1,15 @@
-Subject: You're in. 1 question before you delete me
-Preview: If your bladder could text me 1 word, what would it say?
+Subject: You're in. Any questions?
+Preview: Hit reply and ask me anything about your pelvic floor.
 
 Hi,
 
-You're in. Hit reply and answer 1 quick question before you forget me.
+You're in. Got a question about leaks, Kegels or your pelvic floor? Hit reply and ask me.
 
-If your bladder could text me 1 word, what would it say?
+I read every email. Your first letter comes Wednesday or Sunday at 7:00 AM Eastern.
 
-I read every reply and your words pick what I write next, starting with your first letter on Wednesday or Sunday at 7:00 AM Eastern.
+Dr. Kivlin
 
-So hit reply with your 1 word.
-
-Dr. Kivlin, Dr. Hapee Bladder on Instagram
-
-P.S. Move this email to your main inbox, so my letters find you.
+P.S. Move this email to your main inbox so my letters find you.
 
 ---
 Class Notes is education, not medical advice. In an emergency, call 911.
