@@ -1,6 +1,6 @@
 ---
-subject: "Let go is half the exercise"
-preview: "Every rep has 2 halves. Why I time the let-go at twice the lift, and a 2-minute drill to practice it."
+subject: "24 good Kegels beat 100 rushed ones"
+preview: "Each one needs a let-go that lasts twice as long as the lift."
 slug: "let-go-is-half-the-exercise"
 topic: "Relaxation"
 cat: "sleep"
@@ -8,13 +8,15 @@ tone: "sky"
 ---
 Hi {{first_name|there}},
 
-Every rep I teach has 2 halves: the lift and the let-go. I time the let-go at twice the lift.
+Your Kegel has 2 halves: the lift and the let-go. I time the let-go at twice the lift.
 
-Make a fist and hold it all day. By evening, your grip is weak. Your pelvic floor works the same way.
+The full letter comes with a sketch: [read the let-go letter](https://www.healthclass.app/letters/pelvic-floor-relaxation-let-go)
 
-The International Continence Society lists relaxation as part of normal function, rated full, partial or delayed [1].
+Make a fist and hold it all day, and by evening your grip is weak. Your pelvic floor works the same way.
 
-Some pelvic problems come from too much tension. A systematic review found signs of raised tone or overactive pelvic floor muscles across several pelvic health conditions [2]. For those women, more squeezing adds to the problem. A better let-go is the fix.
+The International Continence Society lists relaxation as part of normal function [1]. It rates the let-go as full, partial or delayed.
+
+Too much tension is a problem of its own. A systematic review found signs of raised tone or overactive pelvic floor muscles across several pelvic health conditions [2]. For those women, more squeezing adds to the problem and a better let-go is the fix.
 
 "100 Kegels a day" is a myth. Guidelines set a floor of 8 contractions, 3 times a day [3]. Each one gets a full let-go. 24 good reps beat 100 rushed ones.
 
@@ -22,8 +24,8 @@ Some pelvic problems come from too much tension. A systematic review found signs
 
 1. Lie on your back with a pillow under your knees.
 2. Breathe in through your nose for 4 seconds. Let your belly rise and your pelvic floor soften, like a hammock taking weight.
-3. Breathe out for 6 seconds. Do nothing else.
-4. Scan from the top: jaw soft, shoulders heavy, belly soft, pelvic floor soft.
+3. Breathe out for 6 seconds. Only breathe.
+4. Scan from the top down. Soft jaw. Heavy shoulders. Soft belly and soft pelvic floor.
 
 Repeat for 8 breaths.
 
@@ -31,7 +33,7 @@ Repeat for 8 breaths.
 
 "How long should I rest between Kegels?"
 
-While you learn, let go for twice as long as you lift: a 2-second lift, then a 4-second let-go. As your holds reach 5 to 10 seconds, let go for at least as long as you held. After each set, take 1 extra breath, only for letting go.
+While you learn, let go for twice as long as you lift. That is a 2-second lift, then a 4-second let-go. As your holds reach 5 to 10 seconds, let go for at least as long as you held. After each set, take 1 extra breath only for letting go.
 
 **See a doctor or a pelvic floor physical therapist first if you have**
 
@@ -41,9 +43,7 @@ While you learn, let go for twice as long as you lift: a 2-second lift, then a 4
 - Constipation, with straining.
 - Pelvic, low back or hip pain that gets worse after Kegels.
 
-Read the full letter, with the sketch: [Let go is half the exercise](https://www.healthclass.app/letters/pelvic-floor-relaxation-let-go)
-
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+The sketch is in the full letter: [read the let-go letter](https://www.healthclass.app/letters/pelvic-floor-relaxation-let-go)
 
 Dr. Kivlin
 

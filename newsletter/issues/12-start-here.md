@@ -1,6 +1,6 @@
 ---
-subject: "New here? Start with these 3"
-preview: "What Class Notes is, and the 3 letters I would read first, in order."
+subject: "New here? Start with these 3 letters"
+preview: "From Dr. Kivlin, board-certified urologist: the 3 letters I would read first."
 slug: "start-here"
 topic: "Start here"
 cat: "hello"
@@ -8,21 +8,21 @@ tone: "rosy"
 ---
 Hi {{first_name|there}},
 
-If you joined in the last few weeks, welcome. This one is for you. If you have been here from the start, think of it as a recap.
-
-I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor. It comes every Wednesday and Sunday at 7:00 AM Eastern. Each one brings:
-
-1. **1 idea.** What the research says, in plain words, with its source.
-2. **1 exercise.** A 2-minute move to try the same day.
-3. **1 question.** For now, one I hear in clinic. Reply with yours, and I may answer it here, without your name and only with your OK.
-
-You can leave in 1 click at the bottom of any letter.
+Did you join Class Notes in the last few weeks? Welcome, this one is for you. If you have been here from the start, think of it as a recap.
 
 **The 3 letters I would read first, in this order**
 
 1. [Common, and fixable](https://www.healthclass.app/letters/bladder-leaks-common-not-normal). 6 in 10 US women leaked in the past year [1]. Common is not the same as normal, and leaks answer to training.
-2. [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor). Where your pelvic floor is, its 3 jobs, and how it moves with your breath.
-3. [Half of us squeeze wrong](https://www.healthclass.app/letters/how-to-do-kegels-correctly). In one study, 23 of 47 women did a correct Kegel after brief instructions [2]. My 5 cues put you in the right group.
+2. [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor). Where your pelvic floor is, its 3 jobs and how it moves with your breath.
+3. [Half of us squeeze wrong](https://www.healthclass.app/letters/how-to-do-kegels-correctly). In 1 study, 23 of 47 women did a correct Kegel after brief instructions [2]. My 5 cues put you in the right group.
+
+I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor, every Wednesday and Sunday at 7:00 AM Eastern. Each one brings 3 things:
+
+1. **1 idea.** What the research says in plain words, with its source.
+2. **1 exercise.** A 2-minute move to try the same day.
+3. **1 question.** For now, one I hear in clinic.
+
+You can leave in 1 click at the bottom of any letter.
 
 **Try it today: find your hammock in 60 seconds**
 
@@ -32,9 +32,9 @@ Lie on your back, knees bent. Breathe in for 4 seconds and let your pelvic floor
 
 "Am I too old to start?"
 
-Leaks do rise with age. In a national survey, 9.7% of women aged 20 to 39 had a pelvic floor disorder, against 49.7% at 80 and older [3]. Age adds load to the muscles. Training adds strength back. The best year to start is the year you notice it.
+Leaks do rise with age. In a national survey, 9.7% of women aged 20 to 39 had a pelvic floor disorder. At 80 and older, it was 49.7% [3]. Age adds load to the muscles, and training adds strength back. The best year to start is the year you notice it.
 
-The app opens soon on iPhone and Android: [get the launch-day email](https://www.healthclass.app/#get).
+Start here: [read Common, and fixable](https://www.healthclass.app/letters/bladder-leaks-common-not-normal)
 
 Dr. Kivlin
 
