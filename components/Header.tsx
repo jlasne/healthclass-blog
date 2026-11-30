@@ -28,7 +28,8 @@ export function Header() {
             <a key={n.href} href={n.href} aria-current={current(n.href)}><Mark icon={n.icon} />{n.label}</a>
           ))}
         </nav>
-        <GetApp className="btn btn--sm hd__cta" />
+        {/* the home page has its own button in the hero: one rose button per screen */}
+        {path !== '/' && <GetApp className="btn btn--sm hd__cta" />}
         <details className="hd__menu" ref={menu}>
           <summary aria-label="Menu"><Icon name="menu" /></summary>
           <div className="hd__sheet">

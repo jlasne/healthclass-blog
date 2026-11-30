@@ -60,7 +60,7 @@ export default function Home() {
           </p>
           <p className={s.src}>
             Source: <a href={leakStat.url} rel="noopener">{leakStat.source}</a>, {leakStat.sourceNote}.{' '}
-            <a href={leakStat.letter}>Read the letter</a>
+            <a className={s.read} href={leakStat.letter}>Read the letter</a>.
           </p>
         </section>
 
