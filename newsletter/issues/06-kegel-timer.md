@@ -34,7 +34,7 @@ Yes, lying down is the easiest place to start. Then sit, then stand. The muscle 
 
 **See a doctor if** you feel pelvic pain during or after a squeeze. The same goes for pain with sex.
 
-Your first 10 holds take 1 minute: [open the Kegel timer and press Start](https://www.healthclass.app/resources/tools/kegel-timer)
+Start with 10 starter holds: [open the Kegel timer and press Start](https://www.healthclass.app/resources/tools/kegel-timer)
 
 Dr. Kivlin
 

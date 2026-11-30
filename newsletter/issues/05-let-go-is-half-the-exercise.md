@@ -1,6 +1,6 @@
 ---
 subject: "24 good Kegels beat 100 rushed ones"
-preview: "Each one needs a let-go that lasts twice as long as the lift."
+preview: "While you learn, give each let-go twice the time of the lift."
 slug: "let-go-is-half-the-exercise"
 topic: "Relaxation"
 cat: "sleep"
