@@ -5,15 +5,17 @@ import { Cat } from '@/components/Cat';
 import type { Resource } from '@/lib/resources';
 import { CueLoop } from './CueLoop';
 import { HumanBreathing } from './HumanBreathing';
+import { HumanKegelLying } from './HumanKegelLying';
 import s from './kegel.module.css';
 
 export function ExerciseFigure({ r }: { r: Resource }) {
-  const human = r.figure === 'human-breathing' && !!r.cue?.length;
+  const human = (r.figure === 'human-breathing' || r.figure === 'human-kegel-lying') && !!r.cue?.length;
+  const lying = r.figure === 'human-kegel-lying';
   return (
     <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
       <div className={s.figArt}>
-        {human ? <HumanBreathing id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
-        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? 'Your pelvic floor drops a little as your belly rises.' : undefined} /> : null}
+        {human ? (lying ? <HumanKegelLying id={r.slug} phases={r.cue!} /> : <HumanBreathing id={r.slug} phases={r.cue!} />) : <Cat pose={r.cat} width={300} priority />}
+        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? (lying ? 'Your pelvic floor lifts as you squeeze and drops as you let go.' : 'Your pelvic floor drops a little as your belly rises.') : undefined} /> : null}
       </div>
       <div className={s.figFacts}>
         <h2 id="fig-t" className={s.k}>The exercise</h2>
