@@ -12,7 +12,7 @@ If you keep 1 number from my letters, make it 56%.
 
 In a Cochrane review, 56% of women with stress leaks who did pelvic floor muscle training reported cure. Without training, 6% did [1].
 
-The full letter has the sketch: [read 56 versus 6](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
+See the sketch: [read 56 versus 6](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
 
 A Cochrane review pools the best trials on 1 question. This number comes from 4 trials and 165 women, after 3 to 6 months of training [1].
 

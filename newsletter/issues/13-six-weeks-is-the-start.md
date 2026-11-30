@@ -1,5 +1,5 @@
 ---
-subject: "Your 12-week Kegel plan, week by week"
+subject: "Your 12-week Kegel plan, stage by stage"
 preview: "The trials that show Kegels work ran 3 to 6 months. Here is what to expect at each stage."
 slug: "six-weeks-is-the-start"
 topic: "Kegels"
@@ -8,9 +8,9 @@ tone: "plum"
 ---
 Hi {{first_name|there}},
 
-How long until your Kegels work? Plan on 12 weeks, and feel changes along the way.
+Plan on 12 weeks for your Kegels to work, and feel changes along the way.
 
-Here is the answer from the research, with the sketch in the full letter: [read Six weeks is the start](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
+See the sketch: [read the full letter](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
 
 The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE asks for at least 3 months of training as the first treatment for stress or mixed leaks [2].
 

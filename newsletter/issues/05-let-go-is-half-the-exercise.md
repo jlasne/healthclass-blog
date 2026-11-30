@@ -14,7 +14,7 @@ The full letter comes with a sketch: [read the let-go letter](https://www.health
 
 Make a fist and hold it all day, and by evening your grip is weak. Your pelvic floor works the same way.
 
-The International Continence Society lists relaxation as part of normal function [1]. It rates the let-go as full, partial or delayed.
+The International Continence Society lists relaxation as part of normal function and rates the let-go as full, partial or delayed [1].
 
 Too much tension is a problem of its own. A systematic review found signs of raised tone or overactive pelvic floor muscles across several pelvic health conditions [2]. For those women, more squeezing adds to the problem and a better let-go is the fix.
 
