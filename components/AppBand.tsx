@@ -5,7 +5,9 @@ import { appLive, dana, lettersCta } from '@/lib/site';
 // The card at the end of each letter and resource page. Before launch the site has no app call to action
 // (founder, November 30, 2026): the card offers Class Notes, the free letters, with "Get the free letters" to /letters.
 // Once a store listing is set in lib/site.ts, the letters' card goes back to the app (the store buttons, the phone).
-export function LettersCta({ id, title, pose = 'write' }: { id: string; title: React.ReactNode; pose?: Pose }) {
+// `from` tags the button with the page it came from (utm_campaign), so the analytics show which page brings readers
+export function LettersCta({ id, title, pose = 'write', from }: { id: string; title: React.ReactNode; pose?: Pose; from?: string }) {
+  const href = from ? `${lettersCta.href}?utm_source=healthclass&utm_medium=cta&utm_campaign=${encodeURIComponent(from)}` : lettersCta.href;
   return (
     <section className="sec sec--tight" aria-labelledby={id}>
       <div className="wrap">
@@ -19,7 +21,7 @@ export function LettersCta({ id, title, pose = 'write' }: { id: string; title: R
               <li>1 exercise</li>
               <li>1 reader question</li>
             </ul>
-            <a className="btn" href={lettersCta.href}>{lettersCta.label}</a>
+            <a className="btn" href={href}>{lettersCta.label}</a>
           </div>
           <div className="appcard__cat" aria-hidden="true"><Cat pose={pose} width={230} /></div>
         </div>

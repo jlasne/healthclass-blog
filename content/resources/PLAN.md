@@ -242,7 +242,11 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 ## Templates
 
-- Tool: `tools/leak-type-quiz.mdx` (`tool:` names the component).
+- Tool: `tools/leak-type-quiz.mdx` (`tool:` names the component). The page template sets the structure for every tool
+  (since 2026-12-01): the title with the search first and "Health Class" last, 1 H1 that matches the search, the tool
+  straight under the H1 and its line (no scrolling on a phone), then the byline and the short answer, the how-to in
+  numbered steps, 1 section per other way people search it, the FAQ, the "More free tools" block (all the other tools,
+  automatic) and 1 button to the free letters, tagged with the tool (automatic). Write the body to fit it.
 - Health Class vs one other: `compare/health-class-vs-squeezy.mdx` (`rival`, `table`, `wins`, `pick`).
 - 3 sides or more (X vs Y, alternatives, best of): use `sides` (Health Class as the last side), `rows` (one value per
   side), `winsBy` (every side, 2 points or more) and `pickBy`, in place of `rival`, `table`, `wins` and `pick`.

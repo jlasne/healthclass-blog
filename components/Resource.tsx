@@ -228,8 +228,8 @@ export function DoctorNote({ lines }: { lines: string[] }) {
 
 // the call to action, like the letters' card: her goal as the title, one rose button. Before launch it offers the free
 // letters ("Get the free letters", to /letters) and leaves out the page's app line; once a store is live, the app.
-export function AppCta({ title, line }: { title: string; line?: string }) {
-  if (!appLive) return <LettersCta id="app-cta" title={<Em text={title} />} />;
+export function AppCta({ title, line, from }: { title: string; line?: string; from?: string }) {
+  if (!appLive) return <LettersCta id="app-cta" title={<Em text={title} />} from={from} />;
   return (
     <section className="sec sec--tight" aria-labelledby="app-cta">
       <div className="wrap">
