@@ -87,3 +87,27 @@
 .hub .level { margin-bottom: 28px; }
 .levelH { margin: 22px 0 0; font: 600 12.5px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); }
 .hub .levelLine { margin: 6px 0 0; line-height: 1.5; color: var(--muted-dk); font: 400 16px/1.5 var(--sans); }
+
+/* hub list as cards: her drawing on the left, moving, the words on the right (2026-12-01) */
+.list li { box-shadow: none; margin: 0 0 14px; }
+.list a { grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 18px; padding: 14px 40px 14px 14px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px var(--hair), 0 6px 18px -14px rgba(60, 20, 40, .35); transition: box-shadow .3s var(--spring), transform .3s var(--spring); }
+.list a:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hair), 0 14px 28px -18px rgba(60, 20, 40, .45); }
+.list a::before { left: 20px; top: 12px; z-index: 1; font-size: 24px; }
+.list a::after { right: 16px; }
+.thumb { position: relative; display: grid; place-items: end center; height: 116px; overflow: hidden; border-radius: 12px; background: var(--rose-soft); }
+.thumb > div { width: 100%; max-width: none; margin: 0; }
+.thumb svg { display: block; width: 112%; max-width: none; height: auto; margin: 0 0 -4px -6%; }
+.thumb svg text, .thumb [class*="cue"] { display: none; }
+.thumb img { width: 96px; height: auto; margin-bottom: 4px; }
+.itemText { display: grid; gap: 4px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chips .pos, .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--rose-soft); font: 600 12.5px/1.3 var(--sans); color: var(--plum); }
+@media (max-width: 560px) {
+  .list a { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 16px; }
+  .thumb { height: 120px; }
+  .list a::after { top: auto; bottom: 18px; margin-top: 0; }
+}
+@media (min-width: 561px) {
+  .thumb { height: auto; place-items: end center; padding: 0 6px; }
+  .thumb svg { width: 100%; margin: 0; }
+}

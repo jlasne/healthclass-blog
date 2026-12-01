@@ -17,7 +17,7 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
 };
 
 // each drawn person, by its front matter `figure`
-const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
+export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
   'human-breathing': HumanBreathing,
   'human-bridge': HumanBridge,
   'human-kegel-lying': HumanKegelLying,

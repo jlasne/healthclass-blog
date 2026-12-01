@@ -7,6 +7,7 @@ import { Cat } from '@/components/Cat';
 import { Em } from '@/components/Resource';
 import { FAMILIES, LEVEL_IDS, LEVELS, type Resource } from '@/lib/resources';
 import { LettersCard, NafcCredit } from './LettersCard';
+import { FIGURE } from './ExerciseFigure';
 import s from './kegel.module.css';
 
 // inside a level: the place to start, then strength, then the let-go; a new page lands at the end of its level
@@ -139,18 +140,33 @@ export function KegelHub({ items }: { items: Resource[] }) {
   );
 }
 
+// the reps as a short chip ("8 reps"), only when the page gives a plain number
+const reps = (r: Resource) => r.counts?.find((c) => /reps/i.test(c.label) && /^\d+$/.test(c.value.trim()))?.value.trim();
+
 function Items({ items }: { items: Resource[] }) {
+  // each exercise as a small card: her drawing moving on the left (the cat when no woman is drawn yet), then the words
   return (
     <ol className={s.list}>
-      {items.map((r) => (
-        <li key={r.path}>
-          <a href={r.path}>
-            <b>{r.title}</b>
-            {r.line && <span>{r.line}</span>}
-            {r.position && <span className={s.pos}>{r.position}</span>}
-          </a>
-        </li>
-      ))}
+      {items.map((r) => {
+        const Fig = r.figure && r.cue?.length ? FIGURE[r.figure] : null;
+        return (
+          <li key={r.path}>
+            <a href={r.path}>
+              <span className={s.thumb} aria-hidden="true">
+                {Fig ? <Fig id={`${r.slug}-mini`} phases={r.cue!} /> : <Cat pose={r.cat} width={120} />}
+              </span>
+              <span className={s.itemText}>
+                <b>{r.title}</b>
+                {r.line && <span>{r.line}</span>}
+                <span className={s.chips}>
+                  {r.position && <span className={s.pos}>{r.position}</span>}
+                  {reps(r) && <span className={s.chip}>{reps(r)} reps</span>}
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ol>
   );
 }
