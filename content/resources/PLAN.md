@@ -306,7 +306,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [x] 030 · `made-for-you/postpartum` · pelvic floor postpartum
 - [ ] 031 · `made-for-you/after-a-c-section` · pelvic floor after c section (on hold: the rules leave out surgery recovery advice; waits for the founders' go, asked on November 30, 2026)
 - [x] 032 · `made-for-you/after-twins` · pelvic floor after twins
-- [ ] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
+- [x] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
 - [ ] 034 · `compare/health-class-vs-every-mother` · every mother vs
 - [ ] 035 · `compare/best-pelvic-floor-app-postpartum` · best pelvic floor app postpartum
 
