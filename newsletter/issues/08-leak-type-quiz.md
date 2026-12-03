@@ -6,7 +6,7 @@ topic: "Tools"
 cat: "think"
 tone: "plum"
 ---
-A reader wrote to me: "I have a hard time holding my pee. I stay close to bathrooms."
+A reader wrote to me: "I can barely wait once I need to go. I plan my day around bathrooms."
 
 If that sounds like you, start with 1 question.
 

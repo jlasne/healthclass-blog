@@ -8,7 +8,7 @@ tone: "sky"
 ---
 A reader wrote to me: "I see a pelvic floor therapist, and I learn from your short videos too."
 
-Good. You need both. And today, a third thing: paper.
+Good. Both help. And today, a third thing: paper.
 
 Do you like a sheet of paper more than a screen?
 

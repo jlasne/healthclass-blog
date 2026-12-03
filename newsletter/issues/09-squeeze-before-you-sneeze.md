@@ -6,7 +6,7 @@ topic: "The Knack"
 cat: "cheer"
 tone: "rosy"
 ---
-A reader wrote to me: "I leak when I sneeze or lift. Adding pelvic floor work to my strength days helped."
+A reader wrote to me: "A sneeze or a heavy lift makes me leak. Pelvic floor training at the gym helped."
 
 Good. Now give that work a job.
 

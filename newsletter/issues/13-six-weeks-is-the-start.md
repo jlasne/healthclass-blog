@@ -6,7 +6,7 @@ topic: "Kegels"
 cat: "calendar"
 tone: "plum"
 ---
-A reader wrote to me: "My prolapse is about back to normal after physio. Now I want to keep it that way."
+A reader wrote to me: "Physical therapy fixed most of my prolapse. How do I stop it from coming back?"
 
 The answer starts with a calendar.
 

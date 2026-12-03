@@ -24,7 +24,7 @@ Each one brings you 3 things:
 
 1. **1 idea.** What the research says in plain words, with its source.
 2. **1 exercise.** A 2-minute move to try the same day.
-3. **1 question.** For now, one I hear in clinic.
+3. **1 question.** For you to answer by reply.
 
 You can leave in 1 click at the bottom of any letter.
 
