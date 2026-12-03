@@ -69,7 +69,13 @@ export function getIssues(): Issue[] {
       const main = dropAppLines(letter.trim());
       const sources = parseSources(srcBlock);
       const page = absoluteUrl(`/letters/${slug}`);
-      const marks = sources.length ? `\n\n**Want the sources?** [See ${sources.length > 1 ? `all ${sources.length}` : 'it'} on this letter's page](${page})` : '';
+      // new voice (2026-12-03, issues 06 on): the letter asks for a reply ("Hit reply and tell me..."). Its sources line
+      // becomes a P.S. under the sign-off. Older issues keep the "Want the sources?" line above it, byte for byte.
+      const newVoice = /\bhit reply\b/i.test(main);
+      const n = sources.length;
+      const marks = !n ? '' : newVoice
+        ? `\n\n${dana.name}\n\nP.S. The ${n > 1 ? `${n} sources` : 'source'} behind this letter ${n > 1 ? 'are' : 'is'} on [this letter's page](${page}).`
+        : `\n\n**Want the sources?** [See ${n > 1 ? `all ${n}` : 'it'} on this letter's page](${page})`;
       const web = main
         .replace(/^Hi \{\{first_name\|there\}\},\s*/, '')
         .replace(SIGNOFF, '')
@@ -85,7 +91,7 @@ export function getIssues(): Issue[] {
         tone: (r.data.tone || 'rosy') as Issue['tone'],
         date: sendDate(index),
         minutes: Math.max(1, Math.round(readingTime(web).minutes)),
-        body: `${main.replace(SIGNOFF, '')}${marks}\n\n${dana.name}`,
+        body: newVoice && n ? `${main.replace(SIGNOFF, '')}${marks}` : `${main.replace(SIGNOFF, '')}${marks}\n\n${dana.name}`,
         web,
         sources,
       };

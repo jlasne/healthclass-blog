@@ -66,10 +66,19 @@ const commas = (s) => (s.replace(/(\d),(\d)/g, '$1$2').match(/,/g) || []).length
 function check(file, raw, { issue = true } = {}) {
   const { data, body, hasSources } = emailPart(raw);
   const fails = [];
+  // new voice (2026-12-03): an issue that asks for a reply ("Hit reply and tell me...") is a new-voice issue
+  const newVoice = issue && /\bhit reply\b/i.test(body);
   const subj = data.subject ?? (/^Subject:\s*(.*)$/m.exec(raw)?.[1] || '');
   const preview = data.preview ?? (/^Preview:\s*(.*)$/m.exec(raw)?.[1] || '');
   if (subj.length >= 50) fails.push(`subject is ${subj.length} characters: "${subj}"`);
   if (issue && !data.preview) fails.push('no preview');
+  // new voice (2026-12-03): subject of 2 to 6 words, under 45 characters, in Title Case
+  if (newVoice) {
+    const sw = subj.split(/\s+/).filter(Boolean);
+    if (sw.length < 2 || sw.length > 6) fails.push(`subject has ${sw.length} words (want 2 to 6): "${subj}"`);
+    if (subj.length >= 45) fails.push(`subject is ${subj.length} characters (want under 45): "${subj}"`);
+    if (sw.some((w) => /^[a-z]/.test(w))) fails.push(`subject is not in Title Case: "${subj}"`);
+  }
   const all = [subj, ...sentences(preview), ...sentences(body)];
   for (const s of all) {
     const w = words(s);
@@ -88,7 +97,17 @@ function check(file, raw, { issue = true } = {}) {
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   // a choice: every target sits in 1 list (issue 12: "the 3 letters I would read first")
   const choice = targets.length > 1 && paras.some((p) => targets.every((t) => p.includes(t)));
-  if (issue && targets.length) {
+  // new voice (2026-12-03): the 1 action is the reply, asked in the last 3 paragraphs. Links in the body are reads
+  // (a tool, a letter), never asks, so a link may not be phrased as a command. The page link is the P.S. the sender adds.
+  if (newVoice) {
+    const at = paras.map((p, i) => (/\bhit reply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
+    if (at.at(-1) < paras.length - 3) fails.push('the reply ask is not at the end');
+    if (at.length > 1) fails.push(`the reply ask shows ${at.length} times (want 1)`);
+    for (const p of paras.filter((x) => /\]\(https?:/.test(x))) {
+      if (/^(?:\d+\.\s+)?(?:\[)?(read|see|click|open|start|try|go|visit|check|download|take|get)\b/i.test(p) || /:\s*\[/.test(p) || /\[(read|see|click|open|start|try|go|visit|check|download|take|get)\b/i.test(p)) fails.push(`a link phrased as an ask (2 actions): "${p}"`);
+    }
+  }
+  if (issue && !newVoice && targets.length) {
     if (targets.length > 1 && !choice) fails.push(`${targets.length} link targets (want 1): ${targets.join(' ')}`);
     const at = paras.map((p, i) => (p.includes(targets[0]) ? i : -1)).filter((i) => i >= 0);
     if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
@@ -111,7 +130,7 @@ function check(file, raw, { issue = true } = {}) {
     if (m && !/^["“]/.test(m[1])) fails.push(`a question answered right away: "${line.trim()}"`);
   }
   const replies = sentences(body).filter((s) => /\breply\b/i.test(s));
-  if (issue && replies.length && targets.length) fails.push(`a reply ask next to a link ask (2 actions): "${replies[0]}"`);
+  if (issue && !newVoice && replies.length && targets.length) fails.push(`a reply ask next to a link ask (2 actions): "${replies[0]}"`);
   // waves: never 3 sentences in a row in the same length band. A list, a bold heading or the greeting starts a new run.
   // The greeting line is taken out first, so the prose right after it is checked too.
   const runs = body.replace(/^\s*Hi \{\{[^\n]*\n/, '')
@@ -121,12 +140,15 @@ function check(file, raw, { issue = true } = {}) {
     const prose = sentences(run);
     for (let i = 2; i < prose.length; i++) {
       const b = band(words(prose[i]));
+      // new voice (2026-12-03): short punches may stack ("That's half the exercise."). 3 medium or 3 long still fail.
+      if (newVoice && b === 'short') continue;
       if (band(words(prose[i - 1])) === b && band(words(prose[i - 2])) === b) fails.push(`3 ${b} sentences in a row, ending: "${prose[i]}"`);
     }
   }
   // the first line after the greeting: about her ("you", "your") with a number or a tension
   const first = paras.find((p) => !/^Hi \{\{/.test(p)) || '';
-  if (issue && !(/\byou(r|'re)?\b/i.test(first) && /\d|\?/.test(first))) fails.push(`first line has no "you" with a number or a question: "${first}"`);
+  // new voice (2026-12-03): a reader's story may open the letter ("A reader wrote to me: ...")
+  if (issue && !(newVoice && /^A reader\b/.test(first)) && !(/\byou(r|'re)?\b/i.test(first) && /\d|\?/.test(first))) fails.push(`first line has no "you" with a number or a question: "${first}"`);
   const count = words(body.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'));
   if (count > 350) fails.push(`${count} words in the body (want 350 or fewer)`);
   console.log(`${fails.length ? 'FAIL' : 'ok  '} ${file}: ${subj.length} chars, ${links} links, ${count} words`);
