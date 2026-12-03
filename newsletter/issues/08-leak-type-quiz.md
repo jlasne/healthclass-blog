@@ -22,7 +22,7 @@ Leaks come in 2 main patterns:
 
 Among US women who leak, 37.5% have stress leaks only. 22% have urge leaks only and 31.3% have both [1].
 
-Our site has a free [leak type quiz](https://www.healthclass.app/resources/tools/leak-type-quiz). It asks about when you leak. Your result shows on the page, with no email.
+Our site has a free [leak type quiz](https://www.healthclass.app/resources/tools/leak-type-quiz). It asks when you leak. Your result shows on the page, with no email.
 
 What to do with your result:
 
