@@ -4,13 +4,14 @@ Every Kegel exercise page (`content/resources/kegel-exercises/`) shows a hand-dr
 the cat. The founders approved the first one (belly breathing) and asked for the same quality on every page. This file
 is how a session draws the next one alone. `content/resources/PLAN.md` ("Drawing the woman") says when.
 
-## The 3 figures
+## The figures
 
 | Id (`figure:`) | File | What moves, and how |
 |---|---|---|
 | `human-breathing` | `HumanBreathing.tsx` | On her back, knees bent. Soft tissue only: the belly rises by a `scaleY` around the line its 2 ends sit on, the hand on it rides up. Nothing else moves. |
 | `human-kegel-lying` | `HumanKegelLying.tsx` | On her back, knees bent, arm by her side. The body is still. A small plum curve in her pelvis (the hammock) lifts and flattens on the squeeze, with a rose arrow. |
 | `human-bridge` | `HumanBridge.tsx` | On her back, then a bridge. Whole-body motion by joints: the trunk turns around her upper back, the shin around the ankle, the thigh follows both (2-circle solve for the knee). Plus the hammock, as in lying down. |
+| `human-kegel-sitting` | `HumanKegelSitting.tsx` | Sitting tall on a plain chair, side view, facing right, a hand on her thigh, feet flat on a floor line. The body is still; the head group of lying down turned 90 degrees as a group; hair to her shoulders. The hammock just above the seat lifts on the squeeze, as in lying down. |
 
 Each is one self-contained file: the drawing, its keyframes built from the page's cue, its reduced-motion still frame
 and its description. There is no shared module on purpose: the 3 drawings are approved as they are. Copy, do not import.
