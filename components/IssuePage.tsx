@@ -9,8 +9,10 @@ import { fmtDate } from '@/lib/articles';
 // Until the app is out, the web page drops the email's app line ("The app opens soon ... launch-day email").
 // The email itself keeps it: compose() reads issue.body, not issue.web.
 const APP_LINE = /app opens soon|launch-day email/i;
+// email-only lines a site visitor can't act on: the reply ask and its follow-up (new voice, 2026-12-03)
+const EMAIL_ONLY = /^(hit reply\b|i read every one\.?$)/i;
 const webBody = (md: string) =>
-  appLive ? md : md.split(/\n{2,}/).filter((p) => !APP_LINE.test(p)).join('\n\n');
+  md.split(/\n{2,}/).filter((p) => !EMAIL_ONLY.test(p.trim()) && (appLive || !APP_LINE.test(p))).join('\n\n');
 
 // One Class Notes issue on the site: the same letter that went out by email, with its sources listed here (the email
 // only links to this page). Reads like a letter: kind and number up top, the cat, the body, Dr. Kivlin's sign-off.
