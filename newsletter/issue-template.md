@@ -1,37 +1,43 @@
-Subject: [Under 50 characters, the payoff in the first 5 words, e.g. "56 versus 6: the Kegel number to keep"]
-Preview: [1 new fact from the body, never the subject again, e.g. "In a Cochrane review, 56% of women who trained reported cure."]
+---
+subject: "[2 to 6 words, Title Case, under 45 characters: a hook, a contrast or a command, e.g. Let Go]"
+preview: "[The hook in plain words, e.g. The half of your Kegel nobody teaches.]"
+slug: "[kebab-case, the file name without NN-]"
+topic: "[1 to 2 words]"
+cat: "[a cat pose]"
+tone: "[rosy, plum, blush or sky]"
+---
+[The opening, 1 to 3 short lines. Either a reader's story, paraphrased and anonymized:
+A reader wrote to me: "[a short paraphrase, never her exact words, no name, age, place or date]"
+or a direct "you" hook: "You've been told to squeeze. Harder. Longer." Never a made-up story, never "a patient of mine".]
 
-[Header: her headshot · "Class Notes · by Dr. Hapee Bladder · Dr. Kivlin, board-certified urologist"]
+[A single-line punch: "That's half the exercise."]
 
-Hi {{first_name|there}},
+[The idea in 1 to 3 line paragraphs, "you" in nearly every line. Every number keeps its source mark: [1].
+Sentences of 25 words or fewer, 1 comma at most. A link is a read: "Our site has a free [Kegel timer](link)."]
 
-[The first line: about her, with a number, a result or a tension. "If you keep 1 number from my letters, make it 56%."]
+Now, I know what you're thinking: "[the objection]"
 
-[The ask, near the top, 1 line: "The full letter has the sketch: [read 56 versus 6](link)". The same link comes back at the end.]
+[The answer, 2 to 4 short lines.]
 
-[The idea: 3 to 6 short paragraphs. 25 words or fewer a sentence, 1 comma at most. A number instead of an adjective.
-Each number gets a source mark: [1]. Waves: short, medium, long, never 3 of the same length in a row.]
+**Your challenge this week:**
 
-**Try it today: [the exercise name]**
-[3 steps, 2 minutes, what she should feel.]
+1. [The issue's exercise, 3 to 5 steps.]
+2. [...]
+3. [...]
 
-**A question I hear in clinic**
-"[A question, no name.]"
-[Dr. Kivlin's answer: 3 to 5 lines. If it needs an exam, say so and point to a doctor or a pelvic floor physical therapist.]
+[Only when the topic calls for it:] See a doctor if [the 2 to 4 signs].
 
-[Only when the topic calls for it:]
-**See a doctor if** [the 2 to 4 signs].
+Hit reply and tell me: [1 question about her week]
 
-[The ask again, same link: "[Read the full letter, with the sketch](link)". 1 action per issue. No app line until the app is out.]
+I read every one.
 
 Dr. Kivlin
 
 **Sources**
 1. [Author, title, journal, year, link]
 
-[Added by the sender: "Want the sources? See all N on this letter's page" (the email shows the link, the page shows the list).]
+[Added by the sender under the sign-off: "P.S. The N sources behind this letter are on this letter's page." The email shows the link, the page shows the list.]
 
 ---
 Class Notes is education, not medical advice. In an emergency, call 911.
-Reply to this email: Dr. Kivlin reads the replies.
 Unsubscribe in 1 click: {{unsubscribe_url}} · [Legal entity name], [Postal address]

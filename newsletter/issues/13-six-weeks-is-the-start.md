@@ -1,16 +1,16 @@
 ---
-subject: "Your 12-week Kegel plan, stage by stage"
+subject: "Give It 12 Weeks"
 preview: "The trials that show Kegels work ran 3 to 6 months. Here is what to expect at each stage."
 slug: "six-weeks-is-the-start"
 topic: "Kegels"
 cat: "calendar"
 tone: "plum"
 ---
-Hi {{first_name|there}},
+A reader wrote to me: "My prolapse is about back to normal after physio. Now I want to keep it that way."
 
-Plan on 12 weeks for your Kegels to work, and feel changes along the way.
+The answer starts with a calendar.
 
-See the sketch: [read the full letter](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
+Plan on 12 weeks for your Kegels to work. You will feel changes along the way.
 
 The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE asks for at least 3 months of training as the first treatment for stress or mixed leaks [2].
 
@@ -26,23 +26,32 @@ The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE 
 - **Weeks 5 and 6, use it.** Sitting, then standing. 8-second holds.
 - **Weeks 7 to 12, build it.** Holds up to 10 seconds, 3 sets a day.
 
-The real risk is stopping. In an app trial, 41% of women still trained every day at 3 months [4]. So build the habit on purpose:
+The sketch is in [the full letter](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work).
+
+The real risk is stopping. In an app trial, 41% of women still trained every day at 3 months [4].
+
+So build the habit on purpose:
 
 1. **Anchor it.** Same moments every day: coffee, lunch and brushing your teeth.
 2. **Shrink it on hard days.** 1 set of 8 still counts.
 3. **Track it.** A tick on a calendar is enough.
 
-**Try it today: set your 3 anchors**
+Now, I know what you're thinking: "Do I have to do Kegels forever?"
 
-Pick 3 moments you already have every day. Do 8 lifts at each one. Write the 3 moments on a sticky note and put it on your bathroom mirror.
+Yes, with fewer days a week to keep the results. After 12 weeks, a routine of at least 3 days a week is the lowest dose published for maintenance [5].
 
-**A question I hear in clinic**
+6 weeks to learn. 6 more to build. Then a lighter routine for life.
 
-"Do I have to do Kegels forever?"
+**Your challenge this week: set your 3 anchors**
 
-Yes, with fewer days a week to keep the results. After 12 weeks, a routine of at least 3 days a week is the lowest dose published for maintenance [5]. Think of it as 6 weeks to learn and 6 more to build. Then a lighter routine for life.
+1. Pick 3 moments you already have every day.
+2. Do 8 lifts at each one.
+3. Write the 3 moments on a sticky note.
+4. Put it on your bathroom mirror.
 
-[Read the full letter, with the sketch](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
+Hit reply and tell me: what are your 3 anchors?
+
+I read every one.
 
 Dr. Kivlin
 

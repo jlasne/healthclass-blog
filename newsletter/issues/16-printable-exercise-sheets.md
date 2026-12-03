@@ -1,20 +1,22 @@
 ---
-subject: "Free Kegel sheets to tape on your fridge"
-preview: "From the National Association For Continence, a US non-profit. Ready to print."
+subject: "Tape It To Your Fridge"
+preview: "Free Kegel sheets from the National Association For Continence, a US non-profit. Ready to print."
 slug: "printable-exercise-sheets"
 topic: "Tools"
 cat: "write"
 tone: "sky"
 ---
-Hi {{first_name|there}},
+A reader wrote to me: "I see a pelvic floor therapist, and I learn from your short videos too."
 
-Do you like a sheet of paper more than a screen? This one is for you.
+Good. You need both. And today, a third thing: paper.
 
-The National Association For Continence (NAFC) is a US non-profit for bladder and bowel health. It offers free pelvic floor exercise sheets you can download and print.
+Do you like a sheet of paper more than a screen?
 
-Get them here: [download the NAFC exercise sheets](https://nafc.org/downloadable-pelvic-floor-exercises/)
+This one is for you.
 
-A sheet works best with a plan around it. Here is what I would tape next to it, from Class Notes so far:
+The National Association For Continence (NAFC) is a US non-profit for bladder and bowel health. It offers free [pelvic floor exercise sheets](https://nafc.org/downloadable-pelvic-floor-exercises/) to download and print.
+
+Paper needs a plan. Here is what I would tape next to it, from Class Notes so far:
 
 - **Lift on the out-breath.** Let go on the in-breath. A held breath pushes down.
 - **Let go for twice as long as you lift,** while you learn. The let-go is half the exercise.
@@ -22,17 +24,23 @@ A sheet works best with a plan around it. Here is what I would tape next to it, 
 - **3 anchors.** Same moments every day: coffee, lunch and brushing your teeth.
 - **A calendar.** Tick each day you train. On a hard day, 1 set of 8 still counts.
 
-**Try it today: 1 set at the fridge**
+Now, I know what you're thinking: "Do I need a device to do this right?"
 
-Stand tall at your fridge. Breathe out and lift for 3 seconds, as if you hold in gas. Breathe in and let go for 6 seconds. Do 8. If standing still feels hard, sit down and do them there.
+No. A Kegel takes 2 seconds and 0 equipment.
 
-**A question I hear in clinic**
+What helps most is a check of your technique. Guidelines ask a clinician to confirm your squeeze with a gentle internal exam, before you start to train [1]. A pelvic floor physical therapist can feel what your muscle does.
 
-"Do I need a device to do this right?"
+**Your challenge this week: 1 set at the fridge**
 
-A Kegel takes 2 seconds and 0 equipment. What helps most is a check of your technique. Guidelines ask a clinician to confirm your squeeze with a gentle internal exam, before you start to train [1]. A pelvic floor physical therapist can feel what your muscle does.
+1. Print the sheets and tape them up.
+2. Stand tall at your fridge.
+3. Breathe out and lift for 3 seconds, as if you hold in gas.
+4. Breathe in and let go for 6 seconds. Do 8.
+5. If standing still feels hard, sit down and do them there.
 
-Print them tonight and tape them up: [download the free NAFC sheets](https://nafc.org/downloadable-pelvic-floor-exercises/)
+Hit reply and tell me: where did you tape yours?
+
+I read every one.
 
 Dr. Kivlin
 

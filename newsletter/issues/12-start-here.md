@@ -1,14 +1,16 @@
 ---
-subject: "Start Class Notes with these 3 letters"
+subject: "Start Here"
 preview: "6 in 10 US women leaked in the past year. Letter 1 starts there."
 slug: "start-here"
 topic: "Start here"
 cat: "hello"
 tone: "rosy"
 ---
-Hi {{first_name|there}},
+Did you join Class Notes in the last few weeks?
 
-Did you join Class Notes in the last few weeks? Welcome, this one is for you. If you have been here from the start, think of it as a recap.
+Welcome. This one is for you.
+
+If you have been here from the start, think of it as a recap.
 
 **The 3 letters I would read first, in this order**
 
@@ -16,7 +18,9 @@ Did you join Class Notes in the last few weeks? Welcome, this one is for you. If
 2. [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor). Where your pelvic floor is, its 3 jobs and how it moves with your breath.
 3. [Half of us squeeze wrong](https://www.healthclass.app/letters/how-to-do-kegels-correctly). In 1 study, 23 of 47 women did a correct Kegel after brief instructions [2]. My 5 cues put you in the right group.
 
-I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor, every Wednesday and Sunday at 7:00 AM Eastern. Each one brings 3 things:
+I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor, every Wednesday and Sunday at 7:00 AM Eastern.
+
+Each one brings you 3 things:
 
 1. **1 idea.** What the research says in plain words, with its source.
 2. **1 exercise.** A 2-minute move to try the same day.
@@ -24,17 +28,24 @@ I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. 
 
 You can leave in 1 click at the bottom of any letter.
 
-**Try it today: find your hammock in 60 seconds**
+Now, I know what you're thinking: "Am I too old to start?"
 
-Lie on your back, knees bent. Breathe in for 4 seconds and let your pelvic floor soften. Breathe out for 6 seconds and gently lift, as if holding in gas. Let it go on the next in-breath. Do this 5 times at half effort.
+Leaks do rise with age. In a national survey, 9.7% of women aged 20 to 39 had a pelvic floor disorder. At 80 and older, it was 49.7% [3].
 
-**A question I hear in clinic**
+Age adds load to the muscles. Training adds strength back.
 
-"Am I too old to start?"
+The best year to start is the year you notice it.
 
-Leaks do rise with age. In a national survey, 9.7% of women aged 20 to 39 had a pelvic floor disorder. At 80 and older, it was 49.7% [3]. Age adds load to the muscles, and training adds strength back. The best year to start is the year you notice it.
+**Your challenge this week: find your hammock in 60 seconds**
 
-Start here: [read Common, and fixable](https://www.healthclass.app/letters/bladder-leaks-common-not-normal)
+1. Lie on your back, knees bent.
+2. Breathe in for 4 seconds and let your pelvic floor soften.
+3. Breathe out for 6 seconds and gently lift, as if holding in gas.
+4. Let it go on the next in-breath. Do this 5 times at half effort.
+
+Hit reply and tell me: what would you like to fix first?
+
+I read every one.
 
 Dr. Kivlin
 

@@ -1,22 +1,24 @@
 ---
-subject: "Train before the baby"
+subject: "Train Before The Baby"
 preview: "In a review of 11 trials, training in pregnancy cut the risk of leaks in late pregnancy by 22%."
 slug: "train-before-the-baby"
 topic: "Pregnancy"
 cat: "heart"
 tone: "rosy"
 ---
-Hi {{first_name|there}},
+Are you pregnant, or planning to be?
 
-Are you pregnant, or planning to be? This one is for you.
+This one is for you.
 
-The full letter has the sketch: [read Train before the baby](https://www.healthclass.app/letters/pelvic-floor-exercises-pregnancy)
+Pregnancy puts 9 months of growing load on your pelvic floor. Then birth stretches it.
 
-Pregnancy puts 9 months of growing load on your pelvic floor. Then birth stretches it. You can train for that, the way you would train for a long hike.
+You can train for that. The way you would train for a long hike.
 
 A Cochrane review pooled 11 trials and 3,307 pregnant women [1]. Women who did pelvic floor training during pregnancy were 22% less likely to report leaks in late pregnancy. The authors rate the evidence as moderate quality.
 
-Timing matters. The same review found weaker results for blanket training programs offered to every woman after birth [1]. So my advice is to start during pregnancy.
+Timing matters. The same review found weaker results for blanket training programs offered to every woman after birth [1].
+
+So my advice is to start during pregnancy.
 
 **Check with your doctor first if**
 
@@ -32,17 +34,22 @@ What changes with the bump:
 - **Positions.** As your belly grows, train sitting or lying on your side. Hands and knees work too.
 - **The let-go.** It matters even more now. For a vaginal birth, your pelvic floor needs to soften and stretch.
 
-**Try it today: side-lying lifts**
+The sketch is in [the full letter](https://www.healthclass.app/letters/pelvic-floor-exercises-pregnancy).
 
-Lie on your left side with a pillow between your knees. Breathe out and lift for 3 seconds, then breathe in and let go for 6 seconds. Do 8 reps twice a day.
-
-**A question I hear in clinic**
-
-"When can I start again after the birth?"
+Now, I know what you're thinking: "When can I start again after the birth?"
 
 When your doctor clears you. If you gave birth in the last 6 weeks or had a cesarean, check with your doctor before you train. Then start gently with the let-go first, and rebuild the lift over the following weeks.
 
-[Read the full letter, with the sketch](https://www.healthclass.app/letters/pelvic-floor-exercises-pregnancy)
+**Your challenge this week: side-lying lifts**
+
+1. Lie on your left side with a pillow between your knees.
+2. Breathe out and lift for 3 seconds.
+3. Breathe in and let go for 6 seconds.
+4. Do 8 reps twice a day.
+
+Hit reply and tell me: how far along are you?
+
+I read every one.
 
 Dr. Kivlin
 

@@ -1,46 +1,52 @@
 ---
-subject: "56 versus 6: the Kegel number to keep"
+subject: "56 Versus 6"
 preview: "In a Cochrane review, 56% of women who trained reported cure. Without training, 6% did."
 slug: "56-versus-6"
 topic: "Kegels"
 cat: "cheer"
 tone: "rosy"
 ---
-Hi {{first_name|there}},
+A reader asked me about a breathing method for prolapse and leaks. Her best line came last: "Is there research on it?"
 
-If you keep 1 number from my letters, make it 56%.
+Ask that every time. About every exercise. Mine too.
+
+Here is the research on mine.
 
 In a Cochrane review, 56% of women with stress leaks who did pelvic floor muscle training reported cure. Without training, 6% did [1].
 
-See the sketch: [read 56 versus 6](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
+That's the number to keep.
 
 A Cochrane review pools the best trials on 1 question. This number comes from 4 trials and 165 women, after 3 to 6 months of training [1].
 
 Cure is the high bar. Count the women who were cured or improved: 74% with training against 11% without (3 trials, 242 women). Women who trained also had about 1 fewer leak every 24 hours (7 trials, 432 women) [1].
 
-That is why every guideline puts it first:
+That's why every guideline puts it first:
 
 - **NICE (UK):** at least 3 months of supervised training first, for stress or mixed leaks [2].
 - **ACOG (US):** effective first-line care for stress, urgency and mixed leaks [3].
 - **AUA (US):** pelvic floor exercises are a non-surgical option [4].
 
-First-line means: start here, before pills or procedures.
+First-line means: start here, before pills or procedures. The sketch is in [the full letter](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks).
 
-One catch. In a Swedish trial of 123 women, 55.7% of those with a training app rated themselves much improved. Without it, 5% did. Yet at 3 months, 41% of app users still trained every day [5]. The method works. The habit is the hard part.
+Now, I know what you're thinking: "Then why do I still leak?"
 
-**Try it today: today's 3 sets**
+In a Swedish trial of 123 women, 55.7% of those with a training app rated themselves much improved. Without it, 5% did. Yet at 3 months, 41% of app users still trained every day [5].
 
-8 lifts of 3 seconds. Give each one 6 seconds of let-go. Do a set in the morning, at lunch and in the evening. That is the NICE floor: 8 contractions 3 times a day [2].
+The method works. The habit is the hard part.
 
-**A question I hear in clinic**
+If your leaks come with a sudden urge, US guidelines (ACOG) still call training effective first-line care [3]. The strongest cure numbers come from women with stress leaks. Urge leaks have their own plan. Build it with your doctor.
 
-"Do Kegels work for urge leaks too?"
+**Your challenge this week:**
 
-US guidelines (ACOG) call pelvic floor training effective first-line care for stress, urgency and mixed leaks [3]. The strongest cure numbers come from women with stress leaks, and urge leaks have their own plan. Build it with your doctor.
+1. Do 8 lifts of 3 seconds.
+2. Give each one 6 seconds of let-go.
+3. Do a set in the morning, at lunch and in the evening.
 
-56 versus 6. Which group will you be in, 12 weeks from today?
+That is the NICE floor: 8 contractions 3 times a day [2].
 
-[Read 56 versus 6, with the sketch](https://www.healthclass.app/letters/do-kegels-work-for-bladder-leaks)
+Hit reply and tell me: which group will you be in, 12 weeks from today?
+
+I read every one.
 
 Dr. Kivlin
 
