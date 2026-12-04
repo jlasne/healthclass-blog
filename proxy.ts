@@ -43,14 +43,15 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
   if (host !== site.magicHost) return NextResponse.next();
 
   const url = req.nextUrl;
-  // Search engines and link checkers get a permanent redirect to www for every path, so Google keeps one home page
-  // (www) instead of two. Phones and people keep the magic link below. Googlebot smartphone sends an Android user agent,
-  // so this check comes before the phone check: it must never be sent to a store.
-  if (BOT.test(req.headers.get('user-agent') ?? '')) {
-    return NextResponse.redirect(new URL(url.pathname + url.search, WWW), 308);
-  }
   const code = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   const isLink = code === '' || code === 'get' || code === 'download' || Object.hasOwn(linkSources, code);
+  // Search engines, link checkers and link previews get a permanent redirect to www, so Google keeps one home page
+  // (www) instead of two. A short code goes to the www home page (www has no /ig: a WhatsApp or Instagram preview
+  // would show a 404); any other path keeps its path. Phones and people keep the magic link below. Googlebot
+  // smartphone sends an Android user agent, so this check comes before the phone check: it must never be sent to a store.
+  if (BOT.test(req.headers.get('user-agent') ?? '')) {
+    return NextResponse.redirect(new URL((isLink ? '/' : url.pathname) + url.search, WWW), 308);
+  }
   if (!isLink) return NextResponse.redirect(new URL(url.pathname + url.search, WWW), 308);
 
   const q = url.searchParams;

@@ -115,7 +115,7 @@ ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with Accept: */* (not a p
 r = await hit('/ig', { accept: '' });
 ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with no Accept: 302, no count');
 
-// 5. bots and link previews: 308 to the same path on www, never a store, never a count
+// 5. bots and link previews: 308 to www (a short code to the home page, www has no /ig), never a store, never a count
 for (const [name, ua] of [
   ['WhatsApp', 'WhatsApp/2.24.25.79 A'],
   ['Meta', 'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)'],
@@ -128,8 +128,10 @@ for (const [name, ua] of [
   ['Googlebot smartphone', 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
 ]) {
   r = await hit('/ig?utm_source=ig', { ua });
-  ok(r.status === 308 && www(r) && r.to.pathname === '/ig' && r.clicks.length === 0, `${name} user agent: 308 to www, no count`);
+  ok(r.status === 308 && www(r) && r.to.pathname === '/' && r.clicks.length === 0, `${name} user agent on /ig: 308 to the www home page, no count`);
 }
+r = await hit('/privacy', { ua: 'WhatsApp/2.24.25.79 A' });
+ok(r.status === 308 && www(r) && r.to.pathname === '/privacy' && r.clicks.length === 0, 'WhatsApp user agent on /privacy: 308 to www/privacy, no count');
 
 // 6. other paths and other hosts
 r = await hit('/privacy');
