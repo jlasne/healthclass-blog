@@ -1,9 +1,12 @@
 // healthclass.app (no www) is the magic link, like a store badge you can type: a phone goes straight to its store,
 // a computer goes to www.healthclass.app. Short codes say where she came from: healthclass.app/ig (Instagram),
-// /nl (newsletter)... (lib/site.ts linkSources). ?s=<source> works too. The source rides along to the App Store (ct),
+// /nl (newsletter), /qr (the QR code on the home page), /web (the site's own store buttons on a phone)...
+// (lib/site.ts linkSources). ?s=<source> and ?utm_source= work too, mapped the same way (?utm_source=ig is instagram).
+// One source per click: the code wins, then ?s=, then ?utm_source=, else direct. It rides along to the App Store (ct),
 // to Google Play (install referrer utm_source) and to the site (utm_source), and each click is counted in PostHog
-// (event link_click: source, platform, destination; anonymous, no cookie, no IP kept).
-// Until a store is live, phones land on the home page (store buttons open the waitlist).
+// (event link_click: source, medium, campaign, content, platform, destination; anonymous, no cookie, no IP kept).
+// Only real clicks count: a GET for a page, not a prefetch, not a bot or a link preview. Every request still gets its
+// redirect. Until a store is live, phones land on the home page (store buttons open the waitlist).
 // Every other path on the bare domain, like healthclass.app/privacy, goes to the same path on www.
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { linkSources, site } from '@/lib/site';
@@ -12,6 +15,10 @@ const WWW = new URL(site.url);
 const PH_KEY = process.env.POSTHOG_KEY || 'phc_sKLPxs4D3CsxYSJdGzHY7TwMwcHEQBfcEhyjYiELzYDJ';
 const PH_HOST = 'https://eu.i.posthog.com';
 const clean = (v: string) => v.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+// own keys only: a code or ?s= like "constructor" must not reach Object.prototype
+const sourceOf = (k: string) => (Object.hasOwn(linkSources, k) ? linkSources[k] : '');
+// search engines, link checkers, chat link previews (WhatsApp, Meta), scripts and headless browsers
+const BOT = /bot|crawler|spider|slurp|Google-InspectionTool|bingpreview|facebookexternalhit|whatsapp|meta-externalagent|curl|python|go-http|headless|preview/i;
 
 function count(ev: NextFetchEvent, props: Record<string, string | boolean>) {
   const body = JSON.stringify({
@@ -23,6 +30,14 @@ function count(ev: NextFetchEvent, props: Record<string, string | boolean>) {
   ev.waitUntil(fetch(`${PH_HOST}/i/v0/e/`, { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {}));
 }
 
+// a person opening the link: a GET for a page (Accept: text/html), and not a browser prefetching it ahead of a tap
+function isRealClick(req: NextRequest) {
+  const h = req.headers;
+  if (req.method !== 'GET') return false;
+  if (h.has('sec-purpose') || /prefetch/i.test(h.get('purpose') ?? '')) return false;
+  return /text\/html/i.test(h.get('accept') ?? '');
+}
+
 export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const host = (req.headers.get('host') ?? '').toLowerCase().split(':')[0];
   if (host !== site.magicHost) return NextResponse.next();
@@ -31,15 +46,19 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
   // Search engines and link checkers get a permanent redirect to www for every path, so Google keeps one home page
   // (www) instead of two. Phones and people keep the magic link below. Googlebot smartphone sends an Android user agent,
   // so this check comes before the phone check: it must never be sent to a store.
-  if (/bot|crawler|spider|slurp|Google-InspectionTool|bingpreview|facebookexternalhit/i.test(req.headers.get('user-agent') ?? '')) {
+  if (BOT.test(req.headers.get('user-agent') ?? '')) {
     return NextResponse.redirect(new URL(url.pathname + url.search, WWW), 308);
   }
   const code = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  const isLink = code === '' || code === 'get' || code === 'download' || code in linkSources;
+  const isLink = code === '' || code === 'get' || code === 'download' || Object.hasOwn(linkSources, code);
   if (!isLink) return NextResponse.redirect(new URL(url.pathname + url.search, WWW), 308);
 
-  const utm = [...url.searchParams].filter(([k]) => k.startsWith('utm_'));
-  const source = clean(linkSources[code] || url.searchParams.get('s') || url.searchParams.get('utm_source') || 'direct') || 'direct';
+  const q = url.searchParams;
+  const utm = [...q].filter(([k]) => k.startsWith('utm_'));
+  // one name per channel: /ig, ?s=ig and ?utm_source=ig are all "instagram"
+  const raw = clean(q.get('s') || q.get('utm_source') || '');
+  const source = sourceOf(code) || sourceOf(raw) || raw || 'direct';
+  const medium = q.get('utm_medium') || 'magic-link';
   const ua = req.headers.get('user-agent') ?? '';
   const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && /Mobile/i.test(ua));
   const android = /Android/i.test(ua);
@@ -57,16 +76,26 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
   } else if (android && play) {
     dest = new URL(play);
     const ref = new URLSearchParams(utm);
-    if (!ref.has('utm_source')) ref.set('utm_source', source);
-    if (!ref.has('utm_medium')) ref.set('utm_medium', 'magic-link');
+    ref.set('utm_source', source);
+    ref.set('utm_medium', medium);
     dest.searchParams.set('referrer', ref.toString());
   } else {
     dest = new URL('/', WWW);
     utm.forEach(([k, v]) => dest.searchParams.set(k, v));
-    if (!dest.searchParams.has('utm_source')) dest.searchParams.set('utm_source', source);
-    if (!dest.searchParams.has('utm_medium')) dest.searchParams.set('utm_medium', 'magic-link');
+    dest.searchParams.set('utm_source', source);
+    dest.searchParams.set('utm_medium', medium);
   }
-  count(ev, { source, platform, destination: dest.hostname.includes('apple') ? 'app-store' : dest.hostname.includes('google') ? 'google-play' : 'website', stores_live: Boolean(appStore || play) });
+  if (isRealClick(req)) {
+    count(ev, {
+      source,
+      medium: clean(medium),
+      campaign: clean(q.get('utm_campaign') || ''),
+      content: clean(q.get('utm_content') || ''),
+      platform,
+      destination: dest.hostname.includes('apple') ? 'app-store' : dest.hostname.includes('google') ? 'google-play' : 'website',
+      stores_live: Boolean(appStore || play),
+    });
+  }
   return NextResponse.redirect(dest, 302);
 }
 

@@ -5,7 +5,7 @@ import { Stores } from '@/components/Stores';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { JsonLd } from '@/components/JsonLd';
 import { app, graph, meta } from '@/lib/seo';
-import { dana, site } from '@/lib/site';
+import { dana, magicLink, site } from '@/lib/site';
 import { getArticles, fmtDate } from '@/lib/articles';
 import { sentIssues } from '@/lib/newsletter';
 import { getResource } from '@/lib/resources';
@@ -41,7 +41,8 @@ export default async function Home() {
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const tools = TOOLS.map((t) => getResource('tools', t)).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const live = Boolean(site.appStoreUrl || site.playStoreUrl);
-  const qr = await QRCode.toString(`https://${site.magicHost}`, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
+  // the QR goes through the magic link's /qr code, so its scans count apart from the other channels
+  const qr = await QRCode.toString(magicLink('qr'), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
   return (
     <>
       <section className="lp" id="get">

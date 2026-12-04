@@ -118,12 +118,19 @@ export const absoluteUrl = (p = '/') => new URL(p, site.url).toString();
 
 // The magic link's short codes: healthclass.app/<code> sends a phone to its store and a computer to the site, and tells
 // the stores and PostHog where she came from. Add a channel = add a line. Codes win over pages on the bare domain only.
+// ?s= and ?utm_source= use the same names: ?utm_source=ig counts as instagram.
 export const linkSources: Record<string, string> = {
   ig: 'instagram',
   'ig-story': 'instagram-story',
   nl: 'newsletter',
   blog: 'blog',
+  // the site's own store buttons and "Get the app", on a phone (components/Stores.tsx, components/Waitlist.tsx)
   web: 'website',
+  // the QR code on the home page
+  qr: 'qr',
   dana: 'dr-dana',
   pod: 'podcast',
 };
+
+// healthclass.app/<code>, the magic link for a channel
+export const magicLink = (code: string) => `https://${site.magicHost}/${code}`;

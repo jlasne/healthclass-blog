@@ -17,7 +17,7 @@ Same design language as the app: paper, rose and plum, Playfair Display and Sour
 | `/faq` | FAQ and help, the Support URL for the App Store and Google Play (cancel, restore, delete my data) |
 | `/resources`, `/resources/<family>`, `/resources/<family>/<slug>` | Free tools, Side by side, The classes, Made for you: one page a day ([plan](content/resources/PLAN.md)) |
 | `/privacy`, `/terms` | One policy and one set of terms for the app **and** the website (store-ready drafts) |
-| `healthclass.app/<code>` | Short links by channel (ig, ig-story, nl, blog, web, dana, pod, or ?s=): phones to their store, computers to the site, clicks counted in PostHog (`proxy.ts`, `linkSources` in `lib/site.ts`) |
+| `healthclass.app/<code>` | Short links by channel (ig, ig-story, nl, blog, web, qr, dana, pod, or ?s= and ?utm_source=): phones to their store, computers to the site, real clicks counted in PostHog (`proxy.ts`, `linkSources` in `lib/site.ts`) |
 | `/sitemap.xml`, `/robots.txt`, `/feed.xml`, `/llms.txt` | Built from the content, refreshed every hour |
 
 Old paths redirect: `/blog` to `/letters`, `/qa` to `/live`, `/about` and `/dana` to `/dana-kivlin`, `/newsletter` to `/letters`, `/app` to `/`.
@@ -39,6 +39,12 @@ npm run dev             # http://localhost:3000
 
 Without Convex the site still runs: every form answers as if it worked and the server logs what it would have sent.
 To try the backend with no account: `CONVEX_AGENT_MODE=anonymous npx convex dev` (a local backend).
+
+The magic link (`proxy.ts`), no server needed:
+
+```bash
+node tests/proxy.mjs                                            # sources, store redirects, prefetch and bot filters
+```
 
 Tests, with the site running (`npm run build && npm start -- -p 3005`):
 

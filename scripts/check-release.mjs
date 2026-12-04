@@ -40,6 +40,13 @@ if (!env.HC_SERVER_SECRET) warns.push('HC_SERVER_SECRET is empty: the forms cann
 if (!env.RESEND_API_KEY) warns.push('RESEND_API_KEY is empty: Q&A sign-in links are only written to the server log');
 warns.push('On Convex (npx convex env set): HC_SERVER_SECRET, MAILCHEAP_API_KEY, SUPERWALL_WEBHOOK_KEY, HC_ADMIN_TOKEN');
 
+// 5. the magic link (proxy.ts) and the site's buttons must send people to the same stores
+const siteValue = (k) => (site.match(new RegExp(`${k}:\\s*'([^']*)'`)) || [])[1] || '';
+if (!siteValue('appStorePt') && !env.APP_STORE_PT) warns.push('No App Store pt (lib/site.ts appStorePt or env APP_STORE_PT): Apple does not count installs by channel');
+for (const [envKey, siteKey] of [['APP_STORE_URL', 'appStoreUrl'], ['PLAY_STORE_URL', 'playStoreUrl']]) {
+  if (env[envKey] && env[envKey] !== siteValue(siteKey)) warns.push(`${envKey} (env) differs from ${siteKey} in lib/site.ts: the magic link uses the env, the site's buttons use lib/site.ts. Make them the same.`);
+}
+
 warns.forEach((w) => console.log(`warn  ${w}`));
 fails.forEach((f) => console.log(`FAIL  ${f}`));
 console.log(fails.length ? `\n${fails.length} to fix before launch.` : '\nReady to launch.');

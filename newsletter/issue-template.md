@@ -21,7 +21,7 @@ source mark: [1].]
 **See a doctor if** [the 2 to 4 signs].
 
 [The one ask: "Read the full letter, with the sketch: [link]". The app, once, after the value:
-"Want a 5-minute daily routine? Week 1 of the app is free: https://healthclass.app"]
+"Want a 5-minute daily routine? Week 1 of the app is free: https://healthclass.app/nl#get"]
 
 Dr. Kivlin
 

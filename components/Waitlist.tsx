@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { NewsletterForm } from './NewsletterForm';
-import { site } from '@/lib/site';
+import { magicLink, site } from '@/lib/site';
 
 // One waitlist sheet for the whole site (mounted once in the layout). Until a store listing is live, every
 // "Get the app" button and store badge opens it: the free letter, which sends the launch-day email.
@@ -39,15 +39,14 @@ export function Waitlist() {
   );
 }
 
-// "Get the app": the waitlist before launch; after launch, the store for this phone (a computer gets the home
-// page, with both store buttons and the QR code).
+// "Get the app": the waitlist before launch; after launch, the store for this phone through the magic link
+// (healthclass.app/web, counted as "website"). A computer gets the home page, with both store buttons and the QR code.
 export function GetApp({ className = 'btn', label = 'Get the app', icon = false }: { className?: string; label?: string; icon?: boolean }) {
   const [href, setHref] = useState('/#get');
   useEffect(() => {
     if (!live) return;
     const ua = navigator.userAgent;
-    if (/iPhone|iPad|iPod/i.test(ua) && site.appStoreUrl) setHref(site.appStoreUrl);
-    else if (/Android/i.test(ua) && site.playStoreUrl) setHref(site.playStoreUrl);
+    if ((/iPhone|iPad|iPod/i.test(ua) && site.appStoreUrl) || (/Android/i.test(ua) && site.playStoreUrl)) setHref(magicLink('web'));
   }, []);
   const inner = <>{icon && <Icon name="phone" />}{label}</>;
   if (live) return <a className={className} href={href} rel="noopener">{inner}</a>;
