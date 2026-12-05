@@ -70,11 +70,11 @@ belly breathing). From then on, 1 daily page out of 3 is a new Kegel exercise, u
 exercises" below is ticked. Then the routine goes back to the list alone.
 
 - **Which day.** List the last 2 resource pages added on `main`:
-  `git log origin/main --first-parent -m --diff-filter=A --name-only --format= -- content/resources/ | grep '\.mdx$' | head -2`.
+  `git log origin/main --no-merges --diff-filter=A --name-only --format= -- content/resources/ | grep '\.mdx$' | head -2`.
   If neither is in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line of the
   planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
-  `--first-parent -m` lists pages in the order they reached `main`, so a merged branch with older commits counts on
-  the day of its merge.
+  `--no-merges` reads the commits that wrote each page and skips merges: a merge of `main` into a branch lists every
+  page `main` already had as new (December 5, 2026), so `--first-parent -m` read the wrong 2 pages.
 - **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
   that page's woman today in place of a new Kegel page ("Drawing the woman" below; start again from the closest
   existing figure), and take today's page from "The list" (step 1). Still one new page and
@@ -308,7 +308,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [x] 032 · `made-for-you/after-twins` · pelvic floor after twins
 - [x] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
 - [x] 034 · `compare/health-class-vs-every-mother` · every mother vs
-- [ ] 035 · `compare/best-pelvic-floor-app-postpartum` · best pelvic floor app postpartum
+- [x] 035 · `compare/best-pelvic-floor-app-postpartum` · best pelvic floor app postpartum
 
 ### Running and jumping
 
