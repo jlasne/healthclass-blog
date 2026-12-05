@@ -31,7 +31,8 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index('by_email', ['email'])
-    .index('by_appUserId', ['appUserId']),
+    .index('by_appUserId', ['appUserId'])
+    .index('by_updatedAt', ['updatedAt']),
 
   // one-time sign-in links sent by email (only the SHA-256 of the token is stored), valid 30 minutes
   qaLinks: defineTable({ tokenHash: v.string(), email: v.string(), expiresAt: v.number(), usedAt: v.optional(v.number()) }).index('by_tokenHash', ['tokenHash']),
