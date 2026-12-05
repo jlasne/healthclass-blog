@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { linkSources, site } from './lib/site';
 
 const security = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -28,6 +29,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // A redirect whose path is also a short code (/blog, /dana, /download) skips the bare domain: Next runs these
+    // before proxy.ts, so there the code would never be reached. The others still apply there (healthclass.app/app
+    // goes to healthclass.app/, the magic link).
+    const isCode = (source: string) => ['get', 'download'].includes(source.slice(1)) || Object.hasOwn(linkSources, source.slice(1));
+    const notMagicHost = [{ type: 'host' as const, value: site.magicHost.replace(/\./g, '\\.') }];
     return [
       // the paths the app and the stores may already use
       { source: '/legal/privacy.html', destination: '/privacy', permanent: true },
@@ -45,7 +51,7 @@ const nextConfig: NextConfig = {
       { source: '/app', destination: '/', permanent: true },
       { source: '/rss.xml', destination: '/feed.xml', permanent: true },
       { source: '/download', destination: '/', permanent: true },
-    ];
+    ].map((r) => (isCode(r.source) ? { ...r, missing: notMagicHost } : r));
   },
 };
 

@@ -46,6 +46,7 @@ if (!siteValue('appStorePt') && !env.APP_STORE_PT) warns.push('No App Store pt (
 for (const [envKey, siteKey] of [['APP_STORE_URL', 'appStoreUrl'], ['PLAY_STORE_URL', 'playStoreUrl']]) {
   if (env[envKey] && env[envKey] !== siteValue(siteKey)) warns.push(`${envKey} (env) differs from ${siteKey} in lib/site.ts: the magic link uses the env, the site's buttons use lib/site.ts. Make them the same.`);
 }
+warns.push('On Vercel (Production): APP_STORE_URL, PLAY_STORE_URL and APP_STORE_PT, if set there, must match lib/site.ts. This check sees only the local env and .env.local');
 
 warns.forEach((w) => console.log(`warn  ${w}`));
 fails.forEach((f) => console.log(`FAIL  ${f}`));

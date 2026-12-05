@@ -122,7 +122,8 @@ export const programs = [
 export const absoluteUrl = (p = '/') => new URL(p, site.url).toString();
 
 // The magic link's short codes: healthclass.app/<code> sends a phone to its store and a computer to the site, and tells
-// the stores and PostHog where she came from. Add a channel = add a line. Codes win over pages on the bare domain only.
+// the stores and PostHog where she came from. Add a channel = add a line. Codes win over pages on the bare domain only
+// (next.config.ts: the redirects for short codes skip it, so /blog and /dana there are codes, not the old paths).
 // ?s= and ?utm_source= use the same names: ?utm_source=ig counts as instagram.
 export const linkSources: Record<string, string> = {
   ig: 'instagram',

@@ -17,10 +17,10 @@ Same design language as the app: paper, rose and plum, Playfair Display and Sour
 | `/faq` | FAQ and help, the Support URL for the App Store and Google Play (cancel, restore, delete my data) |
 | `/resources`, `/resources/<family>`, `/resources/<family>/<slug>` | Free tools, Side by side, The classes, Made for you: one page a day ([plan](content/resources/PLAN.md)) |
 | `/privacy`, `/terms` | One policy and one set of terms for the app **and** the website (store-ready drafts) |
-| `healthclass.app/<code>` | Short links by channel (ig, ig-story, nl, blog, web, qr, dana, pod, or ?s= and ?utm_source=): phones to their store, computers to the site, real clicks counted in PostHog (`proxy.ts`, `linkSources` in `lib/site.ts`) |
+| `healthclass.app/<code>` | Short links by channel (ig, ig-story, tiktok, fb, nl, blog, web, qr, dana, pod, or ?s= and ?utm_source=): phones to their store, computers to the site, real clicks counted in PostHog (`proxy.ts`, `linkSources` in `lib/site.ts`) |
 | `/sitemap.xml`, `/robots.txt`, `/feed.xml`, `/llms.txt` | Built from the content, refreshed every hour |
 
-Old paths redirect: `/blog` to `/letters`, `/qa` to `/live`, `/about` and `/dana` to `/dana-kivlin`, `/newsletter` to `/letters`, `/app` to `/`.
+Old paths redirect (on www; on healthclass.app, `/blog`, `/dana` and `/download` are short links): `/blog` to `/letters`, `/qa` to `/live`, `/about` and `/dana` to `/dana-kivlin`, `/newsletter` to `/letters`, `/app` to `/`.
 
 ## Stack
 

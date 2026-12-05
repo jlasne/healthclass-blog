@@ -14,11 +14,13 @@ import { linkSources, site } from '@/lib/site';
 const WWW = new URL(site.url);
 const PH_KEY = process.env.POSTHOG_KEY || 'phc_sKLPxs4D3CsxYSJdGzHY7TwMwcHEQBfcEhyjYiELzYDJ';
 const PH_HOST = 'https://eu.i.posthog.com';
-const clean = (v: string) => v.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+// a name we can count: lowercase, a-z 0-9 and -, 40 characters (Instagram_Story is instagram-story)
+const clean = (v: string) => v.toLowerCase().replace(/_/g, '-').replace(/[^a-z0-9-]/g, '').slice(0, 40);
 // own keys only: a code or ?s= like "constructor" must not reach Object.prototype
 const sourceOf = (k: string) => (Object.hasOwn(linkSources, k) ? linkSources[k] : '');
-// search engines, link checkers, chat link previews (WhatsApp, Meta), scripts and headless browsers
-const BOT = /bot|crawler|spider|slurp|Google-InspectionTool|bingpreview|facebookexternalhit|whatsapp|meta-externalagent|curl|python|go-http|headless|preview/i;
+// search engines, link checkers, chat link previews (WhatsApp, Meta), scripts and headless browsers.
+// (?<!cu)bot: CUBOT is a phone brand, and its in-app browsers (Instagram, TikTok) send the model name, "CUBOT KINGKONG 9".
+const BOT = /(?<!cu)bot|crawler|spider|slurp|Google-InspectionTool|bingpreview|facebookexternalhit|whatsapp|meta-externalagent|curl|python|go-http|headless|preview/i;
 
 function count(ev: NextFetchEvent, props: Record<string, string | boolean>) {
   const body = JSON.stringify({
@@ -34,7 +36,7 @@ function count(ev: NextFetchEvent, props: Record<string, string | boolean>) {
 function isRealClick(req: NextRequest) {
   const h = req.headers;
   if (req.method !== 'GET') return false;
-  if (h.has('sec-purpose') || /prefetch/i.test(h.get('purpose') ?? '')) return false;
+  if (h.has('sec-purpose') || /prefetch|preview/i.test(`${h.get('purpose') ?? ''} ${h.get('x-purpose') ?? ''}`)) return false;
   return /text\/html/i.test(h.get('accept') ?? '');
 }
 
@@ -65,7 +67,8 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const q = url.searchParams;
   const utm = [...q].filter(([k]) => k.startsWith('utm_'));
   // one name per channel: /ig, ?s=ig and ?utm_source=ig are all "instagram"
-  const raw = clean(q.get('s') || q.get('utm_source') || '');
+  // cleaned first, so a blank ?s= falls through to ?utm_source=
+  const raw = clean(q.get('s') ?? '') || clean(q.get('utm_source') ?? '');
   const source = sourceOf(code) || sourceOf(raw) || raw || 'direct';
   const medium = q.get('utm_medium') || 'magic-link';
   const ua = req.headers.get('user-agent') ?? '';

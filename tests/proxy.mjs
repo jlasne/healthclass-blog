@@ -1,7 +1,15 @@
 // The magic link (proxy.ts), with no server: each case calls proxy() with a request for healthclass.app and catches
 // the link_click it would send to PostHog (fetch is stubbed, nothing leaves the machine).
 // Run: node tests/proxy.mjs (Node 22.18 or later runs proxy.ts as is; the hooks below resolve imports the way Next does)
-import { registerHooks } from 'node:module';
+import * as nodeModule from 'node:module';
+
+// The site runs on Node 20.9 or later (package.json engines); this test needs 22.18 or later.
+const [major, minor] = process.versions.node.split('.').map(Number);
+if (major < 22 || (major === 22 && minor < 18) || typeof nodeModule.registerHooks !== 'function') {
+  console.error(`tests/proxy.mjs needs Node 22.18 or later to run proxy.ts as is. This is Node ${process.versions.node}.`);
+  process.exit(1);
+}
+const { registerHooks } = nodeModule;
 
 const root = new URL('../', import.meta.url);
 registerHooks({
@@ -68,6 +76,12 @@ r = await hit('/?s=IG');
 ok(r.clicks[0]?.properties.source === 'instagram', '/?s=IG: source instagram');
 r = await hit('/?utm_source=instagram');
 ok(r.clicks[0]?.properties.source === 'instagram', '/?utm_source=instagram: stays instagram');
+r = await hit('/?s=%20&utm_source=ig');
+ok(r.clicks[0]?.properties.source === 'instagram', '/?s=%20&utm_source=ig: a blank ?s= falls through to utm_source (instagram)');
+r = await hit('/?utm_source=Instagram_Story');
+ok(r.clicks[0]?.properties.source === 'instagram-story' && r.to?.searchParams.get('utm_source') === 'instagram-story', '/?utm_source=Instagram_Story: instagram-story (an underscore is a hyphen), in the count and the www URL');
+r = await hit('/?s=ig_story');
+ok(r.clicks[0]?.properties.source === 'instagram-story', '/?s=ig_story: the ig-story code, instagram-story');
 r = await hit('/');
 ok(r.clicks[0]?.properties.source === 'direct', '/: source direct');
 r = await hit('/nl?utm_source=class-notes&utm_medium=email&utm_campaign=56-versus-6', { ua: DESKTOP });
@@ -94,6 +108,10 @@ const ref = new URLSearchParams(r.to?.searchParams.get('referrer') ?? '');
 ok(r.status === 302 && r.to?.hostname === 'play.google.com', 'Android, Play live: 302 to Google Play');
 ok(ref.get('utm_source') === 'instagram' && ref.get('utm_medium') === 'magic-link', 'Play install referrer: utm_source overwritten to instagram, utm_medium magic-link');
 ok(r.clicks[0]?.properties.destination === 'google-play' && r.clicks[0]?.properties.stores_live === true, 'Play: destination google-play, stores_live true');
+// CUBOT is a phone brand: its in-app browsers carry the model name, and "bot" in it must not send her to www
+const CUBOT = 'Mozilla/5.0 (Linux; Android 11; CUBOT KINGKONG 9 Build/RP1A.200720.011; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36 Instagram 358.0.0.42.80 Android (30/11; 440dpi; 1080x2340; CUBOT; KINGKONG 9; KINGKONG_9; mt6833; en_US; 663166020)';
+r = await hit('/web', { ua: CUBOT });
+ok(r.status === 302 && r.to?.hostname === 'play.google.com' && r.clicks.length === 1 && r.clicks[0].properties.source === 'website', 'CUBOT KINGKONG 9 (Instagram in-app) on /web, Play live: 302 to Google Play, counted as website');
 process.env.APP_STORE_URL = 'https://apps.apple.com/app/id6740000000';
 process.env.APP_STORE_PT = '123456';
 r = await hit('/ig');
@@ -110,6 +128,8 @@ r = await hit('/ig', { headers: { 'sec-purpose': 'prefetch;prerender' } });
 ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with Sec-Purpose: prefetch;prerender: 302, no count');
 r = await hit('/ig', { headers: { purpose: 'prefetch' } });
 ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with Purpose: prefetch: 302, no count');
+r = await hit('/ig', { headers: { 'x-purpose': 'preview' } });
+ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with X-Purpose: preview (Safari): 302, no count');
 r = await hit('/ig', { accept: '*/*' });
 ok(r.status === 302 && r.clicks.length === 0, 'GET /ig with Accept: */* (not a page): 302, no count');
 r = await hit('/ig', { accept: '' });
@@ -125,6 +145,7 @@ for (const [name, ua] of [
   ['Go', 'Go-http-client/2.0'],
   ['HeadlessChrome', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36'],
   ['a link preview', 'Mozilla/5.0 (compatible; SkypeUriPreview Preview/0.5)'],
+  ['Slack', 'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)'],
   ['Googlebot smartphone', 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
 ]) {
   r = await hit('/ig?utm_source=ig', { ua });
