@@ -17,7 +17,7 @@ export const metadata = meta({
 const F = ({ children }: { children: React.ReactNode }) => (/^\[/.test(String(children)) ? <span className="fill">{children}</span> : <>{children}</>);
 const SECTIONS = [
   ['short', 'The short version'], ['who', 'Who we are'], ['phone', 'Data that stays on your phone'], ['app', 'Data the app sends us'],
-  ['purchases', 'Purchases'], ['chat', 'Support chat'], ['website', 'The website'], ['newsletter', 'Class Notes'], ['qa', 'The live Q&A'],
+  ['purchases', 'Purchases'], ['analytics', 'App usage and crashes'], ['chat', 'Support chat'], ['website', 'The website'], ['newsletter', 'Class Notes'], ['qa', 'The live Q&A'],
   ['processors', 'Who processes data'], ['retention', 'How long we keep data'], ['rights', 'Your rights and deletion'], ['health', 'Health information'],
   ['children', 'Teens and children'], ['changes', 'Changes'],
 ] as const;
@@ -43,9 +43,10 @@ export default function Page() {
             <ul>
               <li>Your health answers and your log (with its photos, notes and grip scores) stay on your phone.</li>
               <li>Only a few things reach us: your email if you add it, the programs you ask us to tell you about, which first-question screen you reached (a number, never your answers), your purchases and your chats with us.</li>
+              <li>We also count how the app is used (PostHog), under a random app ID with no name or profile. For example: a screen opened, a session done. Superwall also sends us your plan events: trial started, renewed or cancelled.</li>
               <li>On the website, we collect your email if you join Class Notes or sign in to the Q&amp;A, and the questions you send Dr. Kivlin.</li>
               <li>We sell no data, show no ads and run no tracking across apps or websites.</li>
-              <li>Delete my data (in the app&rsquo;s Settings) erases everything on your phone and deletes your chat with us. It also asks our server to erase the rest. You can also email {site.email}.</li>
+              <li>Delete my data (in the app&rsquo;s Settings) erases everything on your phone, deletes your chat with us and asks our server to erase your email and requests. Usage counts already sent (PostHog) stay under the old random app ID, and your phone gets a new one. To erase them, email {site.email}.</li>
             </ul>
           </div>
 
@@ -64,11 +65,12 @@ export default function Page() {
           <p>The app stores these with our database provider, Supabase (<F>{legal.supabaseRegion}</F>).</p>
 
           <h2 id="purchases">Purchases</h2>
-          <p>Apple (App Store) or Google (Google Play) process your payment. We never see your card. Superwall, our subscription provider, shows the plan screen and tests versions of it. It receives an anonymous app user ID, your device type, language and app version, the plan screens you see and your purchases. It never receives your answers, your program or your log.</p>
+          <p>Apple (App Store) or Google (Google Play) process your payment. We never see your card. Superwall, our subscription provider, shows the plan screen and tests versions of it. It receives an anonymous app user ID, your device type, language and app version, the plan screens you see and your purchases. It never receives your answers, your program or your log. Superwall also sends PostHog your plan events (trial started, renewed, cancelled), under the same random app ID.</p>
           <p>When you buy, renew, cancel or end a plan, Superwall tells our website server (hosted by Convex) the event, the product, the end date, the anonymous app user ID and, if you added it in the app, your email. We use this only to let paid members into the monthly live Q&amp;A.</p>
 
           <h2 id="analytics">App usage and crashes</h2>
-          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives the random app ID, your phone&rsquo;s platform and app version, the screens you open, the buttons you tap (their names, never what you type), session lengths, your streak, whether you have a plan, purchase results and crash reports. It discards your IP address. It never receives your answers, your log, your program, your email or your photos. We use it to fix crashes and to make the class easier to follow. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID. To erase the old one at PostHog, email us. The website itself sends nothing to PostHog except anonymous short-link click counts.</p>
+          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives anonymous events under the random app ID, with no name or profile. They count the screens you open, the first-question step you reach, and sessions started, done or stopped early (week and day, and how much of each you did). They count the features you use, for example an intro read, a check-in done, a break or a link opened. They note a reminder, nudge or routine turned on or off. They note when the app opens or comes back, which kind of reminder you tapped, and your answer to the notifications question. They note what happens on the plans screen, and any error in the app&rsquo;s code with the place it happened.</p>
+          <p>Each event carries your phone&rsquo;s platform, the app version, whether it is a test version, and your country (from your internet connection, never your city). On Android, we also note where you found the app (for example Instagram or the letter), as Google Play reports it. A &ldquo;Notify me&rdquo; names the program you asked about. PostHog discards your IP address. It never receives your answers, your goal, the program you follow, your email, your log or your photos. We use it to fix errors and to make the class easier to follow, never for ads. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID. To erase the old one at PostHog, email us. The website itself sends nothing to PostHog except anonymous short-link click counts.</p>
 
           <h2 id="chat">Support chat</h2>
           <p>On iPhone and Android, Today and Settings open a chat with our team, run by Reception. When the app opens, Reception receives your phone&rsquo;s details: app version, phone model, iOS or Android version, language, region, time zone and whether notifications are on. When you chat, Reception receives what you write and the photos you send. From your first chat, it also receives your email if you added it, your plan, the day you joined, your week and day, your reminder time and your break dates. Never your answers to the first questions or your log. If you mention your health in the chat, we use it only to answer you.</p>
@@ -96,7 +98,7 @@ export default function Page() {
               <tbody>
                 <tr><td>Apple, Google</td><td>App stores, payments, phone backups</td><td>Purchases, under their own policies</td></tr>
                 <tr><td>Superwall</td><td>Plan screens, subscription events</td><td>Anonymous app user ID, device details, purchases, email if added</td></tr>
-                <tr><td>PostHog (EU)</td><td>App analytics, crash reports, short-link click counts</td><td>Random app ID, screens, button names, purchase results, crashes, short-link click counts</td></tr>
+                <tr><td>PostHog (EU)</td><td>App analytics, crash reports, short-link click counts</td><td>Random app ID, app usage events, country, install channel (Android), plan events from Superwall, app errors, short-link click counts</td></tr>
                 <tr><td>Supabase</td><td>App database</td><td>Email, Notify me requests, screen numbers</td></tr>
                 <tr><td>Convex</td><td>Website database</td><td>Newsletter emails, paid members, Q&amp;A questions, sign-in hashes</td></tr>
                 <tr><td>Vercel</td><td>Website hosting, visit counts</td><td>Technical request data. Page views with no cookies and no IP address</td></tr>
@@ -118,7 +120,7 @@ export default function Page() {
           </ul>
 
           <h2 id="rights">Your rights and how to delete your data</h2>
-          <p>You can ask to see, correct, export or delete the data we hold about you, and object to its use. In the app, Settings, then Delete my data, erases your data on the phone, deletes your chat and its photos, and asks our server to delete the email and requests linked to your app ID. To delete website data (Class Notes, the Q&amp;A), or for anything else, email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a> from the address concerned. We answer within 30 days. You can also complain to your data protection authority. California residents: we do not sell or share personal information as the CCPA defines those terms.</p>
+          <p>You can ask to see, correct, export or delete the data we hold about you, and object to its use. In the app, Settings, then Delete my data, erases your data on the phone, deletes your chat and its photos, and asks our server to delete the email and requests linked to your app ID. Usage events already sent to PostHog stay under the old random app ID, and your phone gets a new one. To delete website data (Class Notes, the Q&amp;A), or for anything else, email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a> from the address concerned. We answer within 30 days. You can also complain to your data protection authority. California residents: we do not sell or share personal information as the CCPA defines those terms.</p>
 
           <h2 id="health">Health information</h2>
           <p>{site.appName} is education from a urologist, not medical advice. Your health answers stay on your phone and never reach us. A question you send for the Q&amp;A may mention your health: we use it only to prepare the session.</p>
