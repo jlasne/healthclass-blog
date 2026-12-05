@@ -44,16 +44,16 @@ export default function Page() {
 
           <h2 id="plans">4. Plans and payments</h2>
           <ul>
-            <li><b>Plans:</b> Monthly ({site.price.monthly} a month) and Yearly ({site.price.annual} a year), both with {site.price.trialDays} free days, in US dollars, or the local price your store shows before you buy. Week 1 of each program is free without a plan.</li>
+            <li><b>Plans:</b> Monthly and Yearly. Before you buy, the app shows each plan&rsquo;s price in your currency, its length and any free days. Week 1 of each program is free without a plan.</li>
             <li><b>Free trial:</b> a plan can start with a free trial when the store offers one. Before you start it, the app shows the day you pay. If you buy a plan during a free trial, the unused part of the trial ends.</li>
-            <li><b>Payment</b> goes through your Apple ID or Google account at confirmation of purchase.</li>
-            <li><b>Auto-renewal:</b> Monthly and Yearly plans renew automatically at the same price for the same period, unless you cancel at least 24 hours before the end of the current period. Your account is charged for the renewal within the 24 hours before the end of the period.</li>
+            <li><b>Payment:</b> your Apple Account or Google Play account pays. With free days, you pay on the day they end, unless you cancel at least 24 hours before. Without free days, you pay when you confirm the purchase.</li>
+            <li><b>Auto-renewal:</b> your plan renews for the same length at the price the app showed you, unless you cancel at least 24 hours before the period ends. Your store charges the renewal within the 24 hours before the period ends. If the price changes, your store tells you first.</li>
             <li><b>Cancel or manage</b> your plan in your App Store or Google Play account settings (in the app: Settings, then Manage plan). Deleting the app does not cancel a plan.</li>
             <li><b>Refunds</b> follow the policy of Apple or Google.</li>
           </ul>
 
           <h2 id="members">5. Members&rsquo; benefits: the live Q&amp;A</h2>
-          <p>Members with an active paid plan can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change. We announce each date by email. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
+          <p>Members with a plan, free days included, can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change. We show each date in the app and send it in Class Notes. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
 
           <h2 id="newsletter">6. The newsletter</h2>
           <p>Class Notes is free. You can unsubscribe at any time with the link at the bottom of each letter. We may change its cadence or format.</p>
@@ -71,7 +71,7 @@ export default function Page() {
           <p>We provide the app and the website as they are. To the extent the law allows, we are not liable for indirect damages, or for harm from using the exercises against the warning signs or your doctor&rsquo;s advice.</p>
 
           <h2 id="apple">11. Apple</h2>
-          <p>If you use the app on an Apple device, these terms are between you and us, not Apple. Apple is not responsible for the app or its content, has no obligation to provide support for it, and is a third-party beneficiary of these terms with the right to enforce them. Apple&rsquo;s standard Licensed Application End User License Agreement also applies, where it does not conflict with these terms.</p>
+          <p>If you use the app on an Apple device, these terms are between you and us, not Apple. Apple is not responsible for the app or its content and has no obligation to provide support for it. Apple is a third-party beneficiary of these terms, with the right to enforce them. Apple&rsquo;s standard Licensed Application End User License Agreement also applies, where it does not conflict with these terms: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">apple.com/legal/internet-services/itunes/dev/stdeula</a>.</p>
 
           <h2 id="law">12. Law</h2>
           <p>These terms follow the laws of <F>{legal.governingLaw}</F>, without limiting the rights your local consumer law gives you.</p>

@@ -18,7 +18,7 @@ const F = ({ children }: { children: React.ReactNode }) => (/^\[/.test(String(ch
 const SECTIONS = [
   ['short', 'The short version'], ['who', 'Who we are'], ['phone', 'Data that stays on your phone'], ['app', 'Data the app sends us'],
   ['purchases', 'Purchases'], ['analytics', 'App usage and crashes'], ['chat', 'Support chat'], ['website', 'The website'], ['newsletter', 'Class Notes'], ['qa', 'The live Q&A'],
-  ['processors', 'Who processes data'], ['retention', 'How long we keep data'], ['rights', 'Your rights and deletion'], ['health', 'Health information'],
+  ['basis', 'Why we use your data'], ['processors', 'Who processes data'], ['retention', 'How long we keep data'], ['rights', 'Your rights and deletion'], ['health', 'Health information'],
   ['children', 'Teens and children'], ['changes', 'Changes'],
 ] as const;
 
@@ -42,11 +42,11 @@ export default function Page() {
             <h2>The short version</h2>
             <ul>
               <li>Your health answers and your log (with its photos, notes and grip scores) stay on your phone.</li>
-              <li>Only a few things reach us: your email if you add it, the programs you ask us to tell you about, which first-question screen you reached (a number, never your answers), your purchases and your chats with us.</li>
-              <li>We also count how the app is used (PostHog), under a random app ID with no name or profile. For example: a screen opened, a session done. Superwall also sends us your plan events: trial started, renewed or cancelled.</li>
+              <li>4 things reach us: your email if you add it, the programs you ask us to tell you about, your purchases and your chats with us.</li>
+              <li>We also count how the app is used (PostHog), under a random app ID with no name, no email and no profile. For example: a screen opened, a session done. Superwall also sends us your plan events: trial started, renewed or cancelled.</li>
               <li>On the website, we collect your email if you join Class Notes or sign in to the Q&amp;A, and the questions you send Dr. Kivlin.</li>
               <li>We sell no data, show no ads and run no tracking across apps or websites.</li>
-              <li>Delete my data (in the app&rsquo;s Settings) erases everything on your phone, deletes your chat with us and asks our server to erase your email and requests. Usage counts already sent (PostHog) stay under the old random app ID, and your phone gets a new one. To erase them, email {site.email}.</li>
+              <li>Delete my data, in the app&rsquo;s Settings, erases everything on your phone and deletes your chat with us. It also asks our server to erase your &ldquo;Notify me&rdquo; requests. Your email stays on the letter list until you tap unsubscribe in any letter, or ask us by email to erase it. Usage counts already sent (PostHog) stay under the old random app ID, and your phone gets a new one. To erase them, email {site.email}.</li>
             </ul>
           </div>
 
@@ -54,42 +54,53 @@ export default function Page() {
           <p>{site.appName} (&ldquo;the app&rdquo;) and the website www.healthclass.app (&ldquo;the website&rdquo;) are published by <F>{legal.entity}</F>, <F>{legal.address}</F> (&ldquo;we&rdquo;), with Dr. Kivlin, a board-certified urologist. We are the controller of the data described here. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
           <h2 id="phone">Data that stays on your phone</h2>
-          <p>Your answers to the first questions (your need, your life stage, your symptoms, the safety check), your check-ins, your log (its photos, notes and grip scores), your progress, your routine, your reminder time and your nudge setting. The app stores them on your phone only. Your phone&rsquo;s own backup (iCloud or Google) may keep a copy, under the settings of your Apple or Google account. We cannot read this data.</p>
+          <p>Your answers to the first questions stay on your phone: your need, your life stage, your symptoms and the safety check. So do your check-ins, your log (its photos, notes and grip scores), your routine&rsquo;s days and habit, and your reminder time. To time your reminders, the app looks at when you usually open it and train. It works this out on your phone, and the times it picks stay there. From all this, PostHog counts only when you turn your routine, reminders or nudges on or off, and how many days a week your routine runs. Once you write to our support chat, it sees your week, your day and the reminder time you chose. If backup is on, your phone&rsquo;s own backup (iCloud or Google) keeps a copy, under your Apple or Google account settings. We cannot read the data on your phone.</p>
 
           <h2 id="app">Data the app sends us</h2>
           <ul>
-            <li><b>Your email, if you add it</b>, for Class Notes, our free letter (Wednesday and Sunday), and to sign in to the members&rsquo; Q&amp;A. Each letter has a one-click unsubscribe link.</li>
-            <li><b>&ldquo;Notify me&rdquo; requests:</b> the program you ask about (for example Prolapse), a random app ID created on your phone, your email if you add it, and your phone&rsquo;s platform and app version. We use them to count the demand for each program and to tell you the day it opens.</li>
-            <li><b>The first-question screens you reach:</b> a screen number (1 to 12), the random app ID, and your phone&rsquo;s platform and app version. Never your answers. We use them to make the first questions shorter.</li>
+            <li><b>Your email, if you add it</b>, for Class Notes, our free letter (Wednesday and Sunday). The app sends it straight to MailCheap, tagged with the screen where you joined. Each letter has a one-click unsubscribe link.</li>
+            <li><b>&ldquo;Notify me&rdquo; requests:</b> the program you ask about (for example Prolapse) and your email if you add it. Each request also carries a random app ID created on your phone, and your phone&rsquo;s platform and app version. We use them to count the demand for each program and to tell you the day it opens.</li>
+            <li><b>The next live date:</b> when it opens, the app reads it from www.healthclass.app. Our host, Vercel, sees the request&rsquo;s technical data, such as your IP address.</li>
           </ul>
-          <p>The app stores these with our database provider, Supabase (<F>{legal.supabaseRegion}</F>).</p>
+          <p>The app stores &ldquo;Notify me&rdquo; requests with our database provider, Supabase, in the <F>{legal.supabaseRegion}</F>.</p>
 
           <h2 id="purchases">Purchases</h2>
-          <p>Apple (App Store) or Google (Google Play) process your payment. We never see your card. Superwall, our subscription provider, shows the plan screen and tests versions of it. It receives an anonymous app user ID, your device type, language and app version, the plan screens you see and your purchases. It never receives your answers, your program or your log. Superwall also sends PostHog your plan events (trial started, renewed, cancelled), under the same random app ID.</p>
-          <p>When you buy, renew, cancel or end a plan, Superwall tells our website server (hosted by Convex) the event, the product, the end date, the anonymous app user ID and, if you added it in the app, your email. We use this only to let paid members into the monthly live Q&amp;A.</p>
+          <p>Apple (App Store) or Google (Google Play) process your payment. We never see your card. Superwall, our subscription provider, shows the plan screen and tests versions of it. It receives the random app ID, your device type, language and app version, the plan screens you see and your purchases. It never receives your answers, your program or your log. Superwall also sends PostHog your plan events (trial started, renewed, cancelled), under the same random app ID.</p>
+          <p>When you buy, renew, cancel or end a plan, Superwall tells our website server, hosted by Convex, the event, the product, the end date and the random app ID. It never sends your email. We use this only to let paid members into the monthly live Q&amp;A.</p>
 
           <h2 id="analytics">App usage and crashes</h2>
-          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives anonymous events under the random app ID, with no name or profile. They count the screens you open, the first-question step you reach, and sessions started, done or stopped early (week and day, and how much of each you did). They count the features you use, for example an intro read, a check-in done, a break or a link opened. They note a reminder, nudge or routine turned on or off. They note when the app opens or comes back, which kind of reminder you tapped, and your answer to the notifications question. They note what happens on the plans screen, and any error in the app&rsquo;s code with the place it happened.</p>
-          <p>Each event carries your phone&rsquo;s platform, the app version, whether it is a test version, and your country (from your internet connection, never your city). On Android, we also note where you found the app (for example Instagram or the letter), as Google Play reports it. A &ldquo;Notify me&rdquo; names the program you asked about. PostHog discards your IP address. It never receives your answers, your goal, the program you follow, your email, your log or your photos. We use it to fix errors and to make the class easier to follow, never for ads. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID. To erase the old one at PostHog, email us. The website itself sends nothing to PostHog except anonymous short-link click counts.</p>
+          <p>PostHog, our analytics provider, stores data in the European Union (Frankfurt). It receives events under the random app ID, with no name, no email and no profile. They count the screens you open, the first-question step you reach, and sessions started, done or stopped early (week and day, and how much of each you did). They count the features you use, for example an intro read, a check-in done, a break or a link opened. They note a reminder, nudge or routine turned on or off, and how many days a week your routine runs. They note when the app opens or comes back, which kind of reminder you tapped, and your answer to the notifications question. They note what happens on the plans screen, and any error in the app&rsquo;s code with the place it happened.</p>
+          <p>Each event carries your phone&rsquo;s platform, the app version, whether it is a test version, and your country (from your internet connection, never your city). On Android, we also note where you found the app (for example Instagram or the letter), as Google Play reports it. A &ldquo;Notify me&rdquo; names the program you asked about. PostHog discards your IP address. It never receives your answers, your goal, the program you follow, your email, your log or your photos. If you added your email and write to our support chat, the chat keeps your email next to the same app ID. So does a &ldquo;Notify me&rdquo; request with your email. We use PostHog to fix errors and to make the class easier to follow, never for ads. PostHog keeps this data for up to 1 year. Delete my data gives your phone a new app ID. To erase the old one at PostHog, email us. The website itself sends nothing to PostHog except anonymous short-link click counts.</p>
 
           <h2 id="chat">Support chat</h2>
-          <p>On iPhone and Android, Today and Settings open a chat with our team, run by Reception. When the app opens, Reception receives your phone&rsquo;s details: app version, phone model, iOS or Android version, language, region, time zone and whether notifications are on. When you chat, Reception receives what you write and the photos you send. From your first chat, it also receives your email if you added it, your plan, the day you joined, your week and day, your reminder time and your break dates. Never your answers to the first questions or your log. If you mention your health in the chat, we use it only to answer you.</p>
+          <p>On iPhone and Android, Today and Settings open a chat with our team, run by Reception. When the app opens, Reception receives your phone&rsquo;s details: app version, phone model, iOS or Android version, language, region, time zone and whether notifications are on. It also receives your plan (its status and its renewal or end date) and the random app ID, so the team can help with a payment. It receives 4 kinds of moments, so the team can write to you: first questions done, plans screen closed, a purchase stopped, a milestone reached. When you chat, Reception receives what you write and the photos you send. From your first chat, it also receives your email if you added it, the day you joined, your week and day, your reminder time and your break dates. Never your answers to the first questions or your log. If you mention your health in the chat, we use it only to answer you.</p>
 
           <h2 id="website">The website</h2>
           <ul>
-            <li><b>Reading:</b> the website sets no advertising or analytics cookies. Our host, Vercel, processes the technical data every website receives (IP address, browser, the page requested) to deliver pages and protect them from abuse, and keeps its server logs for a short period.</li>
+            <li><b>Reading:</b> the website sets no advertising or analytics cookies. Our host, Vercel, processes the technical data every website receives: IP address, browser, the page requested. It uses them to deliver pages and protect them from abuse, and keeps its server logs for a short period.</li>
             <li><b>Visit counts:</b> Vercel Web Analytics counts the pages people read, with no cookies. For each page view it records the page, the site you came from, your country, region and city, your browser, your phone or computer type and its system. It identifies a visit by a scrambled code (a hash) that it discards after 24 hours, and it keeps no IP address. We see only totals, and we use them to learn which pages help.</li>
-            <li><b>Forms:</b> when you send a form, we receive what you type in it and your IP address, which we use only to block abuse (at most a few tries per network every few minutes).</li>
+            <li><b>Forms:</b> when you send Dr. Kivlin a question, we receive what you type. When a form on our server checks for abuse, it reads your IP address and deletes it within 3 days. The letter form is MailCheap&rsquo;s (see <a href="#newsletter">Class Notes</a>).</li>
             <li><b>Short links:</b> when you open a healthclass.app link, like healthclass.app/ig, we count the click through PostHog. We record the channel (for example Instagram), the campaign labels in the link, your device type (iPhone, Android or computer) and whether it opened a store or the website. No cookie, no IP address kept, nothing that identifies you. We pass the channel name to the App Store and Google Play, and the campaign labels to Google Play too, so they can count installs by channel.</li>
-            <li><b>Cookies:</b> only one, after you sign in to the Q&amp;A: <code>hc_qa</code>, a random sign-in key, kept 30 days or until you sign out. It is needed for the members&rsquo; page to work.</li>
+            <li><b>Cookies:</b> none while you read. After you sign in to the Q&amp;A, we set <code>hc_qa</code>, a random sign-in key, kept 30 days or until you sign out. It is needed for the members&rsquo; page to work. Our team&rsquo;s password page sets <code>hc_roadmap</code>, kept 30 days. The fiber guide keeps your picks in your browser only.</li>
           </ul>
 
           <h2 id="newsletter">Class Notes, the newsletter</h2>
-          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the page you joined from and the date. If you join in the app, or when you sign up for the live Q&amp;A, we store your email in our database at Convex and pass it to MailCheap. We use your email only to send the letters twice a week and the reminder before each Live with Dr. Kivlin. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
+          <p>The signup form on the website is MailCheap&rsquo;s, our newsletter provider. When you join there, MailCheap receives your email, the website the form is on and the date. If you join in the app, the app sends your email straight to MailCheap, tagged with the screen where you joined. We use your email only to send the letters twice a week and the reminder before each Live with Dr. Kivlin. Every letter has a one-click unsubscribe link. Unsubscribing stops the letters at once.</p>
 
           <h2 id="qa">The live Q&amp;A with Dr. Kivlin</h2>
-          <p>To sign in, you type the email you added in the app. Our server checks it against our list of paid members and, if it matches, emails you a one-time link through Resend. The answer on the page is the same for every email, so the page never shows whether someone has a plan. We store a scrambled form (a hash) of each link and sign-in key, never the key itself.</p>
+          <p>To sign in, you type your email. Our server checks it against our list of paid members and, if it matches, emails you a one-time link through Resend. The answer on the page is the same for every email, so the page never shows whether someone has a plan. We store a scrambled form (a hash) of each link and sign-in key, never the key itself.</p>
           <p>When you send a question, we store it with your email, the date and, only if you choose, your first name. Dr. Kivlin reads the questions without email addresses. The session runs on a video platform under its own privacy policy, named in your invite. Joining is optional and your camera can stay off.</p>
+
+          <h2 id="basis">Why we use your data</h2>
+          <ul>
+            <li><b>Your email for the letter:</b> you agreed to it. Tap unsubscribe in any letter to take it back.</li>
+            <li><b>A &ldquo;Notify me&rdquo; request:</b> you asked us to tell you. Delete my data takes it back.</li>
+            <li><b>Your plan and the live Q&amp;A:</b> to give you what you paid for.</li>
+            <li><b>Usage counts and error reports:</b> to fix errors and make the class easier to follow, our legitimate interest. To stop them, email us.</li>
+            <li><b>What the support chat receives before you write:</b> to help with the app or a payment, and to write to you at the right time, our legitimate interest.</li>
+            <li><b>Website visit counts, short-link counts and abuse checks:</b> to learn which pages help and to keep the website safe, our legitimate interest.</li>
+            <li><b>Your chat and your Q&amp;A questions:</b> to answer you. If you write about your health, you agree that we use it only to answer you.</li>
+          </ul>
 
           <h2 id="processors">Who processes data for us</h2>
           <div className="tbl">
@@ -97,13 +108,13 @@ export default function Page() {
               <thead><tr><th>Provider</th><th>What for</th><th>Data</th></tr></thead>
               <tbody>
                 <tr><td>Apple, Google</td><td>App stores, payments, phone backups</td><td>Purchases, under their own policies</td></tr>
-                <tr><td>Superwall</td><td>Plan screens, subscription events</td><td>Anonymous app user ID, device details, purchases, email if added</td></tr>
+                <tr><td>Superwall</td><td>Plan screens, subscription events</td><td>Random app ID, device details, plan screens seen, purchases</td></tr>
                 <tr><td>PostHog (EU)</td><td>App analytics, crash reports, short-link click counts</td><td>Random app ID, app usage events, country, install channel (Android), plan events from Superwall, app errors, short-link click counts</td></tr>
-                <tr><td>Supabase</td><td>App database</td><td>Email, Notify me requests, screen numbers</td></tr>
-                <tr><td>Convex</td><td>Website database</td><td>Newsletter emails, paid members, Q&amp;A questions, sign-in hashes</td></tr>
+                <tr><td>Supabase</td><td>App database</td><td>Notify me requests (program, random app ID, email if added)</td></tr>
+                <tr><td>Convex</td><td>Website database</td><td>Paid members (random app ID, product, end date, email for the Q&amp;A), Q&amp;A questions, sign-in hashes, abuse checks</td></tr>
                 <tr><td>Vercel</td><td>Website hosting, visit counts</td><td>Technical request data. Page views with no cookies and no IP address</td></tr>
-                <tr><td>MailCheap</td><td>The website signup form, sending Class Notes</td><td>Email, signup page and date</td></tr>
-                <tr><td>Resend</td><td>Sending Q&amp;A sign-in links</td><td>Email</td></tr>
+                <tr><td>MailCheap</td><td>The letter form, sending Class Notes</td><td>Email, the website or app screen you joined from, the date</td></tr>
+                <tr><td>Resend</td><td>Q&amp;A sign-in links, our support inbox</td><td>Email, and what you write to {site.email}</td></tr>
                 <tr><td>Reception</td><td>Support chat on iPhone and Android</td><td>See Support chat above</td></tr>
               </tbody>
             </table>
@@ -112,15 +123,17 @@ export default function Page() {
 
           <h2 id="retention">How long we keep data</h2>
           <ul>
-            <li>Your email for Class Notes: until you unsubscribe or delete your data.</li>
+            <li>Your email for Class Notes: until you unsubscribe, or until you ask us by email to erase it.</li>
             <li>A &ldquo;Notify me&rdquo; request: until 90 days after the program opens, or until you delete your data.</li>
-            <li>Paid member records: while your plan is active, then 12 months, or until you delete your data.</li>
-            <li>Q&amp;A questions: 12 months after the session, or until you delete your data. Sign-in links: 24 hours. Sign-in keys: 30 days.</li>
+            <li>Paid member records: while your plan is active, then 12 months, or until you ask us by email to delete them.</li>
+            <li>Q&amp;A questions: 12 months after the session, or until you ask us by email to delete them.</li>
+            <li>Sign-in links work for 30 minutes, and we delete them within 2 days after that. Sign-in keys: 30 days, or until you sign out.</li>
+            <li>Your IP address or email in an abuse check: we delete it within 3 days of your last try.</li>
             <li>Your chat: until you delete your data or ask us to delete it.</li>
           </ul>
 
           <h2 id="rights">Your rights and how to delete your data</h2>
-          <p>You can ask to see, correct, export or delete the data we hold about you, and object to its use. In the app, Settings, then Delete my data, erases your data on the phone, deletes your chat and its photos, and asks our server to delete the email and requests linked to your app ID. Usage events already sent to PostHog stay under the old random app ID, and your phone gets a new one. To delete website data (Class Notes, the Q&amp;A), or for anything else, email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a> from the address concerned. We answer within 30 days. You can also complain to your data protection authority. California residents: we do not sell or share personal information as the CCPA defines those terms.</p>
+          <p>You can ask to see, correct, export or delete the data we hold about you, and object to its use. In the app, Settings, then Delete my data, erases your data on the phone and deletes your chat and its photos. It also asks our server to delete the &ldquo;Notify me&rdquo; requests linked to your app ID. Usage events already sent to PostHog stay under the old random app ID, and your phone gets a new one. To leave Class Notes, tap unsubscribe in any letter. To erase your email, website data or anything else, email <a href={`mailto:${site.email}?subject=Delete%20my%20data`}>{site.email}</a> from the address concerned. We answer within 30 days. You can complain to the CNIL in France, or to the data protection authority where you live. California residents: we do not sell or share personal information as the CCPA defines those terms.</p>
 
           <h2 id="health">Health information</h2>
           <p>{site.appName} is education from a urologist, not medical advice. Your health answers stay on your phone and never reach us. A question you send for the Q&amp;A may mention your health: we use it only to prepare the session.</p>
