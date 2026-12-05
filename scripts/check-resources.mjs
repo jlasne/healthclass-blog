@@ -3,7 +3,7 @@
 // What it checks, per page in content/resources/<family>/<slug>.mdx:
 //   the front matter a template needs, the copy rules (no em or en dashes, under 30 words a sentence), https sources,
 //   links that land on real pages, the honesty rule on comparisons (2 or more points where the other side wins),
-//   no "Reviewed by Dr. Kivlin" without her review, and one page per search title.
+//   no review claim for Dr. Kivlin, "best" only inside a question, and one page per search title.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,6 +91,9 @@ for (const p of pages) {
     need('pick.them', data.pick?.them); need('pick.us', data.pick?.us);
   }
   // Dr. Kivlin does not review each page (founders, December 5, 2026): no review claim, in the front matter or the text
+  // "best" only as the reader's question, never as our claim (founders, December 5, 2026)
+  if (/\bbest\b/i.test(String(data.title ?? ''))) fails.push(`${file}: no "best" in the title: keep it for a question in seoTitle or the FAQ`);
+  if (/\bbest\b/i.test(String(data.seoTitle ?? '')) && !String(data.seoTitle).includes('?')) fails.push(`${file}: "best" in seoTitle only as a question ("What is the best...?")`);
   if (data.reviewed !== undefined) fails.push(`${file}: no "reviewed" field: Dr. Kivlin does not review each page`);
   if (/(reviewed|approved|written) by dr\.? kivlin/i.test(raw)) fails.push(`${file}: never say Dr. Kivlin reviewed, approved or wrote a page`);
   // a class or a week has weeks and a status; an exercise page (kind: exercise) has facts and a <Try> box

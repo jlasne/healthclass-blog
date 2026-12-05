@@ -105,6 +105,9 @@ For every new page, and for an older page each time it is touched:
   says..."). Link the original page, never a news story about it. Only what the source says; under 5 years old unless
   it is the reference guideline or review. Competitors through their store page or their own site.
 - Never "cure", "fix" or a promise of results: "helps strengthen, in line with NHS guidance".
+- "best" only inside the reader's question: `seoTitle` as a question ("What is the best pelvic floor app for women?")
+  or a FAQ question. Never in `title`, never as a claim, never "Health Class is the best" (founders, December 5, 2026;
+  `npm run check:resources` blocks it). The slug may keep "best".
 - Her name: the byline says the team makes "the pelvic floor classes by Dr. Kivlin, board-certified urologist" and links
   her page. Never write that she wrote, reviewed or approved a page (`npm run check:resources` blocks it). Quote her
   only from her reels, as "Dr. Hapee Bladder, on Instagram", with the source line.
@@ -378,7 +381,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 - [x] 029 · `tools/weeks-postpartum-calculator` · postpartum calculator by week
 - [x] 030 · `made-for-you/postpartum` · pelvic floor postpartum
-- [ ] 031 · `made-for-you/after-a-c-section` · pelvic floor after c section (on hold: the rules leave out surgery recovery advice; waits for the founders' go, asked on November 30, 2026)
+- [x] 031 · dropped by the founders on December 5, 2026: no surgery recovery advice. The postpartum page sends women to their doctor after a C-section; never write a C-section page.
 - [x] 032 · `made-for-you/after-twins` · pelvic floor after twins
 - [x] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
 - [x] 034 · `compare/health-class-vs-every-mother` · every mother vs
