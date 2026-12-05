@@ -35,6 +35,7 @@ export const appFacts = {
   languages: 'English',
   privacy: 'Your health answers and your log stay on your phone. No ads.',
   after: 'A plan for life made from your 6 weeks, and a routine on the days you pick',
+  postpartum: 'A postpartum program is still to come. In the 6 weeks after birth, the app asks you to check with your doctor first',
 } as const;
 
 export type AppFact = keyof typeof appFacts;
