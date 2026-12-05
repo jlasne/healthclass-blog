@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { Cat } from '@/components/Cat';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
-import { AskForm } from '@/components/QaForms';
+import { AskForm, LinkForm } from '@/components/QaForms';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { Countdown } from '@/components/Countdown';
 import { LiveClip } from '@/components/LiveClip';
@@ -49,7 +49,7 @@ export default async function Page() {
         <section className="hero hero--center hero--band live-hero">
           <div className="read">
             <div className="live-hero__clip">
-              <LiveClip src={site.qa.clip} poster={dana.bioPhoto} label={`${dana.name}, ${dana.role.toLowerCase()}`} captions={[over ? `Next live: ${soon}.` : `Next live: ${date}.`, 'Only for the list.', 'Your code is in the app.']} />
+              <LiveClip src={site.qa.clip} poster={dana.bioPhoto} label={`${dana.name}, ${dana.role.toLowerCase()}`} captions={[over ? `Next live: ${soon}.` : `Next live: ${date}.`, 'Only for the list.', 'Members sign in below.']} />
               <Cat pose="calendar" width={120} className="live-hero__cat" />
             </div>
             <span className="eyebrow">Live with Dr. Kivlin</span>
@@ -66,11 +66,11 @@ export default async function Page() {
           <h2 id="how" className="h2">How to <em>join</em>.</h2>
           <ol className="join-steps">
             <li className="tone--rosy"><b>Go premium in the app</b><span>Monthly or Yearly.</span></li>
-            <li className="tone--sky"><b>Join the free letter</b><span>Every Wednesday and Sunday.</span></li>
-            <li className="tone--plum"><b>Get your code in the app</b><span>The letter reminds you the week of the live.</span></li>
+            <li className="tone--sky"><b>Write to us</b><span>In the app&rsquo;s chat or at {site.email}, with your email. We add it to the members&rsquo; list.</span></li>
+            <li className="tone--plum"><b>Sign in here</b><span>Type that email. You get the free letter and a sign-in link by email.</span></li>
           </ol>
           <div className="live-how__join">
-            <NewsletterForm source="/live#how" tag="live-date" cta="Join the letter" />
+            <LinkForm />
             {appLive ? <a className="link live__app" href="/#get">Get the app</a> : <a className="link live__app" href="/letters">Get the free letters</a>}
           </div>
         </section>

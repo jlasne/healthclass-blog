@@ -46,14 +46,14 @@ export default function Page() {
           <ul>
             <li><b>Plans:</b> Monthly and Yearly. Before you buy, the app shows each plan&rsquo;s price in your currency, its length and any free days. Week 1 of each program is free without a plan.</li>
             <li><b>Free trial:</b> a plan can start with a free trial when the store offers one. Before you start it, the app shows the day you pay. If you buy a plan during a free trial, the unused part of the trial ends.</li>
-            <li><b>Payment:</b> your Apple Account or Google Play account pays. With free days, you pay on the day they end, unless you cancel at least 24 hours before. Without free days, you pay when you confirm the purchase.</li>
-            <li><b>Auto-renewal:</b> your plan renews for the same length at the price the app showed you, unless you cancel at least 24 hours before the period ends. Your store charges the renewal within the 24 hours before the period ends. If the price changes, your store tells you first.</li>
+            <li><b>Payment:</b> your Apple Account or Google Play account pays. With free days, you pay on the day they end, unless you cancel at least 24 hours before (on Google Play, any time before they end). Without free days, you pay when you confirm the purchase.</li>
+            <li><b>Auto-renewal:</b> your plan renews for the same length at its current price, unless you cancel at least 24 hours before the period ends. Your store charges the renewal within the 24 hours before the period ends. If the price goes up, your store tells you first.</li>
             <li><b>Cancel or manage</b> your plan in your App Store or Google Play account settings (in the app: Settings, then Manage plan). Deleting the app does not cancel a plan.</li>
             <li><b>Refunds</b> follow the policy of Apple or Google.</li>
           </ul>
 
           <h2 id="members">5. Members&rsquo; benefits: the live Q&amp;A</h2>
-          <p>Members with a plan, free days included, can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change. We show each date in the app and send it in Class Notes. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
+          <p>Members with a plan, free days included, can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. To join, write to us in the app&rsquo;s chat or at <a href={`mailto:${site.email}`}>{site.email}</a>: we add your email and send you the sign-in page. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change. We show each date in the app and send it in Class Notes. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
 
           <h2 id="newsletter">6. The newsletter</h2>
           <p>Class Notes is free. You can unsubscribe at any time with the link at the bottom of each letter. We may change its cadence or format.</p>

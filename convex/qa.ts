@@ -8,6 +8,7 @@ import { EMAIL_RE, allow, checkSecret, normEmail } from './lib';
 
 const LINK_MS = 30 * 60_000;
 const PASS_MS = 30 * 24 * 3600_000;
+const KEEP_MS = 365 * 24 * 3600_000; // the privacy policy's 12 months for member records and questions
 
 async function isMember(ctx: QueryCtx, email: string) {
   const now = Date.now();
@@ -136,5 +137,17 @@ export const cleanup = internalMutation({
     for (const l of await ctx.db.query('qaLinks').take(500)) if (l.expiresAt < now - 24 * 3600_000) await ctx.db.delete(l._id);
     for (const p of await ctx.db.query('qaPasses').take(500)) if (p.expiresAt < now) await ctx.db.delete(p._id);
     for (const r of await ctx.db.query('rateLimits').take(500)) if (r.windowStart < now - 2 * 24 * 3600_000) await ctx.db.delete(r._id);
+    const cut = now - KEEP_MS;
+    // a member record 12 months after her plan ended: not touched for 12 months, and either turned off or past its end date.
+    // An active row with no end date (added by hand, still a member) stays. One row per email, so her replay window
+    // (portal: from the row's creation) holds across a gap shorter than 12 months.
+    for await (const m of ctx.db.query('members').withIndex('by_updatedAt', (q) => q.lt('updatedAt', cut))) {
+      if ((!m.active || m.expiresAt !== undefined) && (m.expiresAt ?? 0) < cut) await ctx.db.delete(m._id);
+    }
+    // questions 12 months after the live they were sent for (or after they were sent, when no live was planned yet)
+    for (const ev of await ctx.db.query('qaEvents').withIndex('by_startsAt', (q) => q.lt('startsAt', cut)).collect()) {
+      for (const qq of await ctx.db.query('qaQuestions').withIndex('by_event', (q) => q.eq('eventId', ev._id)).take(500)) await ctx.db.delete(qq._id);
+    }
+    for (const qq of await ctx.db.query('qaQuestions').withIndex('by_event', (q) => q.eq('eventId', undefined)).take(500)) if (qq.createdAt < cut) await ctx.db.delete(qq._id);
   },
 });

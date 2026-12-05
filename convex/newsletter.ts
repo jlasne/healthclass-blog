@@ -38,6 +38,16 @@ export const markSync = internalMutation({
   },
 });
 
+// our copy of a signup goes 30 days after MailCheap has it (the privacy policy), or 30 days after its 8th failed try
+export const prune = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const cut = Date.now() - 30 * 24 * 3600_000;
+    for (const r of await ctx.db.query('subscribers').withIndex('by_syncedAt', (q) => q.gt('syncedAt', 0).lt('syncedAt', cut)).take(500)) await ctx.db.delete(r._id);
+    for (const r of await ctx.db.query('subscribers').withIndex('by_syncedAt', (q) => q.eq('syncedAt', undefined)).take(500)) if (r.syncAttempts >= 8 && r.updatedAt < cut) await ctx.db.delete(r._id);
+  },
+});
+
 // the ones MailCheap has not received yet (at most 50 per run, and 8 tries each)
 export const unsynced = internalQuery({
   args: {},

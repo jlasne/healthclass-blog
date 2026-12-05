@@ -14,11 +14,11 @@ export type AskState = { status: 'idle' | 'ok' | 'error'; message?: string };
 const sha = async (s: string) => createHash('sha256').update(s).digest('hex');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// The one form on /live: it joins the free letter (the second condition) and, if the email has a premium plan in the
-// app (the first condition), emails a sign-in link to the members' lives.
+// The one form on /live: it joins the free letter and, if the email is on the members' list (Superwall's webhook, or
+// added by hand when she writes to us: members.upsert), emails a sign-in link to the members' lives.
 export async function requestLink(_prev: LinkState, fd: FormData): Promise<LinkState> {
   const email = String(fd.get('email') ?? '').trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) return { status: 'error', message: 'Use the email you added in the app, like name@gmail.com.', email };
+  if (!EMAIL_RE.test(email)) return { status: 'error', message: 'Use the email you gave us, like name@gmail.com.', email };
   const c = convex();
   if (!c) {
     console.info(`[live] Convex not set up yet: would subscribe and check ${email}`);
