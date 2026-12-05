@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Cat } from '@/components/Cat';
-import { Logo } from '@/components/Logo';
+import { ResourceByline } from '@/components/ResourceByline';
 import { Mdx } from '@/components/Mdx';
 import { JsonLd } from '@/components/JsonLd';
 import { Tool } from '@/components/tools';
@@ -8,7 +8,7 @@ import { KegelPage } from '@/components/kegel/KegelPage';
 import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
-import { breadcrumbs, dt, graph, meta, orgId, siteId } from '@/lib/seo';
+import { breadcrumbs, danaId, dt, graph, meta, orgId, siteId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -51,6 +51,8 @@ function ld(r: Resource) {
       isPartOf: { '@id': siteId },
       breadcrumb: crumbs,
       citation: r.sources.map((s) => ({ '@type': 'CreativeWork', name: s.text, url: s.url })),
+      // only once Dr. Kivlin has read the page (PLAN.md, "Medical review")
+      ...(r.reviewed ? { reviewedBy: { '@id': danaId }, lastReviewed: dt(r.reviewed) } : {}),
     },
     ...(r.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ];
@@ -63,15 +65,7 @@ export default async function Page({ params }: P) {
   // a Kegel exercise: its own simple template (components/kegel/), the same metadata and structured data
   if (r.family === 'kegel-exercises') return <><KegelPage r={r} /><JsonLd data={graph(...ld(r))} /></>;
   const fam = FAMILIES[r.family];
-  const byline = (
-    <div className="byline">
-      <span className="byline__mark" aria-hidden="true"><Logo /></span>
-      <div>
-        <b>The Health Class team</b>
-        <span>Education, not medical advice. Sources at the end.</span>
-      </div>
-    </div>
-  );
+  const byline = <ResourceByline r={r} />;
   // a tool page lists every other free tool, so each tool links to all the others
   const otherTools = r.tool ? getResources('tools').filter((t) => t.slug !== r.slug) : [];
   return (

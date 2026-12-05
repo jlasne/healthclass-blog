@@ -26,7 +26,7 @@ The founders do not review each page: the rules and the check below are the revi
    - a class that opens in the app: set its page to `status: live` and update `programs` in `lib/site.ts`; a new
      class or feature: add it to the classes and to the list below if it deserves a page;
    - commit `Resources: app facts updated (<what changed>)` and say it in the report.
-1. **Pick** the first unchecked line in the list below that is not marked "on hold". Skip a line marked "ONLY if the module ships" when the module is
+1. **Pick** the first unchecked line of "Priority pages" (in "The AEO plan" below), then of the list below, that is not marked "on hold". Skip a line marked "ONLY if the module ships" when the module is
    not in the app's current content (`www/js/content-*.js` in jlasne/healthclass, not `www/js/next/`); tick it as skipped.
 2. **Research** the search: read the top results, note the questions people ask (the FAQ), and find 2 to 5 sources
    (guidelines, PubMed, the app store listing, the maker's own site). For a comparison, check every fact about the other
@@ -62,6 +62,80 @@ last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages 
 **Every day**, also check whether "Pelvic Health Class: for Women" is live on the App Store and on Google Play. When a
 listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
 gives way to "Get the app" and the store link on every page. Report it.
+
+## The AEO plan (founders' study, December 5, 2026)
+
+The founders asked 10 questions to 5 AI assistants (Perplexity, Gemini, Claude, Grok, ChatGPT) in December 2026.
+healthclass.app was cited on 1 question in 10. The AIs cite pages with a comparison table, official sources (the NHS on
+9 questions in 10, PubMed on 10 in 10, NICE, Cochrane) and a real doctor. Goal for the end of March 2027: cited on 4
+questions in 10. The founders kept "Dr. Kivlin" as her name (December 5, 2026). These rules add to the routine above.
+
+The 10 questions (the monthly check asks them as written):
+Q1 What is the best app for pelvic floor exercises for women? · Q2 What's the best Kegel app made by a doctor? ·
+Q3 How do I stop bladder leaks when I sneeze or laugh without surgery? · Q4 Is there an online pelvic floor program I
+can do at home instead of physical therapy? · Q5 Squeezy vs Perifit vs Elvie: which is best for bladder leaks? ·
+Q6 Do I need a Kegel device, or can I strengthen my pelvic floor without one? · Q7 What's the best pelvic floor program
+for postpartum moms? · Q8 What's the best way to fix urinary incontinence during menopause? · Q9 Are pelvic floor apps
+worth paying for, and how much do they cost? · Q10 Which pelvic floor program is recommended by a urologist?
+Pages that already answer: Q1 `compare/best-pelvic-floor-app-for-women`, Q3 `made-for-you/leak-when-you-sneeze`,
+Q4 `compare/pelvic-floor-therapy-vs-kegels`, Q7 `compare/best-pelvic-floor-app-postpartum`.
+
+### Priority pages
+
+Taken before "The list", one a day, with the same routine and the same Kegel day 1 in 3.
+
+- [ ] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough
+- [ ] P2 · `compare/do-you-need-a-kegel-device` · do I need a kegel device (Q6) · what the NHS, NICE and Cochrane say about devices and biofeedback; with a device or without, Health Class as one side
+- [ ] P3 · `compare/squeezy-vs-perifit-vs-elvie` · squeezy vs perifit vs elvie (Q5) · 4 sides with Health Class: with or without a device, price, what backs each one
+- [ ] P4 · `made-for-you/menopause` · bladder leaks in menopause, what works (Q8; ticks 046 too) · pelvic floor training, vaginal estrogen only as a question for her doctor with its guideline, daily habits; NICE NG123, ACOG, Cochrane, the NHS
+- [ ] P5 · `classes/urologist-designed-pelvic-floor-program` · doctor designed pelvic floor program / urologist recommended pelvic floor exercises (Q2, Q10) · who Dr. Kivlin is (facts from `/dana-kivlin` and `lib/site.ts` only), how the 2 classes are built, what NICE QS77 and the guidelines ask of a pelvic floor program
+
+### The page format
+
+For every new page, and for an older page each time it is touched:
+- `seoTitle` is the exact question when the search is a question. The `answer` gives the answer in 2 lines.
+- A table when the page compares. Say what the other side does better (the honesty rule already asks it).
+- 3 to 5 sources, up to 8 on a long page: 1 official recommendation (the NHS or NICE), 1 study (Cochrane or PubMed),
+  1 clinic or patient group (Mayo Clinic, NAFC, ACOG, NIDDK) when one fits. Name the source in the sentence ("The NHS
+  says..."). Link the original page, never a news story about it. Only what the source says; under 5 years old unless
+  it is the reference guideline or review.
+- Never "cure", "fix" or a promise of results: "helps strengthen, in line with NHS guidance".
+
+### NHS sources
+
+The NHS is the source the AIs cite most, and 1 page in 39 cited it on December 5, 2026. A new page cites the nhs.uk
+page that fits when one exists (read it today, with a browser user agent). **Every day**, after the freshness check:
+add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>` on the sentence it backs. Skip a page
+where no nhs.uk page fits and note `(no NHS page fits)` on its line in this file. Set `updated` to today and commit
+`Resources: <title>, NHS source`.
+
+### Medical review
+
+`reviewed: <date>` in a page's front matter shows "Reviewed by Dr. Kivlin, board-certified urologist, on <date>" in the
+byline and tells Google who reviewed it. Set it **only** when a founder says Dr. Kivlin read that page, with the day she
+read it, and set `updated` to that day if it is later. Never set it on her behalf. If she asks for a change, make it the
+same day and keep `reviewed` only if she approved the new text. A change to the medical text after her review puts the
+page back in her list (the date stays: it says when she read it).
+**Each Monday report** lists the next 5 pages for her to read: medical pages first (`made-for-you`, `kegel-exercises`,
+`classes`), never reviewed first, then the oldest review, then the pages whose medical text changed since her review.
+
+### Drafts for the founders
+
+In `outreach/` (not on the site; commit `Outreach: <what>`). Only facts from the site's pages, no promise of results.
+- `outreach/README.md`: the contact tracker the founders fill in (site, date sent, answer, link won).
+- `outreach/emails.md` and `outreach/app-store-listing.md`: written December 5, 2026. Update them when a page they cite
+  changes or when the app ships (then add the store link).
+- `outreach/guest-article-nafc.md`: a draft for Dr. Kivlin to rewrite and sign, by December 12, 2026.
+- `outreach/videos/<slug>.md`: a 2 to 5 minute script for Dr. Kivlin, with the page's title, the question as the hook,
+  3 points from the page, each source named aloud, and the page link for the description. Each priority page gets its
+  script the day it goes live. Then 1 script a day, after the page, for the pages that answer Q1, Q3, Q4 and Q7.
+
+### The monthly AI check
+
+**First Monday of each month**: if an API key for `api.perplexity.ai` is saved in this environment, ask the 10 questions
+3 times each, count the answers that cite healthclass.app, list the 10 domains cited most, and add it to the Monday
+report with the change since last month. Without a key, the report asks the founders to run the 10 questions by hand in
+the 5 AIs and send the answers.
 
 ## Kegel exercises: 1 day in 3
 
@@ -325,7 +399,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [ ] 043 · `tools/perimenopause-quiz` · perimenopause quiz free no email
 - [ ] 044 · `tools/menopause-symptoms-checklist` · menopause symptoms checklist printable
 - [ ] 045 · `made-for-you/perimenopause` · pelvic floor perimenopause
-- [ ] 046 · `made-for-you/menopause` · pelvic floor menopause
+- [ ] 046 · `made-for-you/menopause` · pelvic floor menopause (written as priority page P4: tick it with P4)
 - [ ] 047 · `made-for-you/women-over-50` · pelvic floor exercises for women over 50
 - [ ] 048 · `classes/menopause` · menopause class (status: soon)
 - [ ] 049 · `compare/emsella-vs-kegels` · emsella vs kegels

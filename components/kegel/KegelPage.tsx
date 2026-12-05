@@ -2,7 +2,7 @@
 // exercise. The header (with the level), the short answer, the exercise at a glance (the cat in the position, the cue loop, the count),
 // the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the free letters.
 // No app call to action: the app is not out yet.
-import { Logo } from '@/components/Logo';
+import { ResourceByline } from '@/components/ResourceByline';
 import { Mdx } from '@/components/Mdx';
 import { DoctorNote, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
@@ -25,13 +25,7 @@ export function KegelPage({ r }: { r: Resource }) {
           </div>
           <h1 className="h1">{r.title}</h1>
           <p className="lede">{r.excerpt}</p>
-          <div className="byline">
-            <span className="byline__mark" aria-hidden="true"><Logo /></span>
-            <div>
-              <b>The Health Class team</b>
-              <span>Education, not medical advice. Sources at the end.</span>
-            </div>
-          </div>
+          <ResourceByline r={r} />
         </div>
       </header>
 
