@@ -1,5 +1,5 @@
 'use client';
-// Kegel timer: pick a routine, press Start, squeeze while the circle fills, relax while it empties. The routines follow
+// Kegel timer: pick a routine, press Start, squeeze while the circle fills, let go while it empties. The routines follow
 // Dr. Kivlin's progression from her reels (Dr. Hapee Bladder on Instagram) (3, then 5, then 10 seconds; quick flicks of 1 second). Built from LeakQuiz:
 // the same card, option tiles and result block. Nothing is sent or saved.
 import { useEffect, useRef, useState } from 'react';
@@ -101,7 +101,7 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
         <div className="tool__bar" aria-hidden="true"><i style={{ width: `${((rep - 1 + (squeeze ? frac / 2 : 0.5 + frac / 2)) / r.reps) * 100}%` }} /></div>
         <div className={`timer timer--${phase}`} style={{ ['--p' as string]: squeeze ? frac : 1 - frac }}>
           <div className="timer__in" aria-live="polite">
-            <b>{squeeze ? 'Squeeze' : 'Relax'}</b>
+            <b>{squeeze ? 'Squeeze' : 'Let go'}</b>
             <span>{paused ? 'Paused' : `${left} s`}</span>
           </div>
         </div>

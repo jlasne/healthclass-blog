@@ -1,0 +1,54 @@
+// The exercise at a glance: the cat in the position (hand-drawn, on the paper), the cue loop under it, and the count
+// as hairline rows. No panel, no disc: the drawings sit on the page like the letters' sketches. A page with a drawn
+// person (front matter `figure`) shows her in place of the cat, wide, with the count under her.
+import { Cat } from '@/components/Cat';
+import { LEVELS, type Resource } from '@/lib/resources';
+import { CueLoop } from './CueLoop';
+import { HumanBreathing } from './HumanBreathing';
+import { HumanBridge } from './HumanBridge';
+import { HumanKegelLying } from './HumanKegelLying';
+import { HumanKegelSitting } from './HumanKegelSitting';
+import s from './kegel.module.css';
+
+// under a drawn person, one line on what the smile bar is
+const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
+  'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
+  'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
+  'human-kegel-lying': 'Your pelvic floor lifts as you squeeze and drops as you let go.',
+  'human-kegel-sitting': 'Your pelvic floor lifts off the seat as you squeeze and drops as you let go.',
+};
+
+// each drawn person, by its front matter `figure`
+export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
+  'human-breathing': HumanBreathing,
+  'human-bridge': HumanBridge,
+  'human-kegel-lying': HumanKegelLying,
+  'human-kegel-sitting': HumanKegelSitting,
+};
+
+export function ExerciseFigure({ r }: { r: Resource }) {
+  const human = !!r.figure && !!r.cue?.length;
+  const Fig = FIGURE[r.figure ?? 'human-breathing'];
+  return (
+    <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
+      <div className={s.figArt}>
+        {human ? <Fig id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
+        {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? CAPTION[r.figure!] : undefined} /> : null}
+      </div>
+      <div className={s.figFacts}>
+        <h2 id="fig-t" className={s.k}>The exercise</h2>
+        <dl className={s.rows}>
+          {r.level && (
+            <div><dt>Level</dt><dd>{LEVELS[r.level].label}, {LEVELS[r.level].short}</dd></div>
+          )}
+          {r.position && (
+            <div><dt>Position</dt><dd>{r.position}</dd></div>
+          )}
+          {(r.counts ?? []).map((c) => (
+            <div key={c.label}><dt>{c.label}</dt><dd>{c.value}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}

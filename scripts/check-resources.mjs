@@ -11,13 +11,20 @@ import matter from 'gray-matter';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'content/resources');
-const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you'];
-const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer'];
+const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you', 'kegel-exercises'];
+const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer', 'bladder-training-schedule', 'weeks-postpartum-calculator'];
 const TONES = ['rosy', 'plum', 'blush', 'sky'];
+// the 4 levels of a Kegel exercise (LEVELS in lib/resources.ts), easiest first
+const LEVELS = ['easy', 'moderate', 'difficult', 'very-difficult'];
 const cats = JSON.parse(fs.readFileSync(path.join(root, 'lib/cats.json'), 'utf8'));
 // the app facts pages can show as {app.key} (lib/app-facts.ts)
 const facts = new Set([...fs.readFileSync(path.join(root, 'lib/app-facts.ts'), 'utf8').matchAll(/^\s{2}([a-zA-Z]+): /gm)].map((m) => m[1]));
 const letters = new Set(fs.readdirSync(path.join(root, 'content/articles')).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, '')));
+// the drawn women (components/kegel/FIGURES.md): the ids registered in FIGURE and CAPTION in ExerciseFigure.tsx
+const figSrc = fs.readFileSync(path.join(root, 'components/kegel/ExerciseFigure.tsx'), 'utf8');
+const figKeys = (name) => [...(figSrc.match(new RegExp(`const ${name}[^=]*= \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? '').matchAll(/^\s*'([a-z0-9-]+)':/gm)].map((m) => m[1]);
+const FIGURES = figKeys('FIGURE');
+const CAPTIONS = figKeys('CAPTION');
 const fails = [], warns = [];
 const pages = [];
 
@@ -84,8 +91,18 @@ for (const p of pages) {
     need('pick.them', data.pick?.them); need('pick.us', data.pick?.us);
   }
   // a class or a week has weeks and a status; an exercise page (kind: exercise) has facts and a <Try> box
-  if (fam === 'classes' && data.kind !== 'exercise') { need('weeks'); need('status'); }
+  if (fam === 'classes' && data.kind !== 'exercise' && data.kind !== 'tool') { need('weeks'); need('status'); }
+  if (fam === 'classes' && data.kind === 'tool') { need('status'); need('facts'); }
   if (fam === 'classes' && data.kind === 'exercise') { need('facts'); if (!/<Try[\s>]/.test(content)) fails.push(`${file}: an exercise page needs a <Try> box`); }
+  // a Kegel exercise: the level, the position, the cue loop (one rep: word, seconds, up | down | rest) and the count
+  if (fam === 'kegel-exercises') {
+    need('position'); need('cue'); need('counts'); need('line'); need('level');
+    if (data.level && !LEVELS.includes(data.level)) fails.push(`${file}: level must be one of ${LEVELS.join(', ')} (the page's group in PLAN.md)`);
+    // a drawn person in place of the cat: only the figures that exist in components/kegel/
+    if (data.figure && !FIGURES.includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: ${FIGURES.join(', ')})`);
+    if (data.figure && !CAPTIONS.includes(data.figure)) fails.push(`${file}: figure ${data.figure} has no caption in CAPTION (components/kegel/ExerciseFigure.tsx)`);
+    for (const c of data.cue ?? []) if (!c.word || !(c.s > 0) || !['up', 'down', 'rest'].includes(c.to)) fails.push(`${file}: each cue phase needs a word, seconds (s) and to: up, down or rest`);
+  }
   if (fam === 'made-for-you') { need('goal'); need('fit'); if (data.fit && !known.has(data.fit)) warns.push(`${file}: fit ${data.fit} is not written yet`); }
 }
 

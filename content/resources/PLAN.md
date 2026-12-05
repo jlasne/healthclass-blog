@@ -1,7 +1,8 @@
 # Resources: the daily plan
 
 One new page a day under `/resources`, in the order below, until the list is done. Each page targets a search that
-Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the app".
+Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the free letters" (to
+`/letters`) until the app is out. No app call to action on the site before then.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
 ## The 4 families
@@ -59,8 +60,151 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
 **Every day**, also check whether "Pelvic Health Class: for Women" is live on the App Store and on Google Play. When a
-listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the app" pop-up then
-gives way to the store link on every page. Report it.
+listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
+gives way to "Get the app" and the store link on every page. Report it.
+
+## Kegel exercises: 1 day in 3
+
+This starts the day `/resources/kegel-exercises` is live on `main`, with its first 3 pages (lying down, the bridge,
+belly breathing). From then on, 1 daily page out of 3 is a new Kegel exercise, until every line of "The planned Kegel
+exercises" below is ticked. Then the routine goes back to the list alone.
+
+- **Which day.** List the last 2 resource pages added on `main`:
+  `git log origin/main --first-parent -m --diff-filter=A --name-only --format= -- content/resources/ | grep '\.mdx$' | head -2`.
+  If neither is in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line of the
+  planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
+  `--first-parent -m` lists pages in the order they reached `main`, so a merged branch with older commits counts on
+  the day of its merge.
+- **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
+  that page's woman today in place of a new Kegel page ("Drawing the woman" below; start again from the closest
+  existing figure), and take today's page from "The list" (step 1). Still one new page and
+  one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
+  commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
+  `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new pages, and the
+  report says so once. Adding `figure:` to an old page adds no `.mdx`, so "Which day" ignores it.
+- **Format.** Same format as the 3 first pages: copy the front matter and the sections of
+  `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
+  count, 3 mistakes and their fix, when to stop, keep going). For a line marked "from the classes", the steps, counts
+  and cue come from the app's classes (`www/js/content-pf101.js` and `www/js/content-leaks.js` in jlasne/healthclass),
+  credited to the class. For a line marked "NAFC sheet", the line itself holds the facts: build the steps, `counts`
+  and `cue` from them, in our words, and cite the public NAFC sheets page (see "The planned Kegel exercises").
+- **Level.** Every Kegel page sets `level:` (`easy`, `moderate`, `difficult` or `very-difficult`) from the group of
+  its line in "The planned Kegel exercises". The page shows it by its title and in "The exercise", and the hub
+  groups the pages by level, Easy first.
+- **Figure.** Every new Kegel page gets its own hand-drawn woman, at the same quality as the 3 that exist (belly
+  breathing, lying down, the bridge), before it is published: follow "Drawing the woman" below. Keep `cat:` (a pose
+  from `lib/cats.json`) in the front matter too: cards and the share image use it.
+- **One page per search.** A move that already has a page (`classes/slow-holds`, `classes/quick-flicks`) gets no second
+  page: link it from the hub. When a Kegel page answers a search of "The list", tick that line too, with
+  "(done in `kegel-exercises/<slug>`)". The day the section goes live, do this for 072, 078 and 092, answered by the
+  first 3 pages. A line of "The list" that a planned Kegel line "also answers" (071, 073, 079, 093, 094) waits for
+  that Kegel page: skip it on a List day.
+- **Checks and publish:** steps 2 and 4 to 7, as for any page. Commit `Resources: <title>`, and tick the line here.
+
+### Drawing the woman
+
+Read `components/kegel/FIGURES.md` first: the 3 figures, which one to copy for each planned page, how to register a
+new one, and the full quality checklist.
+
+1. **Copy** the closest figure in `components/kegel/` (the table in FIGURES.md) to `Human<Name>.tsx`, id
+   `human-<slug>`. Keep its ink, head, face, hair, mat, words, arrow and CSS. Redraw only what the position needs. Our
+   own drawing: never trace NAFC, another exercise sheet, a photo or another site.
+2. **Move it by joints, on the page's clock.** Limbs turn around a joint, never stretch; only soft tissue scales. The
+   keyframes come from the page's `cue`, with CueLoop's timing (squeeze 0.6 s, let-go 1.2 s, a breath the whole phase),
+   in the order and seconds of the cue.
+3. **Reduced motion and words.** The still frame: the top of the movement, a dashed line where the moving part rests,
+   the arrow, both words side by side. An `aria-label` built from the cue, and a caption in `CAPTION`. Both follow the
+   copy rules.
+4. **Register** it in 5 places (FIGURES.md): the file, `FIGURE` and `CAPTION` in `components/kegel/ExerciseFigure.tsx`,
+   the `figure` type in `lib/resources.ts`, and `figure: human-<slug>` in the page. `npm run check:resources` must pass.
+5. **Screenshots.** Build, run the site, then `node tests/figure-shots.mjs http://localhost:3005 <slug> <closest slug>`.
+   It shoots 4 moments of the loop and the still frame, at 390 px and 1280 px, the new figure above the existing one.
+   Open `tests/screens/figures/<slug>-390.png` and `-1280.png` with the Read tool and go through the checklist in
+   FIGURES.md: style, anatomy at every frame, joints joined, timing, still frame, colors from the tokens only. Fix,
+   build and shoot again. One fix and a new pair of shots is a round.
+6. **Fallback.** If after 2 rounds a checklist line still fails, publish the page that day with the cat and the cue
+   loop (no `figure:` line), and leave the unfinished file out of `main` (delete it before the commit). Tick the page's line with `(figure owed, tries: 1)`. Say it in
+   the founders' report: the page and the checklist line that failed. The next Kegel day retries it ("A figure
+   owed first").
+
+### The planned Kegel exercises
+
+Grouped by level, easiest first. Publish in this order: every Easy line before the first Moderate line, and so on.
+Each line gives: the slug, the title, the search to target, the level, the position, the key facts, and the figure
+to copy. Check each search on the day (step 2) and keep the page if people search it.
+
+Where the facts come from. A line marked "NAFC sheet: <name>" holds the facts of that sheet of the National
+Association For Continence (NAFC), already rewritten in our words: position, movement, hold seconds, reps, sets and
+days a week. Keep those numbers as they are. Where the `cue` needs a let-go time the line does not give, use the
+let-go of the closest live page. Cite the public NAFC page as a source, as
+`belly-breathing.mdx` does ("National Association For Continence. Downloadable pelvic floor exercise sheets: <name>.",
+https://nafc.org/downloadable-pelvic-floor-exercises/). The sheets are copyrighted: never copy a sentence or a drawing
+from them. A line marked "from the classes" takes its steps and count from the app's classes ("Format" above).
+
+The level. Each new page sets `level:` in its front matter to its group below: `easy`, `moderate`, `difficult` or
+`very-difficult`. `npm run check:resources` fails without it. The hub groups the pages by level by itself.
+
+The figure. "Figure:" names the file to copy in `components/kegel/` ("Drawing the woman" above). "Once drawn" names a
+woman from an earlier line of this list: copy her if she exists by then, else the file named after "else".
+
+#### Easy
+
+- [x] `kegel-exercises/kegels-lying-down` · Kegels lying down · kegel exercises lying down · Easy · on your back, knees bent · live
+- [x] `kegel-exercises/bridge-with-a-kegel` · Bridge with a Kegel · glute bridge with a kegel · Easy (NAFC rates the feet-flat bridges Easy) · on your back, knees bent, feet flat · live
+- [x] `kegel-exercises/belly-breathing` · Belly breathing · pelvic floor breathing exercise · Easy · on your back · live (it covers the 2 NAFC sheets Diaphragmatic Breathing and Diaphragmatic Breathing With Roll)
+- [x] `kegel-exercises/kegels-sitting` · Kegels sitting · kegel exercises sitting (also answers 093) · Easy · sitting tall on a firm chair, feet flat · from the classes: the squeeze and let-go of Kegels lying down, sitting · figure: HumanKegelLying.tsx, redrawn sitting on a chair
+- [ ] `kegel-exercises/kegels-standing` · Kegels standing · kegel exercises standing (also answers 094) · Easy · standing, feet hip-width apart · from the classes · figure: kegels-sitting once drawn, else HumanKegelLying.tsx, redrawn standing on a floor line
+- [ ] `kegel-exercises/the-knack` · The Knack · the knack pelvic floor (the squeeze before a cough, a sneeze or a lift) · Easy · sitting or standing · from the classes and the letter `the-knack-squeeze-before-you-sneeze` · figure: kegels-standing once drawn, else HumanKegelLying.tsx
+- [ ] `kegel-exercises/360-breathing` · 360 breathing · 360 breathing pelvic floor (also answers 071) · Easy · on your back, hands on your lower ribs · from the classes · figure: HumanBreathing.tsx
+- [ ] `kegel-exercises/ball-squeeze` · Ball squeeze · pelvic floor exercise with a ball between the knees (also answers 079) · Easy · on your back, knees bent, a soft ball between your knees · from the classes · figure: HumanKegelLying.tsx
+- [ ] `kegel-exercises/posterior-pelvic-tilt` · Pelvic tilt · posterior pelvic tilt exercise · Easy · on your back, knees bent, feet flat · flatten your low back into the floor as you draw your deep belly muscles in; hold 5 s, breathing normally; let go; 10 reps, 2 sets a day (NAFC sheet: Posterior Pelvic Tilt) · figure: HumanKegelLying.tsx, the pelvis rocks a little around the hip
+- [ ] `kegel-exercises/transverse-abdominis-march` · Transverse abdominis march · transverse abdominis exercises (also answers 073) · Easy · on your back, knees bent, feet flat · tighten your lower belly and lift 1 foot about 2.5 cm (1 inch), hold 2 s, set it down, then the other foot; harder: lift it a few inches with a 1 s hold; the trunk stays still; 10 reps, 1 set a day (NAFC sheets: Transverse Abdominus, Brace Supine Marching) · figure: HumanBridge.tsx, the thigh turns around the hip
+- [ ] `kegel-exercises/heel-slides` · Heel slides · heel slides exercise · Easy · on your back, knees bent · keep your belly muscles on and slide 1 heel along the floor until the leg is straight, then slide it back; relax your belly between reps; harder: the foot hovers just off the floor on the way out, rests at the end, then comes back; 10 reps, 1 set a day (NAFC sheets: Sahrmann Level 1, Sahrmann Level 2) · figure: HumanBridge.tsx
+- [ ] `kegel-exercises/gentle-crunch` · Gentle crunch · abdominal crunch for beginners · Easy · on your back, knees bent, feet flat, arms reaching toward your knees · draw your deep belly in and lift only your head a little as your fingertips reach toward your knees; hold 3 s; rest your head; 10 reps, 2 sets a day (NAFC sheet: Abdominal Crunch) · figure: HumanBridge.tsx, the head and shoulders turn around the upper back
+- [ ] `kegel-exercises/isometric-oblique-hold` · Oblique press · isometric oblique exercise · Easy · on your back, knees bent · lift 1 knee until hip and knee are at 90 degrees; press the opposite hand into that knee, and the knee barely moves; head and shoulders stay down; hold 5 s; switch sides; 10 reps, 2 sets a day (NAFC sheet: Isometric Oblique Stabilization) · figure: HumanBridge.tsx
+- [ ] `kegel-exercises/lower-trunk-rotation` · Lower trunk rotation · lower trunk rotation exercise (windshield wipers) · Easy · on your back, knees bent, feet on the floor · let both knees fall gently to 1 side, hold 5 s, then to the other side, hold 5 s; stay in a range that feels comfortable; 10 reps, 1 set a day (NAFC sheet: Lower Trunk Rotations) · figure: HumanBridge.tsx, both knees turn together around the hips
+- [ ] `kegel-exercises/knee-to-chest-stretch` · Knee to chest stretch · knee to chest stretch · Easy · on your back, spine and pelvic floor relaxed · take a few slow breaths, then hold 1 thigh behind the knee and draw it to your chest; hold 30 s; other side; 3 reps; the double version brings both knees in, 30 s, 3 reps; 1 set a day (NAFC sheets: Single Knee-to-Chest Stretch, Double Knee-to-Chest Stretch) · figure: HumanBridge.tsx
+- [ ] `kegel-exercises/bridge-toes-up` · Bridge with toes up · glute bridge with toes up · Easy · on your back, knees bent, heels down, toes up · draw your deep belly in and lift your pelvic floor, then raise your hips in a straight line from shoulders to knees; lower; 10 reps, 2 sets 4 days a week; harder: arms crossed on your chest and a 5 s hold, 2 sets a day (NAFC sheets: Bridge With Toes Up, Bridge With Arms Crossed and Toes Up) · figure: HumanBridge.tsx, toes lifted
+- [ ] `kegel-exercises/clamshell` · Clamshell · clamshell exercise for the pelvic floor · Easy (no NAFC sheet: placed with the Easy moves that lie down and move 1 leg) · lying on your side, knees bent, feet together · from the classes · figure: HumanBridge.tsx, the top knee opens around the hip
+- [ ] `kegel-exercises/ab-bracing-sitting` · Belly brace sitting · abdominal bracing exercise · Easy · sitting tall on a firm chair · fingertips on your relaxed belly, 1 on each side of your belly button; breathe in and hold 5 s; breathe out and brace your belly so it firms under your fingers; 10 reps, 1 set a day (NAFC sheet: Transverse Abdominus, Bracing While Sitting) · figure: kegels-sitting once drawn, else HumanBreathing.tsx (soft tissue moves, like the belly)
+- [ ] `kegel-exercises/seated-marching` · Seated marching · seated marching exercise · Easy · sitting tall on a firm chair, an elastic band around your lower thighs · tighten your deep belly muscles and lift 1 knee up against the band, hold 2 s, set it down, then the other knee; 10 reps, 1 set a day (NAFC sheet: Seated Marching With Elastic Band) · figure: kegels-sitting once drawn, else HumanBridge.tsx, the thigh turns around the hip
+- [ ] `kegel-exercises/seated-oblique-twist` · Seated oblique twist · seated oblique twist · Easy · sitting tall, feet flat · tighten your deep belly muscles; as you breathe out, lift 1 foot and bring that knee to the opposite elbow; hold 1 s; 10 reps, 2 sets twice a day (NAFC sheet: Seated Oblique Rotation) · figure: kegels-sitting once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/ball-marching` · Exercise ball marching · exercise ball marching · Easy · sitting tall on an exercise ball, feet flat · tighten your deep belly muscles and lift 1 foot off the floor, hold 2 s, set it down, then the other; only the legs move, the spine stays tall; 10 reps, 1 set a day (NAFC sheet: Exercise Ball Marching) · figure: kegels-sitting once drawn, else HumanBridge.tsx, the ball in sky fill
+- [ ] `kegel-exercises/wall-push-up` · Wall push-up · wall push ups pelvic floor · Easy · standing, facing a wall a little closer than arm's length, hands on the wall · tighten your deep belly and pelvic floor, bend your elbows to bring your body toward the wall, push back before you touch it, then let go; feet and hands stay put; 10 reps, 2 sets 2 days a week (NAFC sheet: Wall Push Ups) · figure: kegels-standing once drawn, else HumanBridge.tsx, she turns around the ankles and the elbows bend
+- [ ] `kegel-exercises/standing-march` · Standing march · standing marching exercise · Easy · standing · tighten your deep belly muscles, lift 1 knee, hold 2 s, set the foot down with the belly still braced; 10 reps, then the other leg; 1 set a day (NAFC sheet: Standing Marching/Single Leg, 2 copies) · figure: kegels-standing once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/weight-shift` · Side weight shift · lateral weight shift exercise · Easy, needs balance · standing, knees a little bent, a chair or counter in reach · shift your weight slowly onto 1 leg as you do a Kegel, hold 2 s, let go; then the other side; 10 reps, 1 set 4 days a week (NAFC sheet: Weight Shift Lateral) · figure: kegels-standing once drawn, else HumanKegelLying.tsx
+- [ ] `kegel-exercises/mini-squat` · Mini squat with a Kegel · mini squat with kegel · Easy, needs balance · standing, feet shoulder-width apart, toes forward, a chair in reach · lift your pelvic floor and keep it up as you bend your knees and sit back about as low as a chair seat; knees stay over your toes, not past them; stand up and let go; 10 reps, 1 set 3 days a week (NAFC sheet: Mini Squat) · figure: kegels-standing once drawn, else HumanBridge.tsx, hip, knee and ankle turn together
+- [ ] `kegel-exercises/plie-squat` · Plié squat · plie squat pelvic floor · Easy, needs balance · standing, feet a little wider than your hips, weight in your heels, a chair in reach · squat as if you sit onto a bench as you lift your pelvic floor; stand and let go; 10 reps, 2 sets 2 days a week (NAFC sheet: Plié Squat) · figure: mini-squat once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/bird-dog-arms` · Bird dog, arms only · bird dog exercise for beginners · Easy · on your hands and knees, back flat · draw your belly button in and lift your pelvic floor lightly; reach 1 arm forward, hold 3 s, bring it back; then the other arm; 10 reps, 1 set 4 days a week (NAFC sheet: Bird Dog Option 1) · figure: HumanBridge.tsx, 1 arm turns around the shoulder; she is drawn on all fours once here, then reused by the 2 other bird dogs
+
+#### Moderate
+
+- [ ] `kegel-exercises/straight-leg-raise` · Straight leg raise · straight leg raise exercise · Moderate (the sheet says easy to moderate) · on your back, 1 knee bent with the foot flat · lift the other leg with the knee straight, hold 1 s, lower; then the other leg; 10 reps, 1 set a day (NAFC sheet: Straight Leg Raise) · figure: HumanBridge.tsx, the straight leg turns around the hip
+- [ ] `kegel-exercises/pelvic-tilt-crunch` · Pelvic tilt with a crunch · pelvic tilt crunch · Moderate · on your back, knees bent, arms crossed on your chest · press your low back into the floor, draw your deep belly in and lift your head; hold 3 s; rest your head; 10 reps, 2 sets a day (NAFC sheet: Pelvic Tilt With Crunch) · figure: gentle-crunch once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/oblique-curl-up` · Oblique curl-up · oblique crunch for beginners · Moderate · on your back, knees bent · draw your deep belly in and curl your head and shoulders up and to 1 side until the shoulder blade leaves the floor; reach both hands past the outside of the opposite knee; hold 3 s; 10 reps, 2 sets a day (NAFC sheet: Partial Curl-Up, Obliques) · figure: gentle-crunch once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/oblique-reach` · Oblique reach · oblique reach exercise · Moderate · on your back · lift 1 leg as you curl up and reach the opposite hand toward that foot (easier: keep the knee bent); hold 3 s; lower; 10 reps on 1 side, then 10 on the other; 2 sets a day (NAFC sheet: Oblique Reaches) · figure: gentle-crunch once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/bridge-with-a-ball` · Bridge with a ball · bridge with a ball between the knees · Moderate · on your back, knees bent, a ball or pillow between your knees · draw your deep belly in and lift your pelvic floor; raise your hips and hold 3 s in a straight line from shoulders to knees, the ball kept in place; lower and let go; 10 reps, 2 sets 4 days a week (NAFC sheet: Bridge With Adduction; also in the classes) · figure: HumanBridge.tsx, the ball rides with the knee
+- [ ] `kegel-exercises/dead-bug` · Dead bug · dead bug exercise for the pelvic floor · Moderate · on your back, arms up, knees raised over your hips · belly tight, straighten 1 leg toward the floor as the opposite arm goes back past your head; come back; then the other pair; a bigger reach is harder; 10 reps, 2 sets a day (NAFC sheet: Dying Bug; also in the classes) · figure: HumanBridge.tsx
+- [ ] `kegel-exercises/bird-dog-leg-reach` · Bird dog, leg reach · quadruped hip extension · Moderate · on your hands and knees, back flat · belly in, a light pelvic floor lift; slide 1 leg back with the toes on the floor; breathe in and squeeze your buttock to lift the heel until the leg is straight; hold 3 s; breathe out and lower; then the other leg; 10 reps, 1 set 4 days a week (NAFC sheet: Bird Dog Option 2) · figure: bird-dog-arms once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/plank-on-your-knees` · Plank on your knees · plank on your knees for the pelvic floor · Moderate (no NAFC sheet: easier than the Very difficult side plank, harder than the Easy floor moves) · forearms and knees on the mat · from the classes · figure: HumanBridge.tsx, the trunk turns around the knee
+- [ ] `kegel-exercises/ball-arm-leg-raise` · Ball arm and leg raise · exercise ball arm and leg raise · Moderate, needs balance and a ball · sitting tall on an exercise ball · tighten your deep belly muscles; lift 1 arm and the opposite leg, hold 2 s, lower; then the other pair; 10 reps, 1 set 4 days a week (NAFC sheet: Exercise Ball Seated Alternate Arms & Legs; the same move is in the Easy folder as Seated Marching, Alternate Arms and Legs, and is listed once, here) · figure: ball-marching once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/single-leg-reach` · Single leg reach · single leg stance exercise · Moderate, needs balance · standing on 1 leg, a chair in reach · lift your pelvic floor and reach the opposite arm forward as far as you stay balanced; hold 2 s; come back and let go; 10 reps, then the other leg and arm; 1 set 4 days a week; the squeeze can be slow, quick or both (NAFC sheet: Single Leg Stance, Reach Forward) · figure: kegels-standing once drawn, else HumanBridge.tsx
+
+#### Difficult
+
+- [ ] `kegel-exercises/tabletop-toe-taps` · Tabletop toe taps · toe taps core exercise · Difficult (the sheet says moderate to difficult) · on your back, low back flat, legs in tabletop (hips and knees at 90 degrees) · keep your low back down; lower 1 foot until it almost touches the floor, hold 1 s, bring it back; then the other leg; 10 reps, 1 set a day (NAFC sheet: Supine 90-90 Marching/Pelvic Bracing) · figure: dead-bug once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/band-knee-pull` · Band knee pull · resistance band supine marching · Difficult (the sheet says moderate to difficult) · on your back, an elastic band looped around your feet · pull 1 knee toward your chest against the band, hold 1 s, lower; then the other; 10 reps, 1 set a day (NAFC sheet: Looped Elastic Band Hip Flexion/Supine Marching) · figure: HumanBridge.tsx, the band in plum line
+- [ ] `kegel-exercises/bicycle-brace` · Slow bicycle · slow bicycle exercise · Difficult · on your back, knees bent, both feet off the floor · straighten 1 leg out, hold 1 s, bend it back; then the other; 10 reps, 1 set a day (NAFC sheet: Unsupported Bicycle Brace) · figure: tabletop-toe-taps once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/foam-roller-march` · Foam roller march · foam roller marching · Difficult, needs balance · lying along a foam roller, head and buttocks on it · press your low back onto the roller; lift 1 leg, hold 1 s, lower; then the other; 10 reps, 1 set a day (NAFC sheet: Foam Roll Marching) · figure: HumanBridge.tsx, the roller in sky fill in place of the mat
+- [ ] `kegel-exercises/dumbbell-pullover` · Dumbbell pullover · dumbbell pullover for core · Difficult · on your back, knees bent, a light weight or a can in each hand · draw your deep belly in; take both weights up and back over your head, elbows a little bent; hold 3 s; bring them back with your shoulders down and belly firm; 10 reps, 2 sets a day (NAFC sheet: Dumbbell Pull Over) · figure: HumanBridge.tsx, the arms turn around the shoulder
+- [ ] `kegel-exercises/bird-dog` · Bird dog · bird dog exercise (the class calls it Superman) · Difficult · on your hands and knees, back flat · belly in, a light pelvic floor lift; reach 1 leg back and the opposite arm forward; hold 3 s with your pelvis and back still; lower; then the other pair; 10 reps, 1 set 4 days a week (NAFC sheet: Bird Dog Option 3, also on the sheet with all 3 options; also in the classes) · figure: bird-dog-arms once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/lateral-lunge` · Side lunge with a Kegel · lateral lunge pelvic floor · Difficult, needs balance · standing, feet close together, a chair in reach · step out to 1 side and bend into a lunge as you lift your pelvic floor; knees over your toes; arms forward for balance; hold 2 s; come back and let go; then the other side; 10 reps, 1 set 4 days a week (NAFC sheet: Lateral Lunge) · figure: mini-squat once drawn, else HumanBridge.tsx
+
+#### Very difficult
+
+- [ ] `kegel-exercises/band-bicycle` · Band bicycle · resistance band bicycle exercise · Very difficult · on your back, an elastic band around your feet · tilt your pelvis to flatten your low back; lift both feet; straighten 1 leg against the band, hold 2 s, bend it back; then the other, like pedaling; 10 reps, 1 set a day (NAFC sheet: Elastic Band Bicycle Brace) · figure: bicycle-brace once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/ball-crunch-touch` · Ball crunch touch · exercise ball crunch · Very difficult · on your back, knees bent, feet flat, a ball or pillow held over your head · bring both knees to your chest and the ball to your knees until they touch; hold 3 s; slowly back to the start; 10 reps, 2 sets a day (NAFC sheet: Supine Crunch Touch With Exercise Ball) · figure: dead-bug once drawn, else HumanBridge.tsx
+- [ ] `kegel-exercises/side-plank-crunch` · Side plank crunch · side plank crunch · Very difficult · on your side, up on 1 elbow and your feet, spine straight, top hand at your head · belly tight; bring the top elbow and the top knee toward each other; hold 3 s; back to the plank; 10 reps, 2 sets a day (NAFC sheet: Side Plank Crunches) · figure: plank-on-your-knees once drawn, else HumanBridge.tsx
 
 ## The rules (the review)
 
@@ -98,12 +242,17 @@ gives way to the store link on every page. Report it.
 
 ## Templates
 
-- Tool: `tools/leak-type-quiz.mdx` (`tool:` names the component).
+- Tool: `tools/leak-type-quiz.mdx` (`tool:` names the component). The page template sets the structure for every tool
+  (since 2026-12-01): the title with the search first and "Health Class" last, 1 H1 that matches the search, the tool
+  straight under the H1 and its line (no scrolling on a phone), then the byline and the short answer, the how-to in
+  numbered steps, 1 section per other way people search it, the FAQ, the "More free tools" block (all the other tools,
+  automatic) and 1 button to the free letters, tagged with the tool (automatic). Write the body to fit it.
 - Health Class vs one other: `compare/health-class-vs-squeezy.mdx` (`rival`, `table`, `wins`, `pick`).
 - 3 sides or more (X vs Y, alternatives, best of): use `sides` (Health Class as the last side), `rows` (one value per
   side), `winsBy` (every side, 2 points or more) and `pickBy`, in place of `rival`, `table`, `wins` and `pick`.
 - Class or week or exercise: `classes/bladder-leaks.mdx` (`status`, `facts`, `weeks`; an exercise page sets `kind: exercise`,
-  leaves `weeks` out, keeps `facts`, and uses a `<Try>` box in the body). A class not out yet: `status: soon`.
+  leaves `weeks` out, keeps `facts`, and uses a `<Try>` box in the body; a tool of the classes, like bladder training, sets `kind: tool`,
+  keeps `status` and `facts`, and leaves `weeks` out). A class not out yet: `status: soon`.
 - Made for you: `made-for-you/leak-when-you-sneeze.mdx` (`goal`, `fit`).
 
 ## The list
@@ -145,20 +294,20 @@ gives way to the store link on every page. Report it.
 - [x] 022 · `tools/bladder-diary` · bladder diary (with a printable version)
 - [x] 023 · `tools/overactive-bladder-quiz` · overactive bladder quiz
 - [x] 024 · `tools/urge-wave-timer` · urge suppression techniques
-- [ ] 025 · `tools/bladder-training-schedule` · bladder training schedule
-- [ ] 026 · `classes/bladder-training` · bladder training program (in the app since November 9, 2026)
-- [ ] 027 · `made-for-you/teachers` · teacher bladder
-- [ ] 155 · `made-for-you/urge-when-you-get-home` · urge to pee when i get home / latchkey incontinence (Dr. Kivlin's arrival routine, confirmed November 2026: 3 tasks before the toilet, keys away, shoes off, bag on the hook, then walk calmly; name your bladder)
-- [ ] 028 · `compare/pelvic-floor-therapy-vs-kegels` · pelvic floor therapy vs kegel exercises
+- [x] 025 · `tools/bladder-training-schedule` · bladder training schedule
+- [x] 026 · `classes/bladder-training` · bladder training program (in the app since November 9, 2026)
+- [x] 027 · `made-for-you/teachers` · teacher bladder
+- [x] 155 · `made-for-you/urge-when-you-get-home` · urge to pee when i get home / latchkey incontinence (Dr. Kivlin's arrival routine, confirmed November 2026: 3 tasks before the toilet, keys away, shoes off, bag on the hook, then walk calmly; name your bladder)
+- [x] 028 · `compare/pelvic-floor-therapy-vs-kegels` · pelvic floor therapy vs kegel exercises
 
 ### After birth
 
-- [ ] 029 · `tools/weeks-postpartum-calculator` · postpartum calculator by week
-- [ ] 030 · `made-for-you/postpartum` · pelvic floor postpartum
-- [ ] 031 · `made-for-you/after-a-c-section` · pelvic floor after c section
-- [ ] 032 · `made-for-you/after-twins` · pelvic floor after twins
-- [ ] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
-- [ ] 034 · `compare/health-class-vs-every-mother` · every mother vs
+- [x] 029 · `tools/weeks-postpartum-calculator` · postpartum calculator by week
+- [x] 030 · `made-for-you/postpartum` · pelvic floor postpartum
+- [ ] 031 · `made-for-you/after-a-c-section` · pelvic floor after c section (on hold: the rules leave out surgery recovery advice; waits for the founders' go, asked on November 30, 2026)
+- [x] 032 · `made-for-you/after-twins` · pelvic floor after twins
+- [x] 033 · `made-for-you/moms-of-3-or-more` · pelvic floor after 3 kids
+- [x] 034 · `compare/health-class-vs-every-mother` · every mother vs
 - [ ] 035 · `compare/best-pelvic-floor-app-postpartum` · best pelvic floor app postpartum
 
 ### Running and jumping
@@ -214,7 +363,7 @@ gives way to the store link on every page. Report it.
 ### Breath and core
 
 - [ ] 071 · `classes/360-breathing` · 360 breathing pelvic floor
-- [ ] 072 · `classes/belly-breathing` · diaphragmatic breathing pelvic floor
+- [x] 072 · `classes/belly-breathing` · diaphragmatic breathing pelvic floor (done in `kegel-exercises/belly-breathing`)
 - [ ] 073 · `classes/transverse-abdominis` · transverse abdominis exercises
 - [ ] 074 · `classes/pelvic-floor-101-week-3` · Pelvic Floor 101 week 3 (title from the app)
 - [ ] 075 · `made-for-you/singers` · pelvic floor for singing
@@ -223,7 +372,7 @@ gives way to the store link on every page. Report it.
 
 ### Strength
 
-- [ ] 078 · `classes/glute-bridge` · pelvic floor and glute exercises
+- [x] 078 · `classes/glute-bridge` · pelvic floor and glute exercises (done in `kegel-exercises/bridge-with-a-kegel`)
 - [ ] 079 · `classes/ball-squeeze-between-knees` · pelvic floor exercise with ball between knees
 - [ ] 080 · `classes/pelvic-floor-101-week-4` · Pelvic Floor 101 week 4 (title from the app)
 - [ ] 081 · `classes/pelvic-floor-101-week-5` · Pelvic Floor 101 week 5 (title from the app)
@@ -243,8 +392,8 @@ gives way to the store link on every page. Report it.
 
 ### Every position
 
-- [ ] 092 · `classes/pelvic-floor-exercises-lying-down` · pelvic floor exercises lying down
-- [ ] 093 · `classes/pelvic-floor-exercises-sitting` · can you do pelvic floor exercises sitting down
+- [x] 092 · `classes/pelvic-floor-exercises-lying-down` · pelvic floor exercises lying down (done in `kegel-exercises/kegels-lying-down`)
+- [x] 093 · `classes/pelvic-floor-exercises-sitting` · can you do pelvic floor exercises sitting down (done in `kegel-exercises/kegels-sitting`)
 - [ ] 094 · `classes/pelvic-floor-exercises-standing` · pelvic floor exercises standing
 - [ ] 095 · `classes/pelvic-floor-exercises-with-a-ball` · pelvic floor exercises with ball
 - [ ] 096 · `classes/pelvic-floor-routine` · pelvic floor routine for women

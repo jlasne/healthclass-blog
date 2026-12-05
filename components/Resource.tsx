@@ -3,10 +3,11 @@
 import { Cat } from './Cat';
 import { Icon } from './Icon';
 import { GetApp } from './Waitlist';
-import { Phone } from './AppBand';
+import { LettersCta, Phone } from './AppBand';
 import { fmtDate, getArticle, type Article } from '@/lib/articles';
 import { FAMILIES, FAMILY_IDS, getResources, resolve, splitEm, type FamilyId, type Resource } from '@/lib/resources';
 import { appFacts } from '@/lib/app-facts';
+import { appLive } from '@/lib/site';
 
 // "Laugh *again*." with the starred words in the rose italic
 export function Em({ text }: { text: string }) {
@@ -38,7 +39,7 @@ export function ResourceRows({ items, showFamily = false }: { items: Resource[];
   );
 }
 
-// the 4 families, as the home page's doors
+// the resource families, as the home page's doors
 export function FamilyDoors({ current }: { current?: FamilyId }) {
   const ids = FAMILY_IDS.filter((f) => f !== current);
   return (
@@ -225,8 +226,10 @@ export function DoctorNote({ lines }: { lines: string[] }) {
   );
 }
 
-// the call to action, like the letters' app card: her goal as the title, one rose button
-export function AppCta({ title, line }: { title: string; line?: string }) {
+// the call to action, like the letters' card: her goal as the title, one rose button. Before launch it offers the free
+// letters ("Get the free letters", to /letters) and leaves out the page's app line; once a store is live, the app.
+export function AppCta({ title, line, from }: { title: string; line?: string; from?: string }) {
+  if (!appLive) return <LettersCta id="app-cta" title={<Em text={title} />} from={from} />;
   return (
     <section className="sec sec--tight" aria-labelledby="app-cta">
       <div className="wrap">

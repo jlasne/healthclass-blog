@@ -21,10 +21,10 @@ export default function Page() {
         <div className="read">
           <div className="hero__cat" aria-hidden="true"><Cat pose="read" width={240} priority /></div>
           <h1 className="h1 h1--xl">Resources for your <em>pelvic floor</em>.</h1>
-          <p className="lede">Free tools, the classes week by week, apps side by side, and help for your moment.</p>
+          <p className="lede">Free tools and Kegel exercises step by step. The classes week by week, apps side by side and help for your moment.</p>
         </div>
       </section>
-      <section className="wrap" aria-label="The 4 families">
+      <section className="wrap" aria-label="The resource families">
         <FamilyDoors />
       </section>
       {all.length > 0 && (

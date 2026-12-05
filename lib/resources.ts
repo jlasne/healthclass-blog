@@ -1,6 +1,6 @@
 import 'server-only';
-// The resources: one .mdx file per page in content/resources/<family>/<slug>.mdx, in 4 families (tools, compare,
-// classes, made-for-you). Drop a new file in a family folder and it shows up everywhere on the next build: its
+// The resources: one .mdx file per page in content/resources/<family>/<slug>.mdx, in 5 families (tools, compare,
+// classes, made-for-you, kegel-exercises). Drop a new file in a family folder and it shows up everywhere on the next build: its
 // family page, /resources, the sitemap and llms.txt. A future `date` keeps it hidden until that day (hourly re-render).
 // Every page is written by the Health Class team, teaches and never diagnoses; the template adds the doctor note.
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import type { Faq, Source } from './articles';
 import { appFacts, fillFacts, usesFacts } from './app-facts';
 
 export type Tone = 'rosy' | 'plum' | 'blush' | 'sky';
-export type FamilyId = 'tools' | 'compare' | 'classes' | 'made-for-you';
+export type FamilyId = 'tools' | 'compare' | 'classes' | 'made-for-you' | 'kegel-exercises';
 
 export type Family = {
   id: FamilyId;
@@ -71,6 +71,18 @@ export const FAMILIES: Record<FamilyId, Family> = {
     tone: 'blush',
     icon: 'heart',
   },
+  // one exercise per page, from the class exercises: the position, the cues, the count (components/kegel/)
+  'kegel-exercises': {
+    id: 'kegel-exercises',
+    name: 'Kegel exercises',
+    h1: 'Kegel exercises, *step by step*.',
+    line: 'One exercise per page: the position, the steps and the count. Grouped by level, from Easy to Very difficult.',
+    seoTitle: 'Kegel exercises for women: step by step, with the counts',
+    description: 'Kegel exercises for women, one per page. Lying down, the bridge and belly breathing come first. Each has the steps, the count and the fixes.',
+    cat: 'lie-back',
+    tone: 'rosy',
+    icon: 'timer',
+  },
 };
 export const FAMILY_IDS = Object.keys(FAMILIES) as FamilyId[];
 export const isFamily = (f: string): f is FamilyId => (FAMILY_IDS as string[]).includes(f);
@@ -78,6 +90,21 @@ export const isFamily = (f: string): f is FamilyId => (FAMILY_IDS as string[]).i
 // the blocks a family adds to its pages (all optional; the template shows what the front matter gives)
 export type CompareRow = { label: string; us: string; them: string };
 export type Week = { title: string; line: string };
+// kegel exercises: one phase of the cue loop (the word, its seconds, where the pelvic floor goes: up on a squeeze,
+// down on an in-breath, rest at its resting line)
+export type CuePhase = { word: string; s: number; to: 'up' | 'down' | 'rest' };
+// kegel exercises: the 4 levels, easiest first (the founders' folders, from the difficulty on each NAFC sheet).
+// The hub groups the pages by level in this order; each page shows its level by its title and in "The exercise".
+export type Level = 'easy' | 'moderate' | 'difficult' | 'very-difficult';
+// label: the name people see; short: after the label in "The exercise" ("Easy, for every fitness level");
+// line: under the group's title on the hub, who the level is for
+export const LEVELS: Record<Level, { label: string; short: string; line: string }> = {
+  easy: { label: 'Easy', short: 'for every fitness level', line: 'For every fitness level. Start here.' },
+  moderate: { label: 'Moderate', short: 'once the Easy moves feel easy', line: 'Once the Easy moves feel easy. Your arms and legs move more, and some moves need balance.' },
+  difficult: { label: 'Difficult', short: 'for a steady core', line: 'For a steady core. Your legs leave the floor, or you add a band, light weights or a lunge.' },
+  'very-difficult': { label: 'Very difficult', short: 'once the Difficult moves feel steady', line: 'Once the Difficult moves feel steady. A side plank, or both legs up against a band or a ball.' },
+};
+export const LEVEL_IDS = Object.keys(LEVELS) as Level[];
 export type Resource = {
   family: FamilyId;
   slug: string;
@@ -117,6 +144,13 @@ export type Resource = {
   // made for you
   goal?: string;
   fit?: string;            // the class that fits, as "classes/slug"
+  // kegel exercises
+  level?: Level;           // easy | moderate | difficult | very-difficult (LEVELS above)
+  position?: string;       // the position, in a few words ("Lying on your back, knees bent")
+  line?: string;           // one line for the hub's list
+  cue?: CuePhase[];        // one rep of the exercise, looped by the cue animation
+  figure?: 'human-breathing' | 'human-kegel-lying' | 'human-bridge' | 'human-kegel-sitting'; // a drawn person in place of the cat in the figure (components/kegel/, see components/kegel/FIGURES.md)
+  counts?: { label: string; value: string }[];
   appChecked?: string;     // set when the page shows app facts ({app.*}): the day those facts were checked
   body: string;
   minutes: number;
@@ -179,6 +213,12 @@ function load(): Resource[] {
         weeks: data.weeks,
         goal: data.goal ? String(data.goal) : undefined,
         fit: data.fit ? String(data.fit) : undefined,
+        level: data.level ? (String(data.level) as Level) : undefined,
+        position: data.position ? String(data.position) : undefined,
+        line: data.line ? String(data.line) : undefined,
+        cue: data.cue,
+        figure: data.figure ? (String(data.figure) as Resource['figure']) : undefined,
+        counts: data.counts,
         appChecked: app,
         body: content,
         minutes: Math.max(1, Math.round(rt.minutes)),

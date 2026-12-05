@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { Cat } from '@/components/Cat';
 import { JsonLd } from '@/components/JsonLd';
 import { Em, FamilyDoors, ResourceRows } from '@/components/Resource';
+import { HUB_FAQ, KegelHub } from '@/components/kegel/KegelHub';
 import { FAMILIES, FAMILY_IDS, getResources, isFamily } from '@/lib/resources';
 import { breadcrumbs, graph, meta, orgId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
@@ -25,6 +26,26 @@ export default async function Page({ params }: { params: Promise<{ family: strin
   if (!isFamily(family)) notFound();
   const f = FAMILIES[family];
   const items = getResources(family);
+  const ld = (
+    <JsonLd
+      data={graph(
+        {
+          '@type': 'CollectionPage',
+          '@id': absoluteUrl(`/resources/${family}#page`),
+          name: f.name,
+          description: f.description,
+          url: absoluteUrl(`/resources/${family}`),
+          publisher: { '@id': orgId },
+          hasPart: items.map((r) => ({ '@type': 'WebPage', name: r.title, url: absoluteUrl(r.path) })),
+        },
+        breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: f.name, path: `/resources/${family}` }]),
+        // the Kegel hub's questions (components/kegel/KegelHub.tsx), the same way a resource page sends its FAQ
+        ...(family === 'kegel-exercises' ? [{ '@type': 'FAQPage', '@id': absoluteUrl(`/resources/${family}#faq`), mainEntity: HUB_FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
+      )}
+    />
+  );
+  // Kegel exercises: a hub page of its own (components/kegel/KegelHub.tsx)
+  if (family === 'kegel-exercises') return <><KegelHub items={items} />{ld}</>;
   return (
     <>
       <section className={`hero hero--center hero--band tone--${f.tone}`}>
@@ -43,20 +64,7 @@ export default async function Page({ params }: { params: Promise<{ family: strin
         <h2 className="archive__h">More resources</h2>
         <FamilyDoors current={family} />
       </section>
-      <JsonLd
-        data={graph(
-          {
-            '@type': 'CollectionPage',
-            '@id': absoluteUrl(`/resources/${family}#page`),
-            name: f.name,
-            description: f.description,
-            url: absoluteUrl(`/resources/${family}`),
-            publisher: { '@id': orgId },
-            hasPart: items.map((r) => ({ '@type': 'WebPage', name: r.title, url: absoluteUrl(r.path) })),
-          },
-          breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: f.name, path: `/resources/${family}` }]),
-        )}
-      />
+      {ld}
     </>
   );
 }

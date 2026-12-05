@@ -73,7 +73,7 @@ export function KegelPlan({ links }: { links: PlanLinks }) {
     const a = AT_AGE[age];
     const more = (
       <ul className="tool__more">
-        {links.timer && <li><a className="link" href={links.timer}>Kegel timer: squeeze, relax, repeat</a></li>}
+        {links.timer && <li><a className="link" href={links.timer}>Kegel timer: squeeze, let go, repeat</a></li>}
         {links.slow && <li><a className="link" href={links.slow}>Slow holds: how to do them right</a></li>}
         {links.flicks && <li><a className="link" href={links.flicks}>Quick flicks: the Kegel for speed</a></li>}
       </ul>

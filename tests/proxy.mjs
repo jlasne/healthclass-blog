@@ -53,7 +53,7 @@ clearStores();
 
 // 1. the positive control: a real tap on an iPhone, stores not live
 let r = await hit('/ig');
-ok(r.status === 302 && www(r) && r.to.pathname === '/', '/ig on an iPhone (no store yet): 302 to the www home page');
+ok(r.status === 302 && www(r) && r.to.pathname === '/letters', '/ig on an iPhone (no store yet): 302 to www/letters (the free letters)');
 ok(r.clicks.length === 1 && r.urls[0] === 'https://eu.i.posthog.com/i/v0/e/', '/ig: exactly 1 link_click sent to PostHog');
 ok(r.clicks[0]?.event === 'link_click' && r.clicks[0]?.properties.source === 'instagram', '/ig: source instagram');
 ok(r.clicks[0]?.properties.platform === 'ios' && r.clicks[0]?.properties.medium === 'magic-link' && r.clicks[0]?.properties.stores_live === false, '/ig: platform ios, medium magic-link, stores_live false');
@@ -138,6 +138,8 @@ r = await hit('/privacy');
 ok(r.status === 308 && www(r) && r.to.pathname === '/privacy' && r.clicks.length === 0, '/privacy on the bare domain: 308 to www/privacy, no count');
 r = await hit('/ig', { host: 'www.healthclass.app' });
 ok(r.status === 200 && !r.to && r.clicks.length === 0, 'www.healthclass.app/ig: the proxy lets it through');
+r = await hit('/?utm_source=ig', { host: 'www.healthclass.app' });
+ok(r.status === 307 && www(r) && r.to.pathname === '/letters' && r.to.searchParams.get('utm_source') === 'ig' && r.clicks.length === 0, 'www.healthclass.app/: 307 to /letters until the app is out, query kept, no count');
 
 console.log(fails ? `\n${fails} failed.` : '\nAll proxy checks pass.');
 process.exit(fails ? 1 : 0);

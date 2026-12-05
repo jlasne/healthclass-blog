@@ -4,6 +4,7 @@ import { Logo } from '@/components/Logo';
 import { Mdx } from '@/components/Mdx';
 import { JsonLd } from '@/components/JsonLd';
 import { Tool } from '@/components/tools';
+import { KegelPage } from '@/components/kegel/KegelPage';
 import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
@@ -59,7 +60,20 @@ export default async function Page({ params }: P) {
   const { family, slug } = await params;
   const r = getResource(family, slug);
   if (!r) notFound();
+  // a Kegel exercise: its own simple template (components/kegel/), the same metadata and structured data
+  if (r.family === 'kegel-exercises') return <><KegelPage r={r} /><JsonLd data={graph(...ld(r))} /></>;
   const fam = FAMILIES[r.family];
+  const byline = (
+    <div className="byline">
+      <span className="byline__mark" aria-hidden="true"><Logo /></span>
+      <div>
+        <b>The Health Class team</b>
+        <span>Education, not medical advice. Sources at the end.</span>
+      </div>
+    </div>
+  );
+  // a tool page lists every other free tool, so each tool links to all the others
+  const otherTools = r.tool ? getResources('tools').filter((t) => t.slug !== r.slug) : [];
   return (
     <article className={`res res--${r.family} tone--${r.tone}`}>
       <header className="post-hd">
@@ -72,19 +86,15 @@ export default async function Page({ params }: P) {
           <div className="post-hd__art" aria-hidden="true"><Cat pose={r.cat} width={120} priority /></div>
           <h1 className="h1">{r.title}</h1>
           <p className="lede">{r.excerpt}</p>
-          <div className="byline">
-            <span className="byline__mark" aria-hidden="true"><Logo /></span>
-            <div>
-              <b>The Health Class team</b>
-              <span>Education, not medical advice. Sources at the end.</span>
-            </div>
-          </div>
+          {!r.tool && byline}
         </div>
       </header>
 
       <div className="read">
+        {/* a tool page: the tool comes straight under the H1 and its line, before the byline and the short answer */}
+        {r.tool && <div className="res__tool"><Tool id={r.tool} /></div>}
+        {r.tool && byline}
         <ShortAnswer text={r.answer} />
-        {r.tool && <Tool id={r.tool} />}
         <CompareBlock r={r} />
         <ClassBlock r={r} />
         <ForBlock r={r} />
@@ -94,7 +104,7 @@ export default async function Page({ params }: P) {
         <DoctorNote lines={r.doctor} />
       </div>
 
-      <AppCta title={r.cta.title} line={r.cta.line} />
+      <AppCta title={r.cta.title} line={r.cta.line} from={r.tool ? `tool-${r.slug}` : `${r.family}-${r.slug}`} />
 
       <div className="read">
         <div className="post-foot" style={{ marginTop: 8 }}>
@@ -125,6 +135,20 @@ export default async function Page({ params }: P) {
           )}
         </div>
       </div>
+
+      {otherTools.length > 0 && (
+        <div className="read">
+          <section className="tools-more" aria-labelledby="more-tools">
+            <h2 id="more-tools" className="h3">More free tools</h2>
+            <ul>
+              {otherTools.map((t) => (
+                <li key={t.path}><a href={t.path}><b>{t.title}</b><span>{t.excerpt}</span></a></li>
+              ))}
+            </ul>
+            <p><a className="arrow" href="/resources/tools">All free tools</a></p>
+          </section>
+        </div>
+      )}
 
       <NextSteps items={nextSteps(r, 8)} letters={r.letters} />
       <JsonLd data={graph(...ld(r))} />

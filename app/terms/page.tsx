@@ -40,20 +40,20 @@ export default function Page() {
           </ul>
 
           <h2 id="use">3. Using the app and the website</h2>
-          <p>The app and the website are for people aged 16 and over, for personal use. If you are 16 or 17, read these terms with a parent or guardian; buying a plan follows the rules of your App Store or Google Play account. Keep your phone and its backup secure: your log lives there. Use the forms with your own email, and send questions without other people&rsquo;s private details.</p>
+          <p>The app and the website are for people aged 16 and over, for personal use. If you are 16 or 17, read these terms with a parent or guardian. Buying a plan follows the rules of your App Store or Google Play account. Keep your phone and its backup secure: your log lives there. Use the forms with your own email, and send questions without other people&rsquo;s private details.</p>
 
           <h2 id="plans">4. Plans and payments</h2>
           <ul>
             <li><b>Plans:</b> Monthly ({site.price.monthly} a month) and Yearly ({site.price.annual} a year), both with {site.price.trialDays} free days, in US dollars, or the local price your store shows before you buy. Week 1 of each program is free without a plan.</li>
             <li><b>Free trial:</b> a plan can start with a free trial when the store offers one. Before you start it, the app shows the day you pay. If you buy a plan during a free trial, the unused part of the trial ends.</li>
             <li><b>Payment</b> goes through your Apple ID or Google account at confirmation of purchase.</li>
-            <li><b>Auto-renewal:</b> Weekly and Annual plans renew automatically at the same price for the same period, unless you cancel at least 24 hours before the end of the current period. Your account is charged for the renewal within the 24 hours before the end of the period.</li>
+            <li><b>Auto-renewal:</b> Monthly and Yearly plans renew automatically at the same price for the same period, unless you cancel at least 24 hours before the end of the current period. Your account is charged for the renewal within the 24 hours before the end of the period.</li>
             <li><b>Cancel or manage</b> your plan in your App Store or Google Play account settings (in the app: Settings, then Manage plan). Deleting the app does not cancel a plan.</li>
             <li><b>Refunds</b> follow the policy of Apple or Google.</li>
           </ul>
 
           <h2 id="members">5. Members&rsquo; benefits: the live Q&amp;A</h2>
-          <p>Members with an active paid plan can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change; we announce each date by email. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
+          <p>Members with an active paid plan can join a live Q&amp;A with Dr. Kivlin, once a month in 2027. While their plan is active, they can watch the replay of every live held since their first plan day, including any months between two plans. Dates, length and format may change. We announce each date by email. We may decline or shorten a question that is off-topic, that asks for a personal diagnosis, or that names another person. Recording the session yourself, or sharing its link or replays, needs our written consent.</p>
 
           <h2 id="newsletter">6. The newsletter</h2>
           <p>Class Notes is free. You can unsubscribe at any time with the link at the bottom of each letter. We may change its cadence or format.</p>

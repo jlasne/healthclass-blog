@@ -11,7 +11,7 @@ is being set up.
    Naming: the sender is Dr. Hapee Bladder; the letters name her Dr. Kivlin and sign "Dr. Kivlin". Never Dr. Dana.
    Authenticate the domain (SPF, DKIM, DMARC) in MailCheap's deliverability settings.
 2. Turn on confirmed opt-in if you want it (MailCheap sends the confirmation email itself).
-3. Paste `welcome.md` as the welcome email.
+3. Paste `welcome.md` in Settings, Welcome email: the Subject line, the Preview line, then the body below them. Fill in the legal entity name and the postal address in the footer first (or drop that line if MailCheap adds its own address footer).
 4. Create a **signups-only** API key, then: `npx convex env set MAILCHEAP_API_KEY <key>` (and
    `MAILCHEAP_NEWSLETTER <slug>` if the account has more than one newsletter).
 5. Optional: MailCheap can read `https://www.healthclass.app/feed.xml` for an RSS digest.
@@ -20,8 +20,9 @@ is being set up.
 
 The issues wait in `issues/` (`01-<slug>.md`, `02-...`), in sending order. Vercel calls `/api/cron/newsletter` every
 Wednesday and Sunday at 9:00 UTC (`vercel.json`). It takes the first issue MailCheap has not seen (matched by its `slug`),
-adds the resource pages published since the last issue under "New on Health Class", creates it in MailCheap and
-schedules it for 7:00 AM New York time. Until then it can be canceled in MailCheap, Campaigns, Scheduled.
+creates it in MailCheap and schedules it for 7:00 AM New York time. Until then it can be canceled in MailCheap, Campaigns,
+Scheduled. Nothing is added under the letter (no "New on Health Class" block), so each email keeps 1 action and 2 to 5
+links. Any paragraph about the app opening soon is dropped from the email and from the issue's web page.
 
 - Once: in Vercel, project healthclass-blog, Settings, Environment Variables (Production), add `MAILCHEAP_API_KEY` (a
   **Full access** key from MailCheap, API keys) and `CRON_SECRET` (any long random text), then redeploy.
@@ -31,7 +32,7 @@ schedules it for 7:00 AM New York time. Until then it can be canceled in MailChe
 
 ## Every issue is built for trust
 
-Use `issue-template.md`. The checklist, in short:
+Use `issue-template.md` and the rules in `issues/README.md`, then run `node newsletter/check.mjs`. The checklist, in short:
 
 | Trust signal | How |
 |---|---|
@@ -40,7 +41,7 @@ Use `issue-template.md`. The checklist, in short:
 | A source for every number | A numbered source list at the end, links to the studies |
 | Honest size of the evidence | "1 small study", "11 trials, 3,307 women" |
 | A safety line | "See a doctor if..." when the topic calls for it |
-| One clear ask | One link: read the full letter, or try the exercise. The app comes after the value, once |
+| One clear ask | 1 action, asked near the top and at the end: read the full letter, use the tool, or reply with 1 word. No app line until the app is out |
 | A reader question | Answered by Dr. Kivlin, published without a name, with permission |
 | Easy exit | 1-click unsubscribe, the postal address (required by CAN-SPAM) |
 | Same days, same time | Wednesday and Sunday, 7:00 AM Eastern |
