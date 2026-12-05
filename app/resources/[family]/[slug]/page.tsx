@@ -8,7 +8,7 @@ import { KegelPage } from '@/components/kegel/KegelPage';
 import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
-import { breadcrumbs, danaId, dt, graph, meta, orgId, siteId } from '@/lib/seo';
+import { appId, breadcrumbs, danaId, dt, graph, meta, orgId, siteId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -28,13 +28,16 @@ export async function generateMetadata({ params }: P) {
   return { ...m, keywords: r.keywords, authors: [{ name: 'The Health Class team', url: '/resources' }], creator: 'Health Class', openGraph: { ...m.openGraph, type: 'article', publishedTime: r.date, modifiedTime: r.updated, section: FAMILIES[r.family].name, tags: r.keywords } };
 }
 
+const MEDICAL = ['made-for-you', 'kegel-exercises', 'classes'];
+
 function ld(r: Resource) {
   const url = absoluteUrl(r.path);
   const fam = FAMILIES[r.family];
   const crumbs = breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: fam.name, path: `/resources/${r.family}` }, { name: r.title, path: r.path }]);
   return [
     {
-      '@type': 'WebPage',
+      // health pages are medical web pages for Google; the comparisons and tools stay plain web pages
+      '@type': MEDICAL.includes(r.family) ? 'MedicalWebPage' : 'WebPage',
       '@id': `${url}#page`,
       name: r.title,
       headline: r.seoTitle,
@@ -51,8 +54,8 @@ function ld(r: Resource) {
       isPartOf: { '@id': siteId },
       breadcrumb: crumbs,
       citation: r.sources.map((s) => ({ '@type': 'CreativeWork', name: s.text, url: s.url })),
-      // only once Dr. Kivlin has read the page (PLAN.md, "Medical review")
-      ...(r.reviewed ? { reviewedBy: { '@id': danaId }, lastReviewed: dt(r.reviewed) } : {}),
+      // the byline names Dr. Kivlin (who stands behind the classes) and the app; never reviewedBy: she does not review each page
+      mentions: [{ '@id': danaId }, ...(r.family === 'compare' || r.family === 'classes' ? [{ '@id': appId }] : [])],
     },
     ...(r.faq.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
   ];
@@ -65,7 +68,7 @@ export default async function Page({ params }: P) {
   // a Kegel exercise: its own simple template (components/kegel/), the same metadata and structured data
   if (r.family === 'kegel-exercises') return <><KegelPage r={r} /><JsonLd data={graph(...ld(r))} /></>;
   const fam = FAMILIES[r.family];
-  const byline = <ResourceByline r={r} />;
+  const byline = <ResourceByline />;
   // a tool page lists every other free tool, so each tool links to all the others
   const otherTools = r.tool ? getResources('tools').filter((t) => t.slug !== r.slug) : [];
   return (

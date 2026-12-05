@@ -90,12 +90,9 @@ for (const p of pages) {
     if ((data.wins?.us ?? []).length < 2) fails.push(`${file}: list 2 or more points where Health Class wins`);
     need('pick.them', data.pick?.them); need('pick.us', data.pick?.us);
   }
-  // reviewed: the day Dr. Kivlin read the page, never in the future (PLAN.md, "Medical review")
-  if (data.reviewed !== undefined) {
-    const day = data.reviewed instanceof Date ? data.reviewed.toISOString().slice(0, 10) : String(data.reviewed);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) fails.push(`${file}: reviewed must be a date (YYYY-MM-DD)`);
-    else if (day > new Date().toISOString().slice(0, 10)) fails.push(`${file}: reviewed is in the future`);
-  }
+  // Dr. Kivlin does not review each page (founders, December 5, 2026): no review claim, in the front matter or the text
+  if (data.reviewed !== undefined) fails.push(`${file}: no "reviewed" field: Dr. Kivlin does not review each page`);
+  if (/(reviewed|approved|written) by dr\.? kivlin/i.test(raw)) fails.push(`${file}: never say Dr. Kivlin reviewed, approved or wrote a page`);
   // a class or a week has weeks and a status; an exercise page (kind: exercise) has facts and a <Try> box
   if (fam === 'classes' && data.kind !== 'exercise' && data.kind !== 'tool') { need('weeks'); need('status'); }
   if (fam === 'classes' && data.kind === 'tool') { need('status'); need('facts'); }

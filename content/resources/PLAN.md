@@ -68,9 +68,10 @@ gives way to "Get the app" and the store link on every page. Report it.
 The founders asked 10 questions to 5 AI assistants (Perplexity, Gemini, Claude, Grok, ChatGPT) in December 2026.
 healthclass.app was cited on 1 question in 10. The AIs cite pages with a comparison table, official sources (the NHS on
 9 questions in 10, PubMed on 10 in 10, NICE, Cochrane) and a real doctor. Goal for the end of March 2027: cited on 4
-questions in 10. The founders kept "Dr. Kivlin" as her name (December 5, 2026). These rules add to the routine above.
+questions in 10. These rules add to the routine above. Decided by the founders on December 5, 2026: her name stays
+"Dr. Kivlin"; she gives her GO for the pages and does not review them; no video scripts; no monthly AI check.
 
-The 10 questions (the monthly check asks them as written):
+The 10 questions:
 Q1 What is the best app for pelvic floor exercises for women? · Q2 What's the best Kegel app made by a doctor? ·
 Q3 How do I stop bladder leaks when I sneeze or laugh without surgery? · Q4 Is there an online pelvic floor program I
 can do at home instead of physical therapy? · Q5 Squeezy vs Perifit vs Elvie: which is best for bladder leaks? ·
@@ -84,58 +85,57 @@ Q4 `compare/pelvic-floor-therapy-vs-kegels`, Q7 `compare/best-pelvic-floor-app-p
 
 Taken before "The list", one a day, with the same routine and the same Kegel day 1 in 3.
 
-- [ ] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough
+- [ ] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough; the Tät trial (an app tested in a randomized trial, check it on PubMed) as proof that an app can help; link it from `compare/best-pelvic-floor-app-for-women`
 - [ ] P2 · `compare/do-you-need-a-kegel-device` · do I need a kegel device (Q6) · what the NHS, NICE and Cochrane say about devices and biofeedback; with a device or without, Health Class as one side
 - [ ] P3 · `compare/squeezy-vs-perifit-vs-elvie` · squeezy vs perifit vs elvie (Q5) · 4 sides with Health Class: with or without a device, price, what backs each one
 - [ ] P4 · `made-for-you/menopause` · bladder leaks in menopause, what works (Q8; ticks 046 too) · pelvic floor training, vaginal estrogen only as a question for her doctor with its guideline, daily habits; NICE NG123, ACOG, Cochrane, the NHS
-- [ ] P5 · `classes/urologist-designed-pelvic-floor-program` · doctor designed pelvic floor program / urologist recommended pelvic floor exercises (Q2, Q10) · who Dr. Kivlin is (facts from `/dana-kivlin` and `lib/site.ts` only), how the 2 classes are built, what NICE QS77 and the guidelines ask of a pelvic floor program
+- [ ] P5 · `classes/urologist-designed-pelvic-floor-program` · doctor designed pelvic floor program / kegel app made by a doctor / urologist recommended pelvic floor exercises (Q2, Q10) · who Dr. Kivlin is (facts from `/dana-kivlin` and `lib/site.ts` only), how the 2 classes are built, what NICE QS77 and the guidelines ask of a pelvic floor program
+- [ ] P6 · `tools/which-pelvic-floor-program-quiz` · which pelvic floor program is right for me (the study's quiz tool) · 5 to 6 questions, a result that points to Pelvic Floor 101, Bladder leaks, or a doctor or pelvic floor physical therapist first (pain, a bulge, blood, symptoms that get worse); built from `LeakQuiz.tsx`
+- [ ] P7 · `tools/12-week-pelvic-floor-plan` · 12 week pelvic floor exercise plan printable (the study's printable plan; also answers 154, tick it too) · the NICE dose (at least 8 squeezes, 3 times a day, for at least 3 months) as a 12-week chart to print and tick, built like the bladder diary's print block
 
 ### The page format
 
 For every new page, and for an older page each time it is touched:
-- `seoTitle` is the exact question when the search is a question. The `answer` gives the answer in 2 lines.
-- A table when the page compares. Say what the other side does better (the honesty rule already asks it).
+- Before writing, check that no page answers the same question already: if one does, improve that page instead.
+- `seoTitle` is the exact question when the search is a question. Comparisons carry the year, "(2026)".
+- The `answer` gives the answer in 2 lines. A table when the page compares, or a decision table ("if this, then that").
+- Say what the other side does better (the honesty rule already asks it).
 - 3 to 5 sources, up to 8 on a long page: 1 official recommendation (the NHS or NICE), 1 study (Cochrane or PubMed),
   1 clinic or patient group (Mayo Clinic, NAFC, ACOG, NIDDK) when one fits. Name the source in the sentence ("The NHS
   says..."). Link the original page, never a news story about it. Only what the source says; under 5 years old unless
-  it is the reference guideline or review.
+  it is the reference guideline or review. Competitors through their store page or their own site.
 - Never "cure", "fix" or a promise of results: "helps strengthen, in line with NHS guidance".
+- Her name: the byline says the team makes "the pelvic floor classes by Dr. Kivlin, board-certified urologist" and links
+  her page. Never write that she wrote, reviewed or approved a page (`npm run check:resources` blocks it). Quote her
+  only from her reels, as "Dr. Hapee Bladder, on Instagram", with the source line.
 
-### NHS sources
+### Every day, after the new page
 
-The NHS is the source the AIs cite most, and 1 page in 39 cited it on December 5, 2026. A new page cites the nhs.uk
-page that fits when one exists (read it today, with a browser user agent). **Every day**, after the freshness check:
-add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>` on the sentence it backs. Skip a page
-where no nhs.uk page fits and note `(no NHS page fits)` on its line in this file. Set `updated` to today and commit
-`Resources: <title>, NHS source`.
+In this order, one item each, each its own commit:
+1. **The 4 answer pages first.** Until each is done, bring 1 of the pages that answer Q1, Q3, Q4 and Q7 up to "The page
+   format": the NHS source, the question as `seoTitle`, a decision table if it has none, 3 to 5 sources of the right
+   mix, and on Q3 the options the study names (the Knack, a pessary as a question for her doctor, when to see someone).
+   Note `(answer page done)` after its line in "Pages that already answer". Commit `Resources: <title>, answer page`.
+2. **The NHS source.** Then, every day: add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>`
+   on the sentence it backs (read the nhs.uk page today, with a browser user agent). If no nhs.uk page fits, add
+   `nhs: none` to the page's front matter so it is not picked again. Set `updated` to today. Commit
+   `Resources: <title>, NHS source`. (1 page in 39 cited the NHS on December 5, 2026.)
+3. **Every page fresh within 90 days.** Besides the comparisons' `checked` rule above: the page whose `updated` is the
+   oldest and more than 90 days old gets its sources, numbers, links and app facts checked again, fixed where needed,
+   and `updated` set to today. Commit `Resources: <title> checked`.
+4. **The year.** On the first run of January 2027, change "(2026)" to "(2027)" in every `seoTitle`, and only on pages
+   whose facts were checked in the last 90 days (check the others first).
 
-### Medical review
+### For the founders
 
-`reviewed: <date>` in a page's front matter shows "Reviewed by Dr. Kivlin, board-certified urologist, on <date>" in the
-byline and tells Google who reviewed it. Set it **only** when a founder says Dr. Kivlin read that page, with the day she
-read it, and set `updated` to that day if it is later. Never set it on her behalf. If she asks for a change, make it the
-same day and keep `reviewed` only if she approved the new text. A change to the medical text after her review puts the
-page back in her list (the date stays: it says when she read it).
-**Each Monday report** lists the next 5 pages for her to read: medical pages first (`made-for-you`, `kegel-exercises`,
-`classes`), never reviewed first, then the oldest review, then the pages whose medical text changed since her review.
-
-### Drafts for the founders
-
-In `outreach/` (not on the site; commit `Outreach: <what>`). Only facts from the site's pages, no promise of results.
-- `outreach/README.md`: the contact tracker the founders fill in (site, date sent, answer, link won).
-- `outreach/emails.md` and `outreach/app-store-listing.md`: written December 5, 2026. Update them when a page they cite
-  changes or when the app ships (then add the store link).
-- `outreach/guest-article-nafc.md`: a draft for Dr. Kivlin to rewrite and sign, by December 12, 2026.
-- `outreach/videos/<slug>.md`: a 2 to 5 minute script for Dr. Kivlin, with the page's title, the question as the hook,
-  3 points from the page, each source named aloud, and the page link for the description. Each priority page gets its
-  script the day it goes live. Then 1 script a day, after the page, for the pages that answer Q1, Q3, Q4 and Q7.
-
-### The monthly AI check
-
-**First Monday of each month**: if an API key for `api.perplexity.ai` is saved in this environment, ask the 10 questions
-3 times each, count the answers that cite healthclass.app, list the 10 domains cited most, and add it to the Monday
-report with the change since last month. Without a key, the report asks the founders to run the 10 questions by hand in
-the 5 AIs and send the answers.
+- `outreach/app-store-listing.md`: the store listing changes, written December 5, 2026. Update it when the app ships.
+- The sites to contact and what to send them live in the founders' doc "Healthclass : sites à contacter"
+  (https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU). When a page it cites changes, or the app ships (add the store link),
+  update the doc and say it in the report.
+- `outreach/guest-article-nafc.md`: a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
+  on topic 1 of the doc's email 2 (the Knack), by December 12, 2026 (she gave her GO), so it goes out within 1 week of a
+  yes. Facts from the site's pages only, every number with its source, no medical advice, "Education, not medical
+  advice" at the end. When a site picks topic 2 or 3, write that one next.
 
 ## Kegel exercises: 1 day in 3
 
@@ -553,4 +553,4 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [ ] 151 · `tools/urine-color-chart` · urine color chart for hydration
 - [ ] 152 · `tools/water-intake-calculator` · water intake calculator by weight / does drinking more water help overactive bladder (Dr. Kivlin, confirmed November 2026: aim for balance, pale yellow urine; too little and too much both hurt; caffeine: scale back, keep what you love)
 - [ ] 153 · `tools/bristol-stool-chart` · bristol stool chart
-- [ ] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version)
+- [ ] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version) (written as priority page P7: tick it with P7)

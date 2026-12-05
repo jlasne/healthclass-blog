@@ -25,7 +25,7 @@ export function KegelPage({ r }: { r: Resource }) {
           </div>
           <h1 className="h1">{r.title}</h1>
           <p className="lede">{r.excerpt}</p>
-          <ResourceByline r={r} />
+          <ResourceByline />
         </div>
       </header>
 

@@ -116,7 +116,6 @@ export type Resource = {
   answer: string;          // the short answer, in a box at the top
   date: string;
   updated: string;
-  reviewed?: string;       // the day Dr. Kivlin read the page, confirmed by the founders (PLAN.md, "Medical review")
   tone: Tone;
   cat: Pose;
   keywords: string[];
@@ -191,7 +190,6 @@ function load(): Resource[] {
         answer: String(data.answer ?? ''),
         date: d(data.date),
         updated: [d(data.updated ?? data.date), app ?? ''].sort().pop() as string,
-        reviewed: data.reviewed ? d(data.reviewed) : undefined,
         tone: (data.tone ?? FAMILIES[family].tone) as Tone,
         cat: (data.cat ?? FAMILIES[family].cat) as Pose,
         keywords: (data.keywords ?? []) as string[],
