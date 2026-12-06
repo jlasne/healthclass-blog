@@ -1,5 +1,5 @@
-// The end of every Kegel exercises page before launch: the free letters, with the site's one call to action, "Get the
-// free letters", to /letters (the signup form). Once a store is live (appLive), the pages show AppCta instead. The same card as the letters' (appcard),
+// The end of every Kegel exercises page: the free letters, with the site's one call to action, "Get the free letters",
+// to /letters (the signup form). No app call to action until the app is out. The same card as the letters' (appcard),
 // with the cat in place of the phone. (The site track adds a shared LettersCta in components/AppBand.tsx: once both
 // are on main, this card can become that one.)
 import { Cat, type Pose } from '@/components/Cat';

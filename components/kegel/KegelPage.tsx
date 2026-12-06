@@ -1,11 +1,10 @@
 // A Kegel exercises page (content/resources/kegel-exercises/<slug>.mdx): the resource template, kept simple for an
 // exercise. The header (with the level), the short answer, the exercise at a glance (the cat in the position, the cue loop, the count),
-// the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the call to action:
-// the free letters before launch, the app once a store is live (appLive, lib/site.ts), as on every resource page.
+// the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the free letters.
+// No app call to action: the app is not out yet.
 import { ResourceByline } from '@/components/ResourceByline';
 import { Mdx } from '@/components/Mdx';
-import { AppCta, DoctorNote, ShortAnswer } from '@/components/Resource';
-import { appLive } from '@/lib/site';
+import { DoctorNote, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, LEVELS, type Resource } from '@/lib/resources';
 import { ExerciseFigure } from './ExerciseFigure';
@@ -68,12 +67,8 @@ export function KegelPage({ r }: { r: Resource }) {
         </div>
       </div>
 
-      {/* before launch, the free letters (a page whose figure is a drawn person keeps its cat here); then the app */}
-      {appLive ? (
-        <AppCta title={r.cta.title} line={r.cta.line} from={`${r.family}-${r.slug}`} />
-      ) : (
-        <LettersCard title={r.cta.title} pose={r.figure ? r.cat : undefined} />
-      )}
+      {/* a page whose figure is a drawn person keeps its cat here, by the free letters */}
+      <LettersCard title={r.cta.title} pose={r.figure ? r.cat : undefined} />
     </article>
   );
 }

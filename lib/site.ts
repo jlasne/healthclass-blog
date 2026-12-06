@@ -18,13 +18,12 @@ export const site = {
   locale: 'en_US',
   // support and every reply: one inbox (Resend). Dr. Hapee Bladder's letter is sent from DrDana@healthclass.app (MailCheap).
   email: 'info@healthclass.app',
-  // the app's store pages. Empty until the listing goes live: until then the site's one call to action is
-  // "Get the free letters" (to /letters), and no page shows a store button. App Store: live since December 4, 2026
-  // (version 1.0, found on December 6). Google Play: not live yet.
-  appStoreUrl: 'https://apps.apple.com/us/app/pelvic-health-class-for-women/id6829746935',
+  // the app's store pages. Empty until the listings go live: until then the site's one call to action is
+  // "Get the free letters" (to /letters), and no page shows a store button.
+  appStoreUrl: '',
   playStoreUrl: '',
   // the store IDs, for the iPhone Smart App Banner and the Play deep link (e.g. '6740000000', 'app.healthclass')
-  appStoreId: '6829746935',
+  appStoreId: '',
   playPackage: 'app.healthclass',
   // App Store campaign links: the provider token (pt) from App Store Connect › Analytics › Acquisition › Campaign Link
   // Generator. Empty until the app is live (Apple shows Analytics only then): links still work, Apple just does not count them.

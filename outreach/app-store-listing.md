@@ -1,11 +1,5 @@
 # Store listing: changes proposed
 
-**Status, December 6, 2026.** Live on the App Store (US) since December 4, version 1.0, free to download:
-https://apps.apple.com/us/app/pelvic-health-class-for-women/id6829746935. 0 ratings so far. Google Play: not live yet.
-The live description still names "Dr. Dana Kivlin" once (in YOUR TEACHER) and still says "reported cure". The 4
-changes below still apply: paste them with the next version. The site now shows "Get the app" and the App Store
-button on every page (iPhone), and the home page is back.
-
 The listing text lives in the app repo (`store/LISTING.md`). App Store and Google Play pages appear on 7 questions in 10
 in the founders' study. These 4 changes help the AIs and the stores tie the app to "pelvic floor" and "a doctor".
 Founders decide and paste them in App Store Connect and the Play Console.
