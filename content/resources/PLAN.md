@@ -59,9 +59,11 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 **Mondays**, add the weekly report: pages published, page views per resource page and visits from Google over the
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
-**Every day**, also check whether "Pelvic Health Class: for Women" is live on the App Store and on Google Play. When a
-listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
-gives way to "Get the app" and the store link on every page. Report it.
+**The app launch is the founder's call, never the routine's** (founder, 2026-12-06: "the app is not released"). Never set
+`appStoreUrl`, `appStoreId` or `playStoreUrl` in `lib/site.ts`, never turn off the home redirect to /letters, and never
+add "Get the app", a store badge or "available now" to any page, even when a store listing can be found online. A listing
+that answers is not a release. If you see one, only say it in the founders' report. The switch happens when the founder
+says so in writing, done by hand in the founder's chat.
 
 ## The AEO plan (founders' study, December 5, 2026)
 
