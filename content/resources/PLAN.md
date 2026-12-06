@@ -230,7 +230,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [x] `kegel-exercises/bridge-with-a-kegel` · Bridge with a Kegel · glute bridge with a kegel · Easy (NAFC rates the feet-flat bridges Easy) · on your back, knees bent, feet flat · live
 - [x] `kegel-exercises/belly-breathing` · Belly breathing · pelvic floor breathing exercise · Easy · on your back · live (it covers the 2 NAFC sheets Diaphragmatic Breathing and Diaphragmatic Breathing With Roll)
 - [x] `kegel-exercises/kegels-sitting` · Kegels sitting · kegel exercises sitting (also answers 093) · Easy · sitting tall on a firm chair, feet flat · from the classes: the squeeze and let-go of Kegels lying down, sitting · figure: HumanKegelLying.tsx, redrawn sitting on a chair
-- [ ] `kegel-exercises/kegels-standing` · Kegels standing · kegel exercises standing (also answers 094) · Easy · standing, feet hip-width apart · from the classes · figure: kegels-sitting once drawn, else HumanKegelLying.tsx, redrawn standing on a floor line
+- [x] `kegel-exercises/kegels-standing` · Kegels standing · kegel exercises standing (also answers 094) · Easy · standing, feet hip-width apart · from the classes · figure: kegels-sitting once drawn, else HumanKegelLying.tsx, redrawn standing on a floor line
 - [ ] `kegel-exercises/the-knack` · The Knack · the knack pelvic floor (the squeeze before a cough, a sneeze or a lift) · Easy · sitting or standing · from the classes and the letter `the-knack-squeeze-before-you-sneeze` · figure: kegels-standing once drawn, else HumanKegelLying.tsx
 - [ ] `kegel-exercises/360-breathing` · 360 breathing · 360 breathing pelvic floor (also answers 071) · Easy · on your back, hands on your lower ribs · from the classes · figure: HumanBreathing.tsx
 - [ ] `kegel-exercises/ball-squeeze` · Ball squeeze · pelvic floor exercise with a ball between the knees (also answers 079) · Easy · on your back, knees bent, a soft ball between your knees · from the classes · figure: HumanKegelLying.tsx
@@ -471,7 +471,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 - [x] 092 · `classes/pelvic-floor-exercises-lying-down` · pelvic floor exercises lying down (done in `kegel-exercises/kegels-lying-down`)
 - [x] 093 · `classes/pelvic-floor-exercises-sitting` · can you do pelvic floor exercises sitting down (done in `kegel-exercises/kegels-sitting`)
-- [ ] 094 · `classes/pelvic-floor-exercises-standing` · pelvic floor exercises standing
+- [x] 094 · `classes/pelvic-floor-exercises-standing` · pelvic floor exercises standing (done in `kegel-exercises/kegels-standing`)
 - [ ] 095 · `classes/pelvic-floor-exercises-with-a-ball` · pelvic floor exercises with ball
 - [ ] 096 · `classes/pelvic-floor-routine` · pelvic floor routine for women
 - [ ] 097 · `classes/pelvic-floor-101-week-6` · Pelvic Floor 101 week 6 (title from the app)

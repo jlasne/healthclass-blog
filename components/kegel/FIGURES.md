@@ -12,6 +12,7 @@ is how a session draws the next one alone. `content/resources/PLAN.md` ("Drawing
 | `human-kegel-lying` | `HumanKegelLying.tsx` | On her back, knees bent, arm by her side. The body is still. A small plum curve in her pelvis (the hammock) lifts and flattens on the squeeze, with a rose arrow. |
 | `human-bridge` | `HumanBridge.tsx` | On her back, then a bridge. Whole-body motion by joints: the trunk turns around her upper back, the shin around the ankle, the thigh follows both (2-circle solve for the knee). Plus the hammock, as in lying down. |
 | `human-kegel-sitting` | `HumanKegelSitting.tsx` | Sitting tall on a plain chair, side view, facing right, a hand on her thigh, feet flat on a floor line. The body is still; the head group of lying down turned 90 degrees as a group; hair to her shoulders. The hammock just above the seat lifts on the squeeze, as in lying down. |
+| `human-kegel-standing` | `HumanKegelStanding.tsx` | Standing tall on a floor line, side view, facing right, knees soft. Head, hair, neck and top of sitting, unchanged. Hand on her hip: the sitting upper arm turned 30 degrees around the shoulder, the forearm from the elbow to the hip (round caps on one centre), fingers on the front of the hip, thumb behind. The body is still; the hammock in her pelvis lifts on the squeeze. |
 
 Each is one self-contained file: the drawing, its keyframes built from the page's cue, its reduced-motion still frame
 and its description. There is no shared module on purpose: the 3 drawings are approved as they are. Copy, do not import.
