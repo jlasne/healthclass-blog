@@ -9,7 +9,7 @@
 // redirect. Until a store is live, phones and computers land on /letters (the free letters).
 // Every other path on the bare domain, like healthclass.app/privacy, goes to the same path on www.
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
-import { linkSources, site } from '@/lib/site';
+import { appLive, linkSources, site } from '@/lib/site';
 
 const WWW = new URL(site.url);
 const PH_KEY = process.env.POSTHOG_KEY || 'phc_sKLPxs4D3CsxYSJdGzHY7TwMwcHEQBfcEhyjYiELzYDJ';
@@ -43,8 +43,9 @@ function isRealClick(req: NextRequest) {
 export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const host = (req.headers.get('host') ?? '').toLowerCase().split(':')[0];
   // Until the app is out, the home page is the letters page (founder, 2026-11-30). Temporary redirect, query kept.
+  // Once a store listing is set in lib/site.ts (appLive), the home page shows the app and its store buttons again.
   if (host !== site.magicHost) {
-    if (req.nextUrl.pathname === '/') {
+    if (!appLive && req.nextUrl.pathname === '/') {
       const to = req.nextUrl.clone();
       to.pathname = '/letters';
       return NextResponse.redirect(to, 307);
