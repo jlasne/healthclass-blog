@@ -5,6 +5,12 @@ Google suggests (checked on November 4, 2026), links to the other 3 families, an
 `/letters`) until the app is out. No app call to action on the site before then.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
+**Hands off (founders' rule, December 6, 2026).** Never change the landing page: the home page (`app/page.tsx`), the
+home redirect in `proxy.ts`, the `/letters` page and their tests (`tests/proxy.mjs`). The founders change it in another
+chat. Never switch the site to the app on your own: leave `appStoreUrl`, `appStoreId`, `playStoreUrl` (`lib/site.ts`),
+`appLive` and every "Get the free letters" button as they are. A store listing that shows up does not mean the app is
+out (December 6, 2026: the App Store had a listing, the founders said "the app is not released" and reverted the switch).
+
 ## The 4 families
 
 | Folder | Name on the site | What a page is |
@@ -59,9 +65,10 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 **Mondays**, add the weekly report: pages published, page views per resource page and visits from Google over the
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
-**Every day**, also check whether "Pelvic Health Class: for Women" is live on the App Store and on Google Play. When a
-listing is live, set `appStoreUrl` (and `appStoreId`) or `playStoreUrl` in `lib/site.ts`: the "Get the free letters" button then
-gives way to "Get the app" and the store link on every page. Report it.
+**Every day**, also check whether "Pelvic Health Class: for Women" has a listing on the App Store and on Google Play.
+Report what you see (store, date, version), and nothing more. The founders decide when the app is out and switch the
+site themselves (see "Hands off" at the top). Until they do, the site stays on "Get the free letters", and the
+founders' docs keep saying the app is not out.
 
 ## The AEO plan (founders' study, December 5, 2026)
 
@@ -131,9 +138,9 @@ In this order, one item each, each its own commit:
 
 ### For the founders
 
-- `outreach/app-store-listing.md`: the store listing changes, written December 5, 2026. Update it when the app ships.
+- `outreach/app-store-listing.md`: the store listing changes, written December 5, 2026. Update it when the founders say the app is out.
 - The sites to contact and what to send them live in the founders' doc "Healthclass : sites à contacter"
-  (https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU). When a page it cites changes, or the app ships (add the store link),
+  (https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU). When a page it cites changes, or the founders say the app is out (add the store link then),
   update the doc and say it in the report.
 - `outreach/guest-article-nafc.md`: a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
   on topic 1 of the doc's email 2 (the Knack), by December 12, 2026 (she gave her GO), so it goes out within 1 week of a
