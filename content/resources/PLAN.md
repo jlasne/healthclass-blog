@@ -5,11 +5,9 @@ Google suggests (checked on November 4, 2026), links to the other 3 families, an
 `/letters`) until the app is out. No app call to action on the site before then.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
-**Hands off (founders' rule, December 6, 2026).** Never change the landing page: the home page (`app/page.tsx`), the
-home redirect in `proxy.ts`, the `/letters` page and their tests (`tests/proxy.mjs`). The founders change it in another
-chat. Never switch the site to the app on your own: leave `appStoreUrl`, `appStoreId`, `playStoreUrl` (`lib/site.ts`),
-`appLive` and every "Get the free letters" button as they are. A store listing that shows up does not mean the app is
-out (December 6, 2026: the App Store had a listing, the founders said "the app is not released" and reverted the switch).
+**Hands off the landing page (founder, 2026-12-06).** Never change the home page (`app/page.tsx`), the home redirect in
+`proxy.ts`, the `/letters` page or their tests (`tests/proxy.mjs`). The founders change them in another chat. The app
+switch follows the same rule: see "The app launch is the founder's call" below.
 
 ## The 4 families
 
@@ -65,10 +63,11 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 **Mondays**, add the weekly report: pages published, page views per resource page and visits from Google over the
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
-**Every day**, also check whether "Pelvic Health Class: for Women" has a listing on the App Store and on Google Play.
-Report what you see (store, date, version), and nothing more. The founders decide when the app is out and switch the
-site themselves (see "Hands off" at the top). Until they do, the site stays on "Get the free letters", and the
-founders' docs keep saying the app is not out.
+**The app launch is the founder's call, never the routine's** (founder, 2026-12-06: "the app is not released"). Never set
+`appStoreUrl`, `appStoreId` or `playStoreUrl` in `lib/site.ts`, never turn off the home redirect to /letters, and never
+add "Get the app", a store badge or "available now" to any page, even when a store listing can be found online. A listing
+that answers is not a release. If you see one, only say it in the founders' report. The switch happens when the founder
+says so in writing, done by hand in the founder's chat.
 
 ## The AEO plan (founders' study, December 5, 2026)
 
