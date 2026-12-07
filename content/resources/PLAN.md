@@ -141,7 +141,7 @@ In this order, one item each, each its own commit:
 - The sites to contact and what to send them live in the founders' doc "Healthclass : sites à contacter"
   (https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU). When a page it cites changes, or the founders say the app is out (add the store link then),
   update the doc and say it in the report.
-- `outreach/guest-article-nafc.md`: a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
+- `outreach/guest-article-nafc.md` (written December 7, 2026, waiting for her to read and sign): a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
   on topic 1 of the doc's email 2 (the Knack), by December 12, 2026 (she gave her GO), so it goes out within 1 week of a
   yes. Facts from the site's pages only, every number with its source, no medical advice, "Education, not medical
   advice" at the end. When a site picks topic 2 or 3, write that one next.

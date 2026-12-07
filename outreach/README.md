@@ -6,4 +6,4 @@ the end of March 2027, with other sites citing it. Nothing here is on the site.
 - The sites to contact, what to send them, the emails and each site's status: the founders' doc "Healthclass : sites à
   contacter", https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU. The daily routine keeps it up to date.
 - `app-store-listing.md`: the store listing changes proposed to the founders.
-- `guest-article-nafc.md`: the guest article in Dr. Kivlin's name (written by December 12, 2026).
+- `guest-article-nafc.md`: the guest article in Dr. Kivlin's name, on the Knack (written December 7, 2026, for her to read and sign).
