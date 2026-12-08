@@ -54,8 +54,8 @@ export default async function Page() {
             </div>
             <span className="eyebrow">Live with Dr. Kivlin</span>
             <h1 className="h1 h1--xl">Next live: <em>{over ? soon : date}</em>.</h1>
-            {!over && <p className="lede">{when}. Dr. Kivlin answers your questions live.</p>}
-            {month && <p className="lede">{durMin} minutes. Dr. Kivlin answers your questions live.</p>}
+            {!over && <p className="lede">{when}. Dr. Kivlin answers general questions live. General education, not medical advice.</p>}
+            {month && <p className="lede">{durMin} minutes. Dr. Kivlin answers general questions live. General education, not medical advice.</p>}
             {left > 0 && <p className="next-live">{liveLine(left)}. {livesLeftLine(left)}</p>}
             {!over && <div className="live-hero__count"><Countdown to={startsAt} durationMin={durMin} /></div>}
           </div>
@@ -85,7 +85,7 @@ export default async function Page() {
       <div className="read">
         <div className="hero__cat" aria-hidden="true"><Cat pose="calendar" width={210} priority /></div>
         <h1 className="h1" style={{ fontSize: 'clamp(40px, 5.6vw, 64px)' }}>Live with Dr. <em>Kivlin</em>.</h1>
-        <p className="lede">{left > 0 ? `${liveLine(left)}.` : 'Dr. Kivlin answers your questions live.'}</p>
+        <p className="lede">{left > 0 ? `${liveLine(left)}.` : 'Dr. Kivlin answers general questions live. General education, not medical advice.'}</p>
         {month ? <p className="next-live">Next live: in {month}</p> : next && <p className="next-live">Next live: {fmt(next.startsAt)}</p>}
 
         {portal ? (
