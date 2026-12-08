@@ -14,8 +14,8 @@ import { dana, site } from '@/lib/site';
 import { liveLine, livesLeft, livesLeftLine } from '@/lib/lives';
 
 export const metadata = meta({
-  title: 'Live with Dr. Kivlin: every month of 2027, for members',
-  description: 'A live with Dr. Kivlin, board-certified urologist, every month of 2027. Members get the replay of every live from the day they join.',
+  title: 'Live with Dr. Kivlin: 6 lives, January to June 2027, for members',
+  description: '6 live Q&As with Dr. Kivlin, board-certified urologist, from January to June 2027. Members get the replay of every live from the day they join.',
   path: '/live',
   // hidden (founder, November 30, 2026): reachable by its address, linked nowhere, not in the sitemap, never in search
   noindex: true,

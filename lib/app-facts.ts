@@ -31,7 +31,7 @@ export const appFacts = {
   learning: '1 short lesson a week',
   tracking: 'Daily check-ins, your progress day by day, an urge log, a fiber tracker and an optional monthly grip strength test',
   tools: 'A self-check of your pelvic floor, bladder training, a weekly breath test, a fiber tracker and optional unclench nudges, 3 a day',
-  professional: 'A live Q&A with Dr. Kivlin every month of 2027 for members, with replays, and a chat where Dr. Kivlin and her team reply',
+  professional: '6 live Q&As with Dr. Kivlin for members, January to June 2027, with replays, and a chat where Dr. Kivlin and her team reply',
   device: 'No device: you train with your own muscles',
   feedback: 'No sensor: you follow the cues on screen and answer daily check-ins',
   languages: 'English',
