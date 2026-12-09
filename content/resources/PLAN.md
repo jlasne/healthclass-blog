@@ -85,7 +85,7 @@ Q6 Do I need a Kegel device, or can I strengthen my pelvic floor without one? ·
 for postpartum moms? · Q8 What's the best way to fix urinary incontinence during menopause? · Q9 Are pelvic floor apps
 worth paying for, and how much do they cost? · Q10 Which pelvic floor program is recommended by a urologist?
 Pages that already answer: Q1 `compare/best-pelvic-floor-app-for-women` (answer page done), Q3 `made-for-you/leak-when-you-sneeze` (answer page done),
-Q4 `compare/pelvic-floor-therapy-vs-kegels` (answer page done), Q7 `compare/best-pelvic-floor-app-postpartum`.
+Q4 `compare/pelvic-floor-therapy-vs-kegels` (answer page done), Q7 `compare/best-pelvic-floor-app-postpartum` (answer page done).
 
 ### Priority pages
 
