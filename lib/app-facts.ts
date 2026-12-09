@@ -19,7 +19,7 @@ function priceLine() {
 }
 
 export const appFacts = {
-  checked: '2026-11-18',
+  checked: '2026-12-09',
   maker: 'Dr. Kivlin, board-certified urologist',
   price: priceLine(),
   trial: 'Week 1 is open to everyone',
