@@ -9,6 +9,7 @@ import { HumanBridge } from './HumanBridge';
 import { HumanKegelLying } from './HumanKegelLying';
 import { HumanKegelSitting } from './HumanKegelSitting';
 import { HumanKegelStanding } from './HumanKegelStanding';
+import { HumanKnack } from './HumanKnack';
 import s from './kegel.module.css';
 
 // under a drawn person, one line on what the smile bar is
@@ -18,6 +19,7 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-kegel-lying': 'Your pelvic floor lifts as you squeeze and drops as you let go.',
   'human-kegel-sitting': 'Your pelvic floor lifts off the seat as you squeeze and drops as you let go.',
   'human-kegel-standing': 'Your pelvic floor lifts as you squeeze, against the most weight, and drops as you let go.',
+  'human-knack': 'Your pelvic floor lifts first, stays up through the cough, and drops as you let go.',
 };
 
 // each drawn person, by its front matter `figure`
@@ -27,6 +29,7 @@ export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge>
   'human-kegel-lying': HumanKegelLying,
   'human-kegel-sitting': HumanKegelSitting,
   'human-kegel-standing': HumanKegelStanding,
+  'human-knack': HumanKnack,
 };
 
 export function ExerciseFigure({ r }: { r: Resource }) {
