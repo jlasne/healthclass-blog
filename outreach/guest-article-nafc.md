@@ -4,7 +4,7 @@
 - **Signed:** Dr. Kivlin, board-certified urologist. She gave her GO on December 5, 2026. She reads and signs it before it goes out.
 - **Status:** draft written December 7, 2026. About 750 words. Every number comes from a source already cited on healthclass.app.
 - **Their edits:** the site may cut or retitle it. Ask them to keep the sources and the last line.
-- **Link back:** 1 link, in the bio, to https://www.healthclass.app/dana-kivlin. Add a second only if they offer one: https://www.healthclass.app/resources/made-for-you/leak-when-you-sneeze
+- **Link back:** 1 link, in the bio, to https://www.healthclass.app/dana-kivlin. Add a second only if they offer one: https://www.healthclass.app/resources/kegel-exercises/the-knack (the Knack, step by step, live December 9, 2026), else https://www.healthclass.app/resources/made-for-you/leak-when-you-sneeze
 
 ---
 
