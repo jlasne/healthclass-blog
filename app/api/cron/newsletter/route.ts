@@ -13,7 +13,7 @@ const API = 'https://mailcheap.ai/api/v1';
 const TZ = 'America/New_York';
 const HOUR = '07:00';
 
-type Campaign = { id: string; status: string; archiveSlug: string | null; subject: string; scheduledAt: string | null; sentAt: string | null; createdAt: string | null };
+type Campaign = { id: string; newsletterId?: string; status: string; archiveSlug: string | null; subject: string; scheduledAt: string | null; sentAt: string | null; createdAt: string | null };
 
 const nyDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 const nyHour = (d: Date) => Number(new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', hourCycle: 'h23' }).format(d));
@@ -34,14 +34,20 @@ export async function GET(req: Request) {
   const now = new Date();
   const issues = getIssues();
   const key = process.env.MAILCHEAP_API_KEY;
-  const newsletter = process.env.MAILCHEAP_NEWSLETTER || undefined;
+  // The MailCheap account holds more than one newsletter (Hybrid Man since December 2026). Always work on ours only:
+  // a send of the other newsletter on the same day blocked Class Notes on Dec 6 and Dec 9, 2026.
+  const newsletter = process.env.MAILCHEAP_NEWSLETTER || 'letters';
 
   if (!key) {
     const next = issues[0];
     return Response.json({ status: 'no_key', note: 'Set MAILCHEAP_API_KEY (Full access) in Vercel.', next: next ? compose(next) : null }, { status: dry ? 200 : 503 });
   }
 
-  const list = await mc<{ campaigns: Campaign[] }>(key, `/campaigns?limit=200${newsletter ? `&newsletter=${encodeURIComponent(newsletter)}` : ''}`);
+  const nl = await mc<{ newsletters: { id: string; slug: string }[] }>(key, '/newsletters');
+  const ours = nl.newsletters.find((n) => n.slug === newsletter);
+  if (!ours) return Response.json({ error: 'newsletter_not_found', newsletter }, { status: 500 });
+  const all = await mc<{ campaigns: Campaign[] }>(key, `/campaigns?limit=200&newsletter=${encodeURIComponent(newsletter)}`);
+  const list = { campaigns: all.campaigns.filter((c) => c.newsletterId === ours.id) };
   const seen = new Set(list.campaigns.filter((c) => c.status !== 'canceled').map((c) => c.archiveSlug).filter(Boolean));
   // once a day at most: if an issue is already scheduled or sent for today (New York), do nothing
   const today = nyDate(now);
@@ -53,7 +59,7 @@ export async function GET(req: Request) {
   if (already) return Response.json({ status: 'already_scheduled_today', subject: already.subject });
   if (!next) return Response.json({ status: 'queue_empty', note: 'Add issues to newsletter/issues.' });
 
-  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ ...(newsletter ? { newsletter } : {}), format: 'markdown', publishTo: 'both', ...compose(next) }) });
+  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ newsletter, format: 'markdown', publishTo: 'both', ...compose(next) }) });
   // 7:00 AM New York today; if the cron ran late, 10 minutes from now
   const at = nyHour(now) < 7 ? `${today}T${HOUR}` : new Date(now.getTime() + 10 * 60_000).toISOString();
   await mc(key, `/campaigns/${c.id}/schedule`, { method: 'POST', body: JSON.stringify({ scheduledAt: at, timeZone: TZ }) });
