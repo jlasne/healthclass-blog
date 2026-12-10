@@ -52,8 +52,9 @@ export async function GET(req: Request) {
   // once a day at most: if an issue is already scheduled or sent for today (New York), do nothing
   const today = nyDate(now);
   const already = list.campaigns.find((c) => c.status !== 'canceled' && [c.scheduledAt, c.sentAt].some((t) => t && nyDate(new Date(t)) === today));
-  const next = issues.find((i) => !seen.has(i.slug));
-  const left = issues.filter((i) => !seen.has(i.slug)).length;
+  // an issue marked `skip: true` is never sent (issue 06, skipped by the founder on 2026-12-10 after the missed Sunday)
+  const next = issues.find((i) => !i.skip && !seen.has(i.slug));
+  const left = issues.filter((i) => !i.skip && !seen.has(i.slug)).length;
 
   if (dry) return Response.json({ status: 'dry', today, alreadyToday: already?.subject ?? null, left, next: next ? compose(next) : null });
   if (already) return Response.json({ status: 'already_scheduled_today', subject: already.subject });

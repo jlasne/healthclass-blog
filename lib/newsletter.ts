@@ -36,6 +36,7 @@ export type Issue = {
   cat: Pose;
   tone: 'rosy' | 'plum' | 'blush' | 'sky';
   date: string; // the day it goes out (ISO, New York)
+  skip: boolean; // front matter `skip: true`: never sent by the cron (its page and its slot in the schedule stay)
   minutes: number;
   body: string; // the email: no sources, one link to the page
   web: string; // the page: the same letter, with source marks linking to the list
@@ -84,6 +85,7 @@ export function getIssues(): Issue[] {
         cat: (r.data.cat || 'read') as Pose,
         tone: (r.data.tone || 'rosy') as Issue['tone'],
         date: sendDate(index),
+        skip: r.data.skip === true,
         minutes: Math.max(1, Math.round(readingTime(web).minutes)),
         body: `${main.replace(SIGNOFF, '')}${marks}\n\n${dana.name}`,
         web,

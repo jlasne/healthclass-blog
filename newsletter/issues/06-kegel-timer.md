@@ -2,6 +2,7 @@
 subject: "A free Kegel timer that counts for you"
 preview: "Squeeze while the circle fills. Let go while it empties."
 slug: "kegel-timer"
+skip: true
 topic: "Tools"
 cat: "calendar"
 tone: "blush"
