@@ -89,7 +89,7 @@ export default async function Page({ params }: P) {
 
       <div className="read">
         {/* a tool page: the tool comes straight under the H1 and its line, before the byline and the short answer */}
-        {r.tool && <div className="res__tool"><Tool id={r.tool} /></div>}
+        {r.tool && <div className="res__tool" data-tool={r.tool}><Tool id={r.tool} /></div>}
         {r.tool && byline}
         <ShortAnswer text={r.answer} />
         <CompareBlock r={r} />
