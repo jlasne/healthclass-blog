@@ -94,7 +94,7 @@ Taken before "The list", one a day, with the same routine and the same Kegel day
 - [x] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough; the Tät trial (an app tested in a randomized trial, check it on PubMed) as proof that an app can help; link it from `compare/best-pelvic-floor-app-for-women`
 - [x] P2 · `compare/do-you-need-a-kegel-device` · do I need a kegel device (Q6) · what the NHS, NICE and Cochrane say about devices and biofeedback; with a device or without, Health Class as one side
 - [x] P3 · `compare/squeezy-vs-perifit-vs-elvie` · squeezy vs perifit vs elvie (Q5) · 4 sides with Health Class: with or without a device, price, what backs each one
-- [ ] P4 · `made-for-you/menopause` · bladder leaks in menopause, what works (Q8; ticks 046 too) · pelvic floor training, vaginal estrogen only as a question for her doctor with its guideline, daily habits; NICE NG123, ACOG, Cochrane, the NHS
+- [x] P4 · `made-for-you/menopause` · bladder leaks in menopause, what works (Q8; ticks 046 too) · pelvic floor training, vaginal estrogen only as a question for her doctor with its guideline, daily habits; NICE NG123, ACOG, Cochrane, the NHS
 - [ ] P5 · `classes/urologist-designed-pelvic-floor-program` · doctor designed pelvic floor program / kegel app made by a doctor / urologist recommended pelvic floor exercises (Q2, Q10) · who Dr. Kivlin is (facts from `/dana-kivlin` and `lib/site.ts` only), how the 2 classes are built, what NICE QS77 and the guidelines ask of a pelvic floor program
 - [ ] P6 · `tools/which-pelvic-floor-program-quiz` · which pelvic floor program is right for me (the study's quiz tool) · 5 to 6 questions, a result that points to Pelvic Floor 101, Bladder leaks, or a doctor or pelvic floor physical therapist first (pain, a bulge, blood, symptoms that get worse); built from `LeakQuiz.tsx`
 - [ ] P7 · `tools/12-week-pelvic-floor-plan` · 12 week pelvic floor exercise plan printable (the study's printable plan; also answers 154, tick it too) · the NICE dose (at least 8 squeezes, 3 times a day, for at least 3 months) as a 12-week chart to print and tick, built like the bladder diary's print block
@@ -408,7 +408,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [ ] 043 · `tools/perimenopause-quiz` · perimenopause quiz free no email
 - [ ] 044 · `tools/menopause-symptoms-checklist` · menopause symptoms checklist printable
 - [ ] 045 · `made-for-you/perimenopause` · pelvic floor perimenopause
-- [ ] 046 · `made-for-you/menopause` · pelvic floor menopause (written as priority page P4: tick it with P4)
+- [x] 046 · `made-for-you/menopause` · pelvic floor menopause (written as priority page P4: tick it with P4)
 - [ ] 047 · `made-for-you/women-over-50` · pelvic floor exercises for women over 50
 - [ ] 048 · `classes/menopause` · menopause class (status: soon)
 - [ ] 049 · `compare/emsella-vs-kegels` · emsella vs kegels
