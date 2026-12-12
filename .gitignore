@@ -13,3 +13,4 @@ tests/screens/
 lib/files.generated.json
 .open-next/
 .wrangler/
+.dev.vars

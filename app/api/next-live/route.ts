@@ -4,7 +4,8 @@ import { site } from '@/lib/site';
 // The next live with Dr. Kivlin, for the app's paywall and anyone else: public, no link, no member data.
 // GET https://www.healthclass.app/api/next-live → { scheduled, startsAt, date, when, label, title, month }
 // While only the month is set (site.qa.month), it says the month and no date: { scheduled: true, startsAt: null, month }.
-export const revalidate = 300;
+// answered fresh on each call (Convex), the CDN keeps it 5 minutes (Cache-Control below)
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const month = site.qa.month;

@@ -2,7 +2,8 @@
 import { getArticles } from '@/lib/articles';
 import { absoluteUrl, dana, site } from '@/lib/site';
 
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function GET() {

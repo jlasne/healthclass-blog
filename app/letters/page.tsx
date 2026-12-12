@@ -7,7 +7,8 @@ import { breadcrumbs, graph, meta, orgId, danaId, dt } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 import { sentIssues } from '@/lib/newsletter';
 
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 
 export const metadata = meta({
   title: 'Pelvic floor letters for women: leaks, core, intimacy, after birth',

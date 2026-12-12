@@ -27,8 +27,8 @@ const WINS = [
   { text: 'Feel in control', cat: 'lift' },
 ];
 
-// the tools door counts the tools and the latest letters change: the page refreshes every hour
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 
 // the 3 newest letters (articles and Class Notes issues together) and 3 free tools: every new page gets a link here
 const TOOLS = ['leak-type-quiz', 'kegel-timer', 'fiber-calculator'];

@@ -13,8 +13,10 @@ import { getIssue, getIssues, sentIssues } from '@/lib/newsletter';
 import { dt, danaId, orgId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
-export const dynamicParams = true;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
+// every page exists at build time; an unknown address is a 404, never a page built on the spot
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [...getArticles().map((a) => ({ slug: a.slug })), ...getIssues().map((i) => ({ slug: i.slug }))];
 }

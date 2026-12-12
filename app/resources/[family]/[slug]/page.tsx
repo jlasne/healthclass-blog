@@ -11,8 +11,10 @@ import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@
 import { appId, breadcrumbs, danaId, dt, graph, meta, orgId, siteId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
-export const dynamicParams = true;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
+// every page exists at build time; an unknown address is a 404, never a page built on the spot
+export const dynamicParams = false;
 export function generateStaticParams() {
   return getResources().map((r) => ({ family: r.family, slug: r.slug }));
 }

@@ -1,4 +1,3 @@
-import sitemap from '@/app/sitemap';
 import { absoluteUrl, site } from '@/lib/site';
 
 // IndexNow on autopilot: every day Vercel calls this (vercel.json "crons"). It sends the pages added or changed since
@@ -16,8 +15,15 @@ export async function GET(req: Request) {
 
   const q = new URL(req.url).searchParams;
   const since = nyDate(new Date(Date.now() - 864e5)); // yesterday, New York
-  const entries = sitemap();
-  const day = (e: { lastModified?: string | Date }) => (e.lastModified instanceof Date ? e.lastModified.toISOString() : String(e.lastModified ?? '')).slice(0, 10);
+  // the built sitemap, read over the web like a search engine would: the same list Google gets, and on Cloudflare the
+  // Worker then carries none of the pages' files (scripts/build-files.mjs)
+  const xml = await fetch(absoluteUrl('/sitemap.xml'), { cache: 'no-store', headers: { 'user-agent': 'healthclass-indexnow' } }).then((r) => (r.ok ? r.text() : ''));
+  const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+    url: /<loc>([^<]+)<\/loc>/.exec(m[1])?.[1]?.trim() ?? '',
+    lastModified: /<lastmod>([^<]+)<\/lastmod>/.exec(m[1])?.[1]?.trim() ?? '',
+  })).filter((e) => e.url);
+  if (!entries.length) return Response.json({ error: 'sitemap_unreadable' }, { status: 502 });
+  const day = (e: { lastModified: string }) => e.lastModified.slice(0, 10);
   const changed = q.has('all') ? entries : entries.filter((e) => day(e) >= since);
   const urls = new Set(changed.map((e) => e.url));
   // a new letter or issue also changes the lists that link to it

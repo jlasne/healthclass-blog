@@ -18,7 +18,8 @@
     "files": "node scripts/build-files.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && wrangler dev",
-    "cf:deploy": "opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:ci": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then npx convex deploy --typecheck=disable --cmd 'npx opennextjs-cloudflare build'; else npx opennextjs-cloudflare build; fi"
   },
   "engines": {
     "node": ">=20.9"

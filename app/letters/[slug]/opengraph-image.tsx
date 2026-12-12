@@ -5,6 +5,7 @@ import { getIssue, getIssues } from '@/lib/newsletter';
 export const alt = 'A letter from Dr. Kivlin, board-certified urologist';
 export const size = ogSize;
 export const contentType = 'image/png';
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [...getArticles().map((a) => ({ slug: a.slug })), ...getIssues().map((i) => ({ slug: i.slug }))];
 }

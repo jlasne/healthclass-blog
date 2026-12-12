@@ -1,7 +1,9 @@
-// Cloudflare build settings (OpenNext). The hourly refresh is stored in R2 (free tier: 10 GB).
+// Cloudflare build settings (OpenNext). Every page is built in advance (at each deploy and by the daily rebuild in
+// worker.ts), so the pages are read from the Worker's static files: no R2 bucket, nothing written at run time.
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
-import r2IncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache';
+import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
 
 export default defineCloudflareConfig({
-  incrementalCache: r2IncrementalCache,
+  incrementalCache: staticAssetsIncrementalCache,
+  enableCacheInterception: true,
 });

@@ -5,7 +5,8 @@ import { sentIssues } from '@/lib/newsletter';
 import { FAMILIES, FAMILY_IDS, getResources } from '@/lib/resources';
 import { absoluteUrl, dana, site } from '@/lib/site';
 
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 
 export function GET() {
   const letters = [...getArticles().map((a) => `- [${a.title}](${absoluteUrl(`/letters/${a.slug}`)}): ${a.description}`), ...sentIssues().map((i) => `- [${i.subject}](${absoluteUrl(`/letters/${i.slug}`)}): ${i.preview}`)].join('\n');

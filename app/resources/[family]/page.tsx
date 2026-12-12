@@ -7,7 +7,8 @@ import { FAMILIES, FAMILY_IDS, getResources, isFamily } from '@/lib/resources';
 import { breadcrumbs, graph, meta, orgId } from '@/lib/seo';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 export const dynamicParams = false;
 export function generateStaticParams() {
   return FAMILY_IDS.map((family) => ({ family }));

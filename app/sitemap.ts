@@ -8,7 +8,8 @@ import { FAMILY_IDS, getResources } from '@/lib/resources';
 import { legal } from '@/lib/legal';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
+// built at each deploy and once a day (the daily rebuild, worker.ts): a letter dated today appears that morning
+export const revalidate = false;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getArticles();

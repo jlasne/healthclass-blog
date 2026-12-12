@@ -1,0 +1,72 @@
+// The Cloudflare Worker: the site (OpenNext's handler) plus 3 scheduled jobs (wrangler.jsonc "triggers").
+//   Sunday and Wednesday 9:00 UTC   /api/cron/newsletter  Class Notes (once a day at most, the route checks MailCheap)
+//   every day 12:17 UTC             /api/cron/indexnow    tells Bing and the others which pages changed since yesterday
+//   every day 5:05 UTC              the daily rebuild     every page is built in advance: this rebuild, just after
+//                                                         midnight in New York, publishes the letters dated today
+// The 2 crons run only when CRONS_ON is "1" (a Worker variable set in the Cloudflare dashboard, kept across deploys):
+// on Vercel the same crons run until the switch, and Class Notes must never have 2 senders. The rebuild needs
+// REBUILD_HOOK_URL (a secret: the Worker's Deploy Hook, Settings, Builds, Deploy Hooks).
+// @ts-expect-error: built by `opennextjs-cloudflare build` before wrangler bundles this file
+import { default as handler } from './.open-next/worker.js';
+
+type Env = { CRONS_ON?: string; CRON_SECRET?: string; REBUILD_HOOK_URL?: string; ASSETS: { fetch(r: Request): Promise<Response> } };
+type Ctx = { waitUntil(p: Promise<unknown>): void };
+
+const SITE = 'https://www.healthclass.app';
+const ROUTES: Record<string, string> = {
+  '0 9 * * 0,3': '/api/cron/newsletter',
+  '17 12 * * *': '/api/cron/indexnow',
+};
+const REBUILD = '5 5 * * *';
+
+// Videos: Cloudflare's static files ignore byte ranges, and an iPhone then refuses to play the video. The .mp4 files
+// come here first (wrangler.jsonc "run_worker_first") and are answered by range (206), like Vercel does.
+async function video(req: Request, env: Env): Promise<Response> {
+  const file = await env.ASSETS.fetch(new Request(req.url, { method: 'GET' }));
+  if (!file.ok) return file;
+  const data = new Uint8Array(await file.arrayBuffer()); // read whole: the 3 videos are under 1.2 MB
+  const size = data.byteLength;
+  const headers = new Headers({ 'content-type': 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': file.headers.get('cache-control') ?? 'public, max-age=0, must-revalidate' });
+  const etag = file.headers.get('etag');
+  if (etag) headers.set('etag', etag);
+  const range = /^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range') ?? '').trim());
+  let body = data;
+  let status = 200;
+  if (range && (range[1] || range[2])) {
+    let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+    let end = range[1] && range[2] ? Number(range[2]) : size - 1;
+    start = Math.max(0, start);
+    end = Math.min(end, size - 1);
+    if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}`, 'accept-ranges': 'bytes' } });
+    body = data.subarray(start, end + 1);
+    status = 206;
+    headers.set('content-range', `bytes ${start}-${end}/${size}`);
+  }
+  headers.set('content-length', String(body.byteLength));
+  return new Response(req.method === 'HEAD' ? null : body, { status, headers });
+}
+
+async function run(cron: string, env: Env, ctx: Ctx) {
+  if (cron === REBUILD) {
+    if (!env.REBUILD_HOOK_URL) return console.log('rebuild: no REBUILD_HOOK_URL, skipped');
+    const r = await fetch(env.REBUILD_HOOK_URL, { method: 'POST' });
+    return console.log(`rebuild: ${r.status} ${(await r.text()).slice(0, 300)}`);
+  }
+  const path = ROUTES[cron];
+  if (!path) return console.log(`cron ${cron}: no route`);
+  if (env.CRONS_ON !== '1') return console.log(`cron ${path}: CRONS_ON is not 1, skipped (Vercel still runs it)`);
+  const req = new Request(SITE + path, { headers: { authorization: `Bearer ${env.CRON_SECRET ?? ''}`, 'user-agent': 'healthclass-cron' } });
+  const res: Response = await handler.fetch(req, env, ctx);
+  console.log(`cron ${path}: ${res.status} ${(await res.text()).slice(0, 500)}`);
+}
+
+export default {
+  async fetch(req: Request, env: Env, ctx: Ctx) {
+    const { pathname } = new URL(req.url);
+    if (pathname.endsWith('.mp4') && (req.method === 'GET' || req.method === 'HEAD')) return video(req, env);
+    return handler.fetch(req, env, ctx);
+  },
+  async scheduled(event: { cron: string }, env: Env, ctx: Ctx) {
+    ctx.waitUntil(run(event.cron, env, ctx));
+  },
+};

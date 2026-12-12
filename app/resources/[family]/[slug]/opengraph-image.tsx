@@ -4,6 +4,7 @@ import { FAMILIES, getResource, getResources } from '@/lib/resources';
 export const alt = 'A pelvic floor resource from Health Class';
 export const size = ogSize;
 export const contentType = 'image/png';
+export const dynamicParams = false;
 export function generateStaticParams() {
   return getResources().map((r) => ({ family: r.family, slug: r.slug }));
 }
