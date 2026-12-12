@@ -1,19 +1,17 @@
 import 'server-only';
 // Share images (1200 x 630): paper, the blush glow, a big Playfair Display title, Dr. Kivlin's byline and the cat on its tone.
-import fs from 'node:fs';
-import path from 'node:path';
+import { readBytes, readText } from './files';
 import { ImageResponse } from 'next/og';
 import cats from './cats.json';
 import { dana } from './site';
 
-const root = process.cwd();
-const font = (f: string) => fs.readFileSync(path.join(root, 'lib/og-fonts', f));
+const font = (f: string) => readBytes(`lib/og-fonts/${f}`);
 const TONES = { rosy: '#F9D5DB', plum: '#EADBE2', blush: '#F7C6CE', sky: '#C5DDF1' } as const;
 
 export const ogSize = { width: 1200, height: 630 };
 
 export function ogImage({ eyebrow, title, pose = 'hello', tone = 'rosy', foot }: { eyebrow: string; title: string; pose?: keyof typeof cats.sizes; tone?: keyof typeof TONES; foot?: string }) {
-  const svg = fs.readFileSync(path.join(root, 'public/cats/still', `${pose}.svg`), 'utf8');
+  const svg = readText(`public/cats/still/${pose}.svg`);
   const cat = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
   const logo = `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 27 60 52"><path d="${cats.logo.hc}" fill="#B93D57"/><path d="${cats.logo.bar}" fill="none" stroke="#D9566F" stroke-width="4.6" stroke-linecap="round"/></svg>`).toString('base64')}`;
   const s = cats.sizes[pose];

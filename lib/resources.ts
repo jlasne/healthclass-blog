@@ -3,8 +3,7 @@ import 'server-only';
 // classes, made-for-you, kegel-exercises). Drop a new file in a family folder and it shows up everywhere on the next build: its
 // family page, /resources, the sitemap and llms.txt. A future `date` keeps it hidden until that day (hourly re-render).
 // Every page is written by the Health Class team, teaches and never diagnoses; the template adds the doctor note.
-import fs from 'node:fs';
-import path from 'node:path';
+import { exists, list as listDir, readText } from './files';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
 import type { Pose } from '@/components/Cat';
@@ -157,7 +156,7 @@ export type Resource = {
   words: number;
 };
 
-const DIR = path.join(process.cwd(), 'content/resources');
+const DIR = 'content/resources';
 let cache: Resource[] | null = null;
 
 const d = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''));
@@ -168,10 +167,10 @@ function load(): Resource[] {
   if (cache && process.env.NODE_ENV === 'production') return cache;
   const list: Resource[] = [];
   for (const family of FAMILY_IDS) {
-    const dir = path.join(DIR, family);
-    if (!fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mdx'))) {
-      const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    const dir = `${DIR}/${family}`;
+    if (!exists(dir)) continue;
+    for (const f of listDir(dir).filter((x) => x.endsWith('.mdx'))) {
+      const raw = readText(`${dir}/${f}`);
       const parsed = matter(raw);
       const data = fill(parsed.data) as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
       const content = fillFacts(parsed.content);

@@ -77,8 +77,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* page views for the weekly report: no cookies, no IP kept (Vercel Web Analytics, see /privacy#website).
             Only on Vercel, where its script exists; a local build stays free of the console error. */}
         {process.env.VERCEL ? <Analytics /> : null}
-        {/* PostHog on the main pages only, no cookies (components/PostHogTracker.tsx, /privacy#website) */}
-        {process.env.VERCEL ? <PostHogTracker /> : null}
+        {/* PostHog on the main pages only, no cookies (components/PostHogTracker.tsx, /privacy#website).
+            Only on the live site (a Vercel or Cloudflare build, next.config.ts HC_LIVE); a local build counts nothing. */}
+        {process.env.HC_LIVE ? <PostHogTracker /> : null}
         <JsonLd data={graph(organization, website, person)} />
       </body>
     </html>

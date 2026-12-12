@@ -4,17 +4,21 @@
   "private": true,
   "description": "www.healthclass.app: the blog, newsletter and monthly Q&A of Pelvic Health Class: for Women, with Dr. Kivlin, board-certified urologist.",
   "scripts": {
-    "dev": "next dev",
-    "build": "node scripts/build-cats.mjs && next build",
+    "dev": "node scripts/build-files.mjs && next dev",
+    "build": "node scripts/build-cats.mjs && node scripts/build-files.mjs && next build",
     "start": "next start",
     "cats": "node scripts/build-cats.mjs",
     "check": "node scripts/check-release.mjs",
     "convex:dev": "convex dev",
     "convex:deploy": "convex deploy",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/build-files.mjs && tsc --noEmit",
     "check:resources": "node scripts/check-resources.mjs",
     "brand:check": "node scripts/check-brand.mjs",
-    "brand:sync": "node scripts/sync-brand.mjs ../healthclass/brand"
+    "brand:sync": "node scripts/sync-brand.mjs ../healthclass/brand",
+    "files": "node scripts/build-files.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && wrangler dev",
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "engines": {
     "node": ">=20.9"
@@ -37,11 +41,13 @@
     "@fontsource/caveat": "^5.3.0",
     "@fontsource/fraunces": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "@types/node": "^26.6.6",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "sharp": "^0.35.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
   }
 }

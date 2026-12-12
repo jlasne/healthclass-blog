@@ -1,8 +1,7 @@
 import 'server-only';
 // The letters: one .mdx file per article in content/articles. Drop a new file in that folder and it shows up
 // everywhere on the next build: the archive, the home page, the RSS feed, llms.txt and the sitemap.
-import fs from 'node:fs';
-import path from 'node:path';
+import { exists, list as listDir, readText } from './files';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
 import type { Pose } from '@/components/Cat';
@@ -29,14 +28,14 @@ export type Article = {
   words: number;
 };
 
-const DIR = path.join(process.cwd(), 'content/articles');
+const DIR = 'content/articles';
 let cache: Article[] | null = null;
 
 function load(): Article[] {
   if (cache && process.env.NODE_ENV === 'production') return cache;
-  const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.mdx')) : [];
+  const files = exists(DIR) ? listDir(DIR).filter((f) => f.endsWith('.mdx')) : [];
   const list = files.map((f) => {
-    const raw = fs.readFileSync(path.join(DIR, f), 'utf8');
+    const raw = readText(`${DIR}/${f}`);
     const { data, content } = matter(raw);
     const rt = readingTime(content.replace(/<[^>]+>/g, ' '));
     const d = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''));

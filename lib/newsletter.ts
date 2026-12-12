@@ -3,14 +3,13 @@
 // An issue goes out once: MailCheap keeps its slug, so the next run takes the next file in name order.
 // The email carries no source list: it links to the issue's page on the site (/letters/<slug>), where the sources are.
 // Every sent issue also lives in the /letters archive, on its own page, in the order it went out.
-import fs from 'node:fs';
-import path from 'node:path';
+import { exists, list as listDir, readText } from './files';
 import matter from 'gray-matter';
 import readingTime from 'reading-time';
 import type { Pose } from '@/components/Cat';
 import { absoluteUrl, dana } from './site';
 
-const DIR = path.join(process.cwd(), 'newsletter', 'issues');
+const DIR = 'newsletter/issues';
 // the sign-off line at the end of an issue: "Dr. Kivlin" (older files: "Dana"). The page shows its own sign-off
 // block, so the web body drops it; the email body ends with "Dr. Kivlin".
 const SIGNOFF = /\n+(?:Dr\. Kivlin|Dana)\s*$/;
@@ -56,12 +55,11 @@ function parseSources(block: string): IssueSource[] {
 let cache: Issue[] | null = null;
 export function getIssues(): Issue[] {
   if (cache && process.env.NODE_ENV === 'production') return cache;
-  if (!fs.existsSync(DIR)) return [];
-  const list = fs
-    .readdirSync(DIR)
+  if (!exists(DIR)) return [];
+  const issues = listDir(DIR)
     .filter((f) => /^\d+-.+\.md$/.test(f))
     .sort()
-    .map((file) => ({ file, ...matter(fs.readFileSync(path.join(DIR, file), 'utf8')) }))
+    .map((file) => ({ file, ...matter(readText(`${DIR}/${file}`)) }))
     .filter((r) => r.data.subject && r.content.trim())
     .map((r, index): Issue => {
       const slug = String(r.data.slug || r.file.replace(/^\d+-/, '').replace(/\.md$/, ''));
@@ -92,8 +90,8 @@ export function getIssues(): Issue[] {
         sources,
       };
     });
-  cache = list;
-  return list;
+  cache = issues;
+  return issues;
 }
 
 export const getIssue = (slug: string) => getIssues().find((i) => i.slug === slug) ?? null;

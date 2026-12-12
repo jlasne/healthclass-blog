@@ -11,6 +11,8 @@ const security = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // set at build time: '1' on the live site's builds (Vercel, or Cloudflare Workers Builds), empty on a computer
+  env: { HC_LIVE: process.env.VERCEL || process.env.WORKERS_CI ? '1' : '' },
   reactStrictMode: true,
   images: { formats: ['image/avif', 'image/webp'] },
   // the letters are read from content/ at request time too (hourly re-render, scheduled letters)

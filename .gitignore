@@ -10,3 +10,6 @@ next-env.d.ts
 .convex/
 tests/screens/
 .DS_Store
+lib/files.generated.json
+.open-next/
+.wrangler/
