@@ -1,11 +1,11 @@
 // The Cloudflare Worker: the site (OpenNext's handler) plus 3 scheduled jobs (wrangler.jsonc "triggers").
 //   Sunday and Wednesday 9:00 UTC   /api/cron/newsletter  Class Notes (once a day at most, the route checks MailCheap)
 //   every day 12:17 UTC             /api/cron/indexnow    tells Bing and the others which pages changed since yesterday
-//   every day 5:05 UTC              the daily rebuild     every page is built in advance: this rebuild, just after
+//   every day 5:05 UTC              /api/cron/rebuild     every page is built in advance: this rebuild, just after
 //                                                         midnight in New York, publishes the letters dated today
 // The 2 crons run only when CRONS_ON is "1" (a Worker variable set in the Cloudflare dashboard, kept across deploys):
 // on Vercel the same crons run until the switch, and Class Notes must never have 2 senders. The rebuild needs
-// REBUILD_HOOK_URL (a secret: the Worker's Deploy Hook, Settings, Builds, Deploy Hooks).
+// REBUILD_HOOK_URL (a secret: the Worker's Deploy Hook, Settings, Builds, Deploy Hooks), read by /api/cron/rebuild.
 // @ts-expect-error: built by `opennextjs-cloudflare build` before wrangler bundles this file
 import { default as handler } from './.open-next/worker.js';
 
@@ -47,14 +47,10 @@ async function video(req: Request, env: Env): Promise<Response> {
 }
 
 async function run(cron: string, env: Env, ctx: Ctx) {
-  if (cron === REBUILD) {
-    if (!env.REBUILD_HOOK_URL) return console.log('rebuild: no REBUILD_HOOK_URL, skipped');
-    const r = await fetch(env.REBUILD_HOOK_URL, { method: 'POST' });
-    return console.log(`rebuild: ${r.status} ${(await r.text()).slice(0, 300)}`);
-  }
-  const path = ROUTES[cron];
+  const path = cron === REBUILD ? '/api/cron/rebuild' : ROUTES[cron];
   if (!path) return console.log(`cron ${cron}: no route`);
-  if (env.CRONS_ON !== '1') return console.log(`cron ${path}: CRONS_ON is not 1, skipped (Vercel still runs it)`);
+  // the rebuild only rebuilds this Worker: it runs from the first deploy, while the 2 crons wait for the switch
+  if (cron !== REBUILD && env.CRONS_ON !== '1') return console.log(`cron ${path}: CRONS_ON is not 1, skipped (Vercel still runs it)`);
   const req = new Request(SITE + path, { headers: { authorization: `Bearer ${env.CRON_SECRET ?? ''}`, 'user-agent': 'healthclass-cron' } });
   const res: Response = await handler.fetch(req, env, ctx);
   console.log(`cron ${path}: ${res.status} ${(await res.text()).slice(0, 500)}`);
