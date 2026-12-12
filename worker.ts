@@ -14,7 +14,7 @@ type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 const SITE = 'https://www.healthclass.app';
 const ROUTES: Record<string, string> = {
-  '0 9 * * 0,3': '/api/cron/newsletter',
+  '0 9 * * SUN,WED': '/api/cron/newsletter', // Cloudflare numbers days 1 to 7 (Sunday is 1): names avoid the mix-up with Vercel's 0,3
   '17 12 * * *': '/api/cron/indexnow',
 };
 const REBUILD = '5 5 * * *';

@@ -13,6 +13,6 @@
   "preview_urls": false,
   // CRONS_ON and the secrets are set in the dashboard: deploys keep them
   "keep_vars": true,
-  "triggers": { "crons": ["0 9 * * 0,3", "17 12 * * *", "5 5 * * *"] },
+  "triggers": { "crons": ["0 9 * * SUN,WED", "17 12 * * *", "5 5 * * *"] },
   "observability": { "enabled": true }
 }
