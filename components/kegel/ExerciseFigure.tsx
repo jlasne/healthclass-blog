@@ -5,6 +5,7 @@ import { Cat } from '@/components/Cat';
 import { LEVELS, type Resource } from '@/lib/resources';
 import { CueLoop } from './CueLoop';
 import { HumanBreathing } from './HumanBreathing';
+import { HumanBreathing360 } from './HumanBreathing360';
 import { HumanBridge } from './HumanBridge';
 import { HumanKegelLying } from './HumanKegelLying';
 import { HumanKegelSitting } from './HumanKegelSitting';
@@ -15,6 +16,7 @@ import s from './kegel.module.css';
 // under a drawn person, one line on what the smile bar is
 const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
+  'human-breathing-360': 'Your pelvic floor drops a little as your ribs widen.',
   'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
   'human-kegel-lying': 'Your pelvic floor lifts as you squeeze and drops as you let go.',
   'human-kegel-sitting': 'Your pelvic floor lifts off the seat as you squeeze and drops as you let go.',
@@ -25,6 +27,7 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
 // each drawn person, by its front matter `figure`
 export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge> = {
   'human-breathing': HumanBreathing,
+  'human-breathing-360': HumanBreathing360,
   'human-bridge': HumanBridge,
   'human-kegel-lying': HumanKegelLying,
   'human-kegel-sitting': HumanKegelSitting,

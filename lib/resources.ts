@@ -149,7 +149,7 @@ export type Resource = {
   position?: string;       // the position, in a few words ("Lying on your back, knees bent")
   line?: string;           // one line for the hub's list
   cue?: CuePhase[];        // one rep of the exercise, looped by the cue animation
-  figure?: 'human-breathing' | 'human-kegel-lying' | 'human-bridge' | 'human-kegel-sitting' | 'human-kegel-standing' | 'human-knack'; // a drawn person in place of the cat in the figure (components/kegel/, see components/kegel/FIGURES.md)
+  figure?: 'human-breathing' | 'human-breathing-360' | 'human-kegel-lying' | 'human-bridge' | 'human-kegel-sitting' | 'human-kegel-standing' | 'human-knack'; // a drawn person in place of the cat in the figure (components/kegel/, see components/kegel/FIGURES.md)
   counts?: { label: string; value: string }[];
   appChecked?: string;     // set when the page shows app facts ({app.*}): the day those facts were checked
   body: string;

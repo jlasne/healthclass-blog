@@ -238,7 +238,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [x] `kegel-exercises/kegels-sitting` · Kegels sitting · kegel exercises sitting (also answers 093) · Easy · sitting tall on a firm chair, feet flat · from the classes: the squeeze and let-go of Kegels lying down, sitting · figure: HumanKegelLying.tsx, redrawn sitting on a chair
 - [x] `kegel-exercises/kegels-standing` · Kegels standing · kegel exercises standing (also answers 094) · Easy · standing, feet hip-width apart · from the classes · figure: kegels-sitting once drawn, else HumanKegelLying.tsx, redrawn standing on a floor line
 - [x] `kegel-exercises/the-knack` · The Knack · the knack pelvic floor (the squeeze before a cough, a sneeze or a lift) · Easy · sitting or standing · from the classes and the letter `the-knack-squeeze-before-you-sneeze` · figure: kegels-standing once drawn, else HumanKegelLying.tsx
-- [ ] `kegel-exercises/360-breathing` · 360 breathing · 360 breathing pelvic floor (also answers 071) · Easy · on your back, hands on your lower ribs · from the classes · figure: HumanBreathing.tsx
+- [x] `kegel-exercises/360-breathing` · 360 breathing · 360 breathing pelvic floor (also answers 071) · Easy · on your back, hands on your lower ribs · from the classes · figure: HumanBreathing.tsx
 - [ ] `kegel-exercises/ball-squeeze` · Ball squeeze · pelvic floor exercise with a ball between the knees (also answers 079) · Easy · on your back, knees bent, a soft ball between your knees · from the classes · figure: HumanKegelLying.tsx
 - [ ] `kegel-exercises/posterior-pelvic-tilt` · Pelvic tilt · posterior pelvic tilt exercise · Easy · on your back, knees bent, feet flat · flatten your low back into the floor as you draw your deep belly muscles in; hold 5 s, breathing normally; let go; 10 reps, 2 sets a day (NAFC sheet: Posterior Pelvic Tilt) · figure: HumanKegelLying.tsx, the pelvis rocks a little around the hip
 - [ ] `kegel-exercises/transverse-abdominis-march` · Transverse abdominis march · transverse abdominis exercises (also answers 073) · Easy · on your back, knees bent, feet flat · tighten your lower belly and lift 1 foot about 2.5 cm (1 inch), hold 2 s, set it down, then the other foot; harder: lift it a few inches with a 1 s hold; the trunk stays still; 10 reps, 1 set a day (NAFC sheets: Transverse Abdominus, Brace Supine Marching) · figure: HumanBridge.tsx, the thigh turns around the hip
@@ -445,7 +445,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 ### Breath and core
 
-- [ ] 071 · `classes/360-breathing` · 360 breathing pelvic floor
+- [x] 071 · `classes/360-breathing` · 360 breathing pelvic floor (done in `kegel-exercises/360-breathing`)
 - [x] 072 · `classes/belly-breathing` · diaphragmatic breathing pelvic floor (done in `kegel-exercises/belly-breathing`)
 - [ ] 073 · `classes/transverse-abdominis` · transverse abdominis exercises
 - [ ] 074 · `classes/pelvic-floor-101-week-3` · Pelvic Floor 101 week 3 (title from the app)
