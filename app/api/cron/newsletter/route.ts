@@ -12,6 +12,9 @@ export const dynamic = 'force-dynamic';
 const API = 'https://mailcheap.ai/api/v1';
 const TZ = 'America/New_York';
 const HOUR = '07:00';
+// Paused by the founder on 2026-12-13 ("arrête l'automation de la newsletter"): the cron creates and schedules
+// nothing while PAUSED is true. The dry preview still works. Set it back to false only when the founder says so.
+const PAUSED = true;
 
 type Campaign = { id: string; newsletterId?: string; status: string; archiveSlug: string | null; subject: string; scheduledAt: string | null; sentAt: string | null; createdAt: string | null };
 
@@ -31,6 +34,7 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url);
   const dry = url.searchParams.has('dry');
+  if (PAUSED && !dry) return Response.json({ status: 'paused', note: 'Class Notes autopilot paused by the founder on 2026-12-13.' });
   const now = new Date();
   const issues = getIssues();
   const key = process.env.MAILCHEAP_API_KEY;
