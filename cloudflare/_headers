@@ -1,0 +1,17 @@
+# Headers for the static files on Cloudflare (copied into .open-next/assets by `npm run cf:build`).
+# Pages and routes get theirs from next.config.ts through the Worker; these rules cover only files served as they are.
+# Same values as next.config.ts headers(), so a file answers the same on Cloudflare as on Vercel.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# the cats never change under the same name
+/cats/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Next.js build files carry a hash in their name: a new build gives new names
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

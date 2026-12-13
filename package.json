@@ -16,10 +16,10 @@
     "brand:check": "node scripts/check-brand.mjs",
     "brand:sync": "node scripts/sync-brand.mjs ../healthclass/brand",
     "files": "node scripts/build-files.mjs",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && wrangler dev",
+    "cf:build": "opennextjs-cloudflare build && cp cloudflare/_headers .open-next/assets/_headers",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare populateCache local && wrangler dev",
     "cf:deploy": "opennextjs-cloudflare deploy",
-    "cf:ci": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then npx convex deploy --typecheck=disable --cmd 'npx opennextjs-cloudflare build'; else npx opennextjs-cloudflare build; fi"
+    "cf:ci": "if [ -n \"$CONVEX_DEPLOY_KEY\" ]; then npx convex deploy --typecheck=disable --cmd 'npm run cf:build'; else npm run cf:build; fi"
   },
   "engines": {
     "node": ">=20.9"

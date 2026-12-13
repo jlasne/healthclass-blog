@@ -46,6 +46,16 @@ async function video(req: Request, env: Env): Promise<Response> {
   return new Response(req.method === 'HEAD' ? null : body, { status, headers });
 }
 
+// Pages built in advance come back with "s-maxage=31536000" (a year in shared caches). The daily rebuild changes them,
+// so they answer like on Vercel: browsers and caches check again on each visit.
+function pageCache(res: Response): Response {
+  const cc = res.headers.get('cache-control') ?? '';
+  if (!/s-maxage/i.test(cc)) return res;
+  const out = new Response(res.body, res);
+  out.headers.set('cache-control', 'public, max-age=0, must-revalidate');
+  return out;
+}
+
 async function run(cron: string, env: Env, ctx: Ctx) {
   const path = cron === REBUILD ? '/api/cron/rebuild' : ROUTES[cron];
   if (!path) return console.log(`cron ${cron}: no route`);
@@ -60,7 +70,7 @@ export default {
   async fetch(req: Request, env: Env, ctx: Ctx) {
     const { pathname } = new URL(req.url);
     if (pathname.endsWith('.mp4') && (req.method === 'GET' || req.method === 'HEAD')) return video(req, env);
-    return handler.fetch(req, env, ctx);
+    return pageCache(await handler.fetch(req, env, ctx));
   },
   async scheduled(event: { cron: string }, env: Env, ctx: Ctx) {
     ctx.waitUntil(run(event.cron, env, ctx));
