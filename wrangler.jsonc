@@ -8,11 +8,17 @@
   // the videos go through worker.ts first, to answer by byte range (iPhones need it)
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "run_worker_first": ["/*.mp4"], "html_handling": "none", "not_found_handling": "none" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "healthclass-blog" }],
-  // the routes www.healthclass.app/* and healthclass.app/* are added at the switch, once the zone is on Cloudflare
+  // live since 2026-12-13: www and the bare domain (its short links) are served here
+  "routes": [
+    { "pattern": "www.healthclass.app/*", "zone_name": "healthclass.app" },
+    { "pattern": "healthclass.app/*", "zone_name": "healthclass.app" }
+  ],
   "workers_dev": false,
   "preview_urls": false,
-  // CRONS_ON and the secrets are set in the dashboard: deploys keep them
+  // the secrets (CRON_SECRET, REBUILD_HOOK_URL, MAILCHEAP_API_KEY) are set in the dashboard: deploys keep them
   "keep_vars": true,
+  // the newsletter and IndexNow jobs run here since 2026-12-13 (they left vercel.json the same day)
+  "vars": { "CRONS_ON": "1" },
   "triggers": { "crons": ["0 9 * * SUN,WED", "17 12 * * *", "5 5 * * *"] },
   "observability": { "enabled": true }
 }
