@@ -77,7 +77,6 @@ export function DanaBio() {
               <b>{site.newsletter.name}</b>
               <ul className="recs__wins">
                 <li>{site.newsletter.cadence}</li>
-                <li>1 idea, 1 exercise, 1 question</li>
                 <li>From me, a urologist</li>
               </ul>
               <a className="btn recs__cta" href={lettersCta.href}>{lettersCta.label}</a>

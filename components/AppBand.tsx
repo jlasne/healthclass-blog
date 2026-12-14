@@ -16,11 +16,6 @@ export function LettersCta({ id, title, pose = 'write', from }: { id: string; ti
             <span className="eyebrow">Class Notes</span>
             <h2 id={id} className="h2">{title}</h2>
             <p className="appcard__line">Free letters from {dana.name}, every Wednesday and Sunday.</p>
-            <ul className="appcard__facts" aria-label="What each letter gives you">
-              <li>1 idea</li>
-              <li>1 exercise</li>
-              <li>1 reader question</li>
-            </ul>
             <a className="btn" href={href}>{lettersCta.label}</a>
           </div>
           <div className="appcard__cat" aria-hidden="true"><Cat pose={pose} width={230} /></div>

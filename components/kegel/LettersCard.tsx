@@ -15,11 +15,6 @@ export function LettersCard({ title, pose = 'write' }: { title: string; pose?: P
             <span className="eyebrow">Class Notes</span>
             <h2 id="letters-cta" className="h2"><Em text={title} /></h2>
             <p className="appcard__line">Free letters from Dr. Hapee Bladder, every Wednesday and Sunday.</p>
-            <ul className="appcard__facts" aria-label="What each letter gives you">
-              <li>1 idea</li>
-              <li>1 exercise</li>
-              <li>1 reader question</li>
-            </ul>
             <a className="btn" href="/letters">Get the free letters</a>
           </div>
           <div className={s.ctaCat} aria-hidden="true"><Cat pose={pose} width={230} /></div>
