@@ -19,6 +19,6 @@
   "keep_vars": true,
   // the newsletter and IndexNow jobs run here since 2026-12-13 (they left vercel.json the same day)
   "vars": { "CRONS_ON": "1" },
-  "triggers": { "crons": ["0 9 * * SUN,WED", "17 12 * * *", "5 5 * * *"] },
+  "triggers": { "crons": ["0 9 * * SUN,WED", "17 12 * * *", "5 5 * * *", "23 * * * *"] },
   "observability": { "enabled": true }
 }

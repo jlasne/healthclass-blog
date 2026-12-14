@@ -1,4 +1,5 @@
 import { compose, getIssues } from '@/lib/newsletter';
+import { READERS_SEGMENT } from '@/lib/newsletter-status';
 
 // Class Notes on autopilot: Vercel calls this every Wednesday and Sunday early morning (vercel.json "crons"). It takes
 // the next issue of newsletter/issues that MailCheap has not seen yet, creates it there and schedules it for 12:00 PM
@@ -64,7 +65,11 @@ export async function GET(req: Request) {
   if (already) return Response.json({ status: 'already_scheduled_today', subject: already.subject });
   if (!next) return Response.json({ status: 'queue_empty', note: 'Add issues to newsletter/issues.' });
 
-  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ newsletter, format: 'markdown', publishTo: 'both', ...compose(next) }) });
+  // Issues go only to subscribers tagged "newsletter" (lib/newsletter-status.ts): never to the whole list.
+  const segs = await mc<{ segments: { id: string; name: string }[] }>(key, `/segments?newsletter=${encodeURIComponent(newsletter)}`);
+  const readers = segs.segments.find((s) => s.name === READERS_SEGMENT);
+  if (!readers) return Response.json({ error: 'readers_segment_missing', note: `Create the segment "${READERS_SEGMENT}" (tag has newsletter) in MailCheap.` }, { status: 500 });
+  const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ newsletter, format: 'markdown', publishTo: 'both', segment: readers.id, ...compose(next) }) });
   // 12:00 PM New York today; if the cron ran late, 10 minutes from now
   const at = nyHour(now) < 12 ? `${today}T${HOUR}` : new Date(now.getTime() + 10 * 60_000).toISOString();
   await mc(key, `/campaigns/${c.id}/schedule`, { method: 'POST', body: JSON.stringify({ scheduledAt: at, timeZone: TZ }) });

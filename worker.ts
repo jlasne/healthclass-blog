@@ -1,5 +1,6 @@
-// The Cloudflare Worker: the site (OpenNext's handler) plus 3 scheduled jobs (wrangler.jsonc "triggers").
+// The Cloudflare Worker: the site (OpenNext's handler) plus 4 scheduled jobs (wrangler.jsonc "triggers").
 //   Sunday and Wednesday 9:00 UTC   /api/cron/newsletter  Class Notes (once a day at most, the route checks MailCheap)
+//   every hour at :23               /api/cron/newsletter-tags  1 status tag per subscriber, both newsletters
 //   every day 12:17 UTC             /api/cron/indexnow    tells Bing and the others which pages changed since yesterday
 //   every day 5:05 UTC              /api/cron/rebuild     every page is built in advance: this rebuild, just after
 //                                                         midnight in New York, publishes the letters dated today
@@ -16,6 +17,7 @@ const SITE = 'https://www.healthclass.app';
 const ROUTES: Record<string, string> = {
   '0 9 * * SUN,WED': '/api/cron/newsletter', // Cloudflare numbers days 1 to 7 (Sunday is 1): names avoid the mix-up with Vercel's 0,3
   '17 12 * * *': '/api/cron/indexnow',
+  '23 * * * *': '/api/cron/newsletter-tags', // subscriber statuses of both newsletters (lib/newsletter-status.ts)
 };
 const REBUILD = '5 5 * * *';
 
