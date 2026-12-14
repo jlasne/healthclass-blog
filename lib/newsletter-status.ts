@@ -91,7 +91,8 @@ export async function run(key: string, newsletter: string, opts: { apply: boolea
   const segs = (await get<{ segments: { id: string; name: string }[] }>(`/segments?newsletter=${nl}`)).segments;
   const promo = segs.find((s) => s.name === EMAIL_LIST_SEGMENT)?.id;
   const sent = (await get<{ campaigns: Campaign[] }>(`/campaigns?newsletter=${nl}&status=sent&limit=20`)).campaigns
-    .filter((c) => c.sentAt && (!promo || c.segmentId !== promo))
+    // an issue counts once it is 2 days old: readers get 2 days to open the 4th issue before they lose their place
+    .filter((c) => c.sentAt && t(c.sentAt) <= now - 2 * DAY && (!promo || c.segmentId !== promo))
     .sort((a, b) => t(b.sentAt) - t(a.sentAt));
   const issue4 = sent.length >= 4 ? t(sent[3].sentAt) : 0;
   const autos = (await get<{ automations: Automation[] }>(`/automations?newsletter=${nl}`)).automations;

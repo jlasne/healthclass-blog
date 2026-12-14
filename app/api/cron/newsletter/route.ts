@@ -13,9 +13,9 @@ export const dynamic = 'force-dynamic';
 const API = 'https://mailcheap.ai/api/v1';
 const TZ = 'America/New_York';
 const HOUR = '12:00';
-// Paused by the founder on 2026-12-13 ("arrête l'automation de la newsletter"): the cron creates and schedules
-// nothing while PAUSED is true. The dry preview still works. Set it back to false only when the founder says so.
-const PAUSED = true;
+// Paused by the founder on 2026-12-13, restarted by the founder on 2026-12-14 (first send Wednesday Dec 16, 12:00 New
+// York, to the "Newsletter readers" segment only). While PAUSED is true the cron creates and schedules nothing.
+const PAUSED = false;
 
 type Campaign = { id: string; newsletterId?: string; status: string; archiveSlug: string | null; subject: string; scheduledAt: string | null; sentAt: string | null; createdAt: string | null };
 
