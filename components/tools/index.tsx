@@ -12,6 +12,7 @@ import { OabQuiz } from './OabQuiz';
 import { UrgeTimer } from './UrgeTimer';
 import { BladderSchedule } from './BladderSchedule';
 import { PostpartumWeeks } from './PostpartumWeeks';
+import { ProgramQuiz } from './ProgramQuiz';
 
 const page = (ref: string, fallback: string) => resolve(ref)?.path ?? fallback;
 const letter = (slug: string) => (getArticle(slug) ? `/letters/${slug}` : undefined);
@@ -25,6 +26,28 @@ export function Tool({ id }: { id: string }) {
           basics: page('classes/pelvic-floor-101', '/resources/classes'),
           sneeze: resolve('made-for-you/leak-when-you-sneeze')?.path,
           knack: letter('the-knack-squeeze-before-you-sneeze'),
+        }}
+      />
+    );
+  }
+  if (id === 'which-pelvic-floor-program-quiz') {
+    return (
+      <ProgramQuiz
+        links={{
+          leaks: page('classes/bladder-leaks', '/resources/classes'),
+          basics: page('classes/pelvic-floor-101', '/resources/classes'),
+          diary: resolve('tools/bladder-diary')?.path,
+          knack: letter('the-knack-squeeze-before-you-sneeze'),
+          leakQuiz: resolve('tools/leak-type-quiz')?.path,
+          schedule: resolve('tools/bladder-training-schedule')?.path,
+          urgeTimer: resolve('tools/urge-wave-timer')?.path,
+          postpartum: resolve('made-for-you/postpartum')?.path,
+          menopause: resolve('made-for-you/menopause')?.path,
+          desk: resolve('made-for-you/desk-workers')?.path,
+          lift: resolve('made-for-you/leak-when-you-lift')?.path,
+          plan: resolve('tools/kegel-plan-by-age')?.path,
+          pregnancy: letter('pelvic-floor-exercises-pregnancy'),
+          weeks: resolve('tools/weeks-postpartum-calculator')?.path,
         }}
       />
     );
