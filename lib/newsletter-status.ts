@@ -19,7 +19,7 @@
 
 export const STATUS = ['new', 'newsletter', 'second chance', 'email list'] as const;
 export type Status = (typeof STATUS)[number];
-// tags of the earlier Class Notes set-up, taken off as people move (yahoo-family, yahoo-hold, inactive...)
+// tags of the earlier Class Notes set-up (taken off like any tag that is not a status)
 export const OLD_TAGS = ['clicker', 'replier', 'inactive', 'yahoo-family', 'yahoo-hold', 'app', 'app-onboarding'];
 export const AUTOMATION_1 = 'Last chance (status)';
 export const AUTOMATION_2 = 'Last chance, 2nd time (status)';
@@ -47,7 +47,7 @@ export function decide(c: Contact, now: number, issue4: number): Change | null {
   const since = t(c.fields?.stage_since as string) || t(c.subscribedAt);
   const life = Math.max(t(c.lastOpenAt), t(c.lastClickAt));
   const base = { id: c.id, email: c.email, from };
-  const extra = STATUS.filter((s) => s !== from && c.tags.includes(s)).length > 0 || c.tags.some((x) => OLD_TAGS.includes(x));
+  const extra = c.tags.some((x) => x !== from); // exactly 1 tag: any other tag comes off (the signup page is the source)
 
   if (!from) return { ...base, to: 'new', why: 'no status yet' };
   if (from !== 'new' && t(c.subscribedAt) > since + 60_000) return { ...base, to: 'new', why: 'signed up again' };
@@ -125,18 +125,16 @@ export async function run(key: string, newsletter: string, opts: { apply: boolea
     if (changes.some((c) => c.round === 2) && !a2) errors.push(`automation "${AUTOMATION_2}" is not on: nobody moved to second chance a 2nd time`);
     for (const ch of changes) {
       if ((ch.round === 1 && !a1) || (ch.round === 2 && !a2)) continue;
-      const cost = ch.round === 1 ? 2 : ch.round === 2 ? 2 : 1;
+      const cost = ch.round === 2 ? 2 : 1;
       if (calls + cost > opts.budget) break; // the rest waits for the next run
       const c = contacts.find((x) => x.id === ch.id)!;
-      const keep = c.tags.filter((x) => !STATUS.includes(x as Status) && !OLD_TAGS.includes(x));
       const fields: Record<string, unknown> = { stage_since: new Date(now).toISOString() };
       if (ch.round) fields.last_chances = ch.round;
       if (ch.to === ch.from) delete fields.stage_since; // only extra tags removed
       try {
-        // 1 contact at a time: MailCheap starts the tag automation only for a contact tagged on its own
-        if (ch.round === 1) { calls++; await mc(key, '/contacts/tag', { method: 'POST', body: JSON.stringify({ newsletter, contacts: [c.id], tags: ['second chance'] }) }); }
+        // 1 contact at a time: this update starts the tag automation (checked 2026-12-14); bulk tagging would not
         calls++;
-        await mc(key, `/contacts/${c.id}/details`, { method: 'PATCH', body: JSON.stringify({ tags: [...keep, ch.to], fields }) });
+        await mc(key, `/contacts/${c.id}/details`, { method: 'PATCH', body: JSON.stringify({ tags: [ch.to], fields }) });
         if (ch.round === 2) { calls++; await mc(key, `/automations/${a2!.id}/people`, { method: 'POST', body: JSON.stringify({ contact: c.id }) }); }
         done.push(ch);
       } catch (e) {

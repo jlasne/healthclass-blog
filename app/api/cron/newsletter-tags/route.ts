@@ -7,8 +7,9 @@ import { run } from '@/lib/newsletter-status';
 export const dynamic = 'force-dynamic';
 
 const LISTS = ['letters', 'hybridman']; // Class Notes, Hybridman
-// Switched on list by list once the founder says go (first Hybridman as the small sample, then Class Notes).
-const ON: string[] = [];
+// Switched on by the founder on 2026-12-14: Hybridman (pilot) then Class Notes, once each list was placed
+// with scripts/newsletter-status-migrate.mjs.
+const ON: string[] = ['hybridman', 'letters'];
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
