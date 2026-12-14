@@ -1,5 +1,5 @@
 # Class Notes issues: one file per email
-The sender takes the next `NN-slug.md` in file-name order every Wednesday and Sunday, 7:00 AM Eastern (MailCheap). Skip this README: it is not an issue. Never edit a file that was already sent (01 to 04 went out Nov 18, 22, 25 and 29).
+The sender takes the next `NN-slug.md` in file-name order every Wednesday and Sunday, 12:00 PM Eastern (MailCheap). Skip this README: it is not an issue. Never edit a file that was already sent (01 to 04 went out Nov 18, 22, 25 and 29).
 Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, calendar, write...), `tone` (rosy, plum, blush or sky), `subject`, `preview`, `slug` (kebab-case, unique, equal to the file name without `NN-`: the issue's web address). The subject is also the page title and the preview is the page's first line, so both must be true to the body.
 
 ## The rules (from the email writing skill)

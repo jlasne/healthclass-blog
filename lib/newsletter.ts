@@ -1,5 +1,5 @@
 // Class Notes, the newsletter: the queue of issues (newsletter/issues/NN-<slug>.md) and how the next one is built.
-// The cron route app/api/cron/newsletter sends one every Wednesday and Sunday at 7:00 AM Eastern through MailCheap.
+// The cron route app/api/cron/newsletter sends one every Wednesday and Sunday at 12:00 PM Eastern through MailCheap.
 // An issue goes out once: MailCheap keeps its slug, so the next run takes the next file in name order.
 // The email carries no source list: it links to the issue's page on the site (/letters/<slug>), where the sources are.
 // Every sent issue also lives in the /letters archive, on its own page, in the order it went out.

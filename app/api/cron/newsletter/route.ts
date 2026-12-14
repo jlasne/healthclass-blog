@@ -1,8 +1,8 @@
 import { compose, getIssues } from '@/lib/newsletter';
 
 // Class Notes on autopilot: Vercel calls this every Wednesday and Sunday early morning (vercel.json "crons"). It takes
-// the next issue of newsletter/issues that MailCheap has not seen yet, creates it there and schedules it for 7:00 AM
-// New York time, the newsletter's fixed hour. Until 7:00 it can be canceled in MailCheap (Campaigns, Scheduled).
+// the next issue of newsletter/issues that MailCheap has not seen yet, creates it there and schedules it for 12:00 PM
+// New York time, the newsletter's fixed hour. Until 12:00 it can be canceled in MailCheap (Campaigns, Scheduled).
 //
 // Env (Vercel, Production): MAILCHEAP_API_KEY (a Full access key: MailCheap, API keys), CRON_SECRET (any long random
 // string; Vercel sends it), MAILCHEAP_NEWSLETTER (optional: the newsletter's slug when the account has more than one).
@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 const API = 'https://mailcheap.ai/api/v1';
 const TZ = 'America/New_York';
-const HOUR = '07:00';
+const HOUR = '12:00';
 // Paused by the founder on 2026-12-13 ("arrête l'automation de la newsletter"): the cron creates and schedules
 // nothing while PAUSED is true. The dry preview still works. Set it back to false only when the founder says so.
 const PAUSED = true;
@@ -65,8 +65,8 @@ export async function GET(req: Request) {
   if (!next) return Response.json({ status: 'queue_empty', note: 'Add issues to newsletter/issues.' });
 
   const c = await mc<Campaign>(key, '/campaigns', { method: 'POST', body: JSON.stringify({ newsletter, format: 'markdown', publishTo: 'both', ...compose(next) }) });
-  // 7:00 AM New York today; if the cron ran late, 10 minutes from now
-  const at = nyHour(now) < 7 ? `${today}T${HOUR}` : new Date(now.getTime() + 10 * 60_000).toISOString();
+  // 12:00 PM New York today; if the cron ran late, 10 minutes from now
+  const at = nyHour(now) < 12 ? `${today}T${HOUR}` : new Date(now.getTime() + 10 * 60_000).toISOString();
   await mc(key, `/campaigns/${c.id}/schedule`, { method: 'POST', body: JSON.stringify({ scheduledAt: at, timeZone: TZ }) });
   return Response.json({ status: 'scheduled', subject: next.subject, slug: next.slug, at, timeZone: TZ, left: left - 1 });
 }

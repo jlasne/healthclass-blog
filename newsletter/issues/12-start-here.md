@@ -16,7 +16,7 @@ Did you join Class Notes in the last few weeks? Welcome, this one is for you. If
 2. [Meet your hammock](https://www.healthclass.app/letters/what-is-the-pelvic-floor). Where your pelvic floor is, its 3 jobs and how it moves with your breath.
 3. [Half of us squeeze wrong](https://www.healthclass.app/letters/how-to-do-kegels-correctly). In 1 study, 23 of 47 women did a correct Kegel after brief instructions [2]. My 5 cues put you in the right group.
 
-I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor, every Wednesday and Sunday at 7:00 AM Eastern. Each one brings 3 things:
+I'm Dr. Kivlin, a board-certified urologist at Middlesex Health in Connecticut. Class Notes is my free letter about your pelvic floor, every Wednesday and Sunday at 12:00 PM Eastern. Each one brings 3 things:
 
 1. **1 idea.** What the research says in plain words, with its source.
 2. **1 exercise.** A 2-minute move to try the same day.

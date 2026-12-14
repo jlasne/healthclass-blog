@@ -16,11 +16,11 @@ is being set up.
    `MAILCHEAP_NEWSLETTER <slug>` if the account has more than one newsletter).
 5. Optional: MailCheap can read `https://www.healthclass.app/feed.xml` for an RSS digest.
 
-## On autopilot: every Wednesday and Sunday, 7:00 AM Eastern
+## On autopilot: every Wednesday and Sunday, 12:00 PM Eastern
 
 The issues wait in `issues/` (`01-<slug>.md`, `02-...`), in sending order. Vercel calls `/api/cron/newsletter` every
 Wednesday and Sunday at 9:00 UTC (`vercel.json`). It takes the first issue MailCheap has not seen (matched by its `slug`),
-creates it in MailCheap and schedules it for 7:00 AM New York time. Until then it can be canceled in MailCheap, Campaigns,
+creates it in MailCheap and schedules it for 12:00 PM New York time. Until then it can be canceled in MailCheap, Campaigns,
 Scheduled. Nothing is added under the letter (no "New on Health Class" block), so each email keeps 1 action and 2 to 5
 links. Any paragraph about the app opening soon is dropped from the email and from the issue's web page.
 
@@ -44,4 +44,4 @@ Use `issue-template.md` and the rules in `issues/README.md`, then run `node news
 | One clear ask | 1 action, asked near the top and at the end: read the full letter, use the tool, or reply with 1 word. No app line until the app is out |
 | A reader question | Answered by Dr. Kivlin, published without a name, with permission |
 | Easy exit | 1-click unsubscribe, the postal address (required by CAN-SPAM) |
-| Same days, same time | Wednesday and Sunday, 7:00 AM Eastern |
+| Same days, same time | Wednesday and Sunday, 12:00 PM Eastern |

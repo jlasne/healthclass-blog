@@ -5,7 +5,7 @@ Hi,
 
 You're in. Got a question about leaks, Kegels or your pelvic floor? Hit reply and ask me.
 
-I read every email. Your first letter comes Wednesday or Sunday at 7:00 AM Eastern.
+I read every email. Your first letter comes Wednesday or Sunday at 12:00 PM Eastern.
 
 Dr. Kivlin
 
