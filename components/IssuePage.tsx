@@ -1,6 +1,6 @@
 import { Mdx } from './Mdx';
 import { Cat } from './Cat';
-import { Newsletter } from './Newsletter';
+import { AppBand } from './AppBand';
 import { PreferredSource } from './PreferredSource';
 import { appLive, dana } from '@/lib/site';
 import { type Issue } from '@/lib/newsletter';
@@ -16,6 +16,7 @@ const webBody = (md: string) =>
 // only links to this page). Reads like a letter: kind and number up top, the cat, the body, Dr. Kivlin's sign-off.
 export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Issue | null; next: Issue | null }) {
   return (
+    <>
     <article className={`tone--${issue.tone}`}>
       <header className="post-hd">
         <div className="post-hd__in">
@@ -82,9 +83,8 @@ export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Iss
       )}
 
       <div className="pref__row"><PreferredSource /></div>
-      <div className="wrap" style={{ marginTop: 24, paddingBottom: 72 }}>
-        <Newsletter source={`/letters/${issue.slug}`} tag="issue-end" title={<>Liked this? The next one lands <em>Wednesday or Sunday</em>.</>} pose="bell" peek />
-      </div>
     </article>
+    <AppBand from={`/letters/${issue.slug}`} peek />
+    </>
   );
 }

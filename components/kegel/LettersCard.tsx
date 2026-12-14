@@ -3,6 +3,7 @@
 // with the cat in place of the phone. (The site track adds a shared LettersCta in components/AppBand.tsx: once both
 // are on main, this card can become that one.)
 import { Cat, type Pose } from '@/components/Cat';
+import { NewsletterForm } from '@/components/NewsletterForm';
 import { Em } from '@/components/Resource';
 import s from './kegel.module.css';
 
@@ -15,7 +16,7 @@ export function LettersCard({ title, pose = 'write' }: { title: string; pose?: P
             <span className="eyebrow">Class Notes</span>
             <h2 id="letters-cta" className="h2"><Em text={title} /></h2>
             <p className="appcard__line">Free letters from Dr. Hapee Bladder, every Wednesday and Sunday.</p>
-            <a className="btn" href="/letters">Get the free letters</a>
+            <div className="appcard__form"><NewsletterForm source="kegel" tag="kegel" fine="Unsubscribe in 1 click." /></div>
           </div>
           <div className={s.ctaCat} aria-hidden="true"><Cat pose={pose} width={230} /></div>
         </div>
