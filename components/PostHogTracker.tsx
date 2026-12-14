@@ -1,7 +1,7 @@
 'use client';
 // Website analytics (PostHog, organization "healthclassblog", EU cloud), on the main pages only (founder, 2026-12-14):
-// /letters, /resources, Dr. Kivlin's pages and the FAQ. No page under /letters/ or /resources/ sends anything: Search
-// Console and Vercel Web Analytics already cover them.
+// every top-level page, automatically for new ones too. No subpage sends anything: Search Console and Vercel Web
+// Analytics already cover them.
 // Privacy: no cookies and no local storage (memory only), no session replay, no autocapture, no form text, no IP kept
 // (set in the PostHog project), no person profiles. See /privacy#website.
 // Events: $pageview (with the campaign labels of the link, e.g. utm_campaign=tool-kegel-timer), $pageleave,
@@ -13,14 +13,14 @@ import type { PostHog } from 'posthog-js';
 const KEY = 'phc_wdCrnPX4bPB5W4UL6Mb9Swc9f8ju4FAexMo6N5sarv5U';
 const HOST = 'https://eu.i.posthog.com';
 
-// the main pages, the only ones tracked
-const TRACKED = [
-  /^\/letters\/?$/,
-  /^\/resources\/?$/,
-  /^\/dana-kivlin(\/fiber)?\/?$/,
-  /^\/faq\/?$/,
-];
-export const isTracked = (path: string) => TRACKED.some((r) => r.test(path));
+// the main pages, the only ones tracked: every top-level page (/letters, /resources, /faq, /dana-kivlin, and any new
+// one added later), never a subpage (/letters/..., /resources/...). Legal, hidden and team pages stay out.
+const SKIP = new Set(['privacy', 'terms', 'live', 'roadmap', 'brand', 'proposals', 'api']);
+const isTop = (path: string) => {
+  const m = /^\/([^/]+)\/?$/.exec(path);
+  return Boolean(m && !SKIP.has(m[1]));
+};
+export const isTracked = isTop;
 
 let ph: PostHog | null = null;
 let loading: Promise<PostHog> | null = null;
