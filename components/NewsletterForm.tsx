@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { InboxPopup, shouldShowInboxPopup } from './InboxPopup';
 
 // The signup is MailCheap's form (newsletter "Pelvic Health Class: for women"), in its own frame: what changes in
 // MailCheap reaches the site on its own. It works only on the sites listed under "Where it works" in MailCheap
@@ -11,17 +12,20 @@ const ORIGIN = 'https://mailcheap.ai';
 export function NewsletterForm({ fine, privacy = true }: { source?: string; tag?: string; cta?: string; id?: string; fine?: string; privacy?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(50);
+  const [popup, setPopup] = useState(false);
   useEffect(() => {
     function onMessage(e: MessageEvent) {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;   // only this frame, from MailCheap
       const d = e.data as { type?: string; height?: number } | null;
       if (d && d.type === 'mailcheap:height' && typeof d.height === 'number' && d.height > 0) setHeight(Math.ceil(d.height));
+      if (d && d.type === 'mailcheap:joined' && shouldShowInboxPopup()) setPopup(true);
     }
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, []);
   return (
     <div className="nl-embed">
+      {popup && <InboxPopup onClose={() => setPopup(false)} />}
       <iframe
         ref={frame}
         src={`${ORIGIN}/embed/${FORM}`}

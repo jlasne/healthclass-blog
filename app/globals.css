@@ -1340,3 +1340,14 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
 .appcard__form .nl-fine { margin-top: 8px; }
 .appcard--peek { position: relative; overflow: visible; margin-top: 40px; }
 .appcard__peek { position: absolute; top: -62px; right: 12%; width: 130px; height: auto; pointer-events: none; }
+
+/* "Check your inbox" pop-up after a signup (components/InboxPopup.tsx) */
+.inbox-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(42, 36, 33, .45); backdrop-filter: blur(4px); animation: inbox-pop-in .25s var(--ease); }
+.inbox-pop__card { width: 100%; max-width: 420px; background: var(--bg); border-radius: 24px; padding: 28px 26px 26px; text-align: center; color: var(--ink); box-shadow: var(--shadow-lg); font-family: var(--sans); }
+.inbox-pop__card p { margin: 0 0 4px; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+.inbox-pop__cat { display: block; margin: -4px auto 10px; width: 96px; height: 96px; }
+.inbox-pop__title { margin: 0 0 12px; font-family: var(--serif); font-size: 30px; line-height: 1.15; color: var(--plum-deep); }
+.inbox-pop__card .inbox-pop__hint { margin-top: 10px; font-size: 15px; color: var(--muted); }
+.inbox-pop__actions { display: flex; gap: 10px; margin-top: 22px; }
+.inbox-pop__actions .btn { flex: 1; justify-content: center; }
+@keyframes inbox-pop-in { from { opacity: 0; } to { opacity: 1; } }
