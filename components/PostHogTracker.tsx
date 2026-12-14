@@ -1,7 +1,7 @@
 'use client';
-// Website analytics (PostHog, organization "healthclassblog", EU cloud), on the main pages only (founder, 2026-12-10):
-// /letters, the Resources hubs, the free tools, the Kegel exercises, Dr. Kivlin's pages and the FAQ. The long reading
-// pages (each letter, each issue, the comparisons, made-for-you and class pages) and the legal pages send nothing.
+// Website analytics (PostHog, organization "healthclassblog", EU cloud), on the main pages only (founder, 2026-12-14):
+// /letters, /resources, Dr. Kivlin's pages and the FAQ. No page under /letters/ or /resources/ sends anything: Search
+// Console and Vercel Web Analytics already cover them.
 // Privacy: no cookies and no local storage (memory only), no session replay, no autocapture, no form text, no IP kept
 // (set in the PostHog project), no person profiles. See /privacy#website.
 // Events: $pageview (with the campaign labels of the link, e.g. utm_campaign=tool-kegel-timer), $pageleave,
@@ -17,9 +17,6 @@ const HOST = 'https://eu.i.posthog.com';
 const TRACKED = [
   /^\/letters\/?$/,
   /^\/resources\/?$/,
-  /^\/resources\/(tools|kegel-exercises|compare|classes|made-for-you)\/?$/,
-  /^\/resources\/tools\/[^/]+\/?$/,
-  /^\/resources\/kegel-exercises\/[^/]+\/?$/,
   /^\/dana-kivlin(\/fiber)?\/?$/,
   /^\/faq\/?$/,
 ];
