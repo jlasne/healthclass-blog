@@ -239,7 +239,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [x] `kegel-exercises/kegels-standing` · Kegels standing · kegel exercises standing (also answers 094) · Easy · standing, feet hip-width apart · from the classes · figure: kegels-sitting once drawn, else HumanKegelLying.tsx, redrawn standing on a floor line
 - [x] `kegel-exercises/the-knack` · The Knack · the knack pelvic floor (the squeeze before a cough, a sneeze or a lift) · Easy · sitting or standing · from the classes and the letter `the-knack-squeeze-before-you-sneeze` · figure: kegels-standing once drawn, else HumanKegelLying.tsx
 - [x] `kegel-exercises/360-breathing` · 360 breathing · 360 breathing pelvic floor (also answers 071) · Easy · on your back, hands on your lower ribs · from the classes · figure: HumanBreathing.tsx
-- [ ] `kegel-exercises/ball-squeeze` · Ball squeeze · pelvic floor exercise with a ball between the knees (also answers 079) · Easy · on your back, knees bent, a soft ball between your knees · from the classes · figure: HumanKegelLying.tsx
+- [x] `kegel-exercises/ball-squeeze` · Ball squeeze · pelvic floor exercise with a ball between the knees (also answers 079) · Easy · sitting tall on a firm chair, a soft ball between your knees (the class does it sitting, then in a bridge) · from the classes: week 5, 10 reps of 5 s (breathe in 2, squeeze 1 on the out-breath, let go 2) · figure: HumanBallSqueeze.tsx, the sitting woman with a ball between her knees · live
 - [ ] `kegel-exercises/posterior-pelvic-tilt` · Pelvic tilt · posterior pelvic tilt exercise · Easy · on your back, knees bent, feet flat · flatten your low back into the floor as you draw your deep belly muscles in; hold 5 s, breathing normally; let go; 10 reps, 2 sets a day (NAFC sheet: Posterior Pelvic Tilt) · figure: HumanKegelLying.tsx, the pelvis rocks a little around the hip
 - [ ] `kegel-exercises/transverse-abdominis-march` · Transverse abdominis march · transverse abdominis exercises (also answers 073) · Easy · on your back, knees bent, feet flat · tighten your lower belly and lift 1 foot about 2.5 cm (1 inch), hold 2 s, set it down, then the other foot; harder: lift it a few inches with a 1 s hold; the trunk stays still; 10 reps, 1 set a day (NAFC sheets: Transverse Abdominus, Brace Supine Marching) · figure: HumanBridge.tsx, the thigh turns around the hip
 - [ ] `kegel-exercises/heel-slides` · Heel slides · heel slides exercise · Easy · on your back, knees bent · keep your belly muscles on and slide 1 heel along the floor until the leg is straight, then slide it back; relax your belly between reps; harder: the foot hovers just off the floor on the way out, rests at the end, then comes back; 10 reps, 1 set a day (NAFC sheets: Sahrmann Level 1, Sahrmann Level 2) · figure: HumanBridge.tsx
@@ -456,7 +456,7 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 ### Strength
 
 - [x] 078 · `classes/glute-bridge` · pelvic floor and glute exercises (done in `kegel-exercises/bridge-with-a-kegel`)
-- [ ] 079 · `classes/ball-squeeze-between-knees` · pelvic floor exercise with ball between knees
+- [x] 079 · `classes/ball-squeeze-between-knees` · pelvic floor exercise with ball between knees (done in `kegel-exercises/ball-squeeze`)
 - [ ] 080 · `classes/pelvic-floor-101-week-4` · Pelvic Floor 101 week 4 (title from the app)
 - [ ] 081 · `classes/pelvic-floor-101-week-5` · Pelvic Floor 101 week 5 (title from the app)
 - [ ] 082 · `made-for-you/athletes` · pelvic floor for athletes
