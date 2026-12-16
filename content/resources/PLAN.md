@@ -1,6 +1,7 @@
 # Resources: the daily plan
 
-One new page a day under `/resources`, in the order below, until the list is done. Each page targets a search that
+Two new pages a day under `/resources` (founder, December 16, 2026): at 06:47 Paris the next line of "The list", at
+14:47 Paris the next Kegel exercise. Never 3 in a day. Each page targets a search that
 Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the free letters" (to
 `/letters`) until the app is out. No app call to action on the site before then.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
@@ -19,14 +20,17 @@ first, then the whole file. Where this section and the task's stored prompt diff
 
 1. Pull jlasne/healthclass-blog (`main`, then `npm ci`) and jlasne/healthclass (the app).
 2. Step 0, the app check. The app repo had no commit from December 14 to 16, 2026.
-3. One new page. P1 to P7 and the 4 answer pages are all done: take "The list" now, with the Kegel day 1 in 3.
+3. Two new pages. P1 to P7 and the 4 answer pages are all done. At 06:47 ("page of the day"): the next line of
+   "The list", with its DataForSEO wording (below). At 14:47 ("Kegel page"): the first unticked line of "The planned
+   Kegel exercises", every day, until the list is done (39 left on December 16, 2026, so about January 24, 2027).
+   Then the 14:47 task writes a news page: recent official news, else the next line of "The list".
 4. After the new page, each its own commit: the NHS source on 1 older page, the 90-day checks, and in January 2027 the
    year in titles.
 5. The store check (App Store and Google Play): report only.
 6. The live check (below), then a short report for the founders in French.
 7. Mondays: visits of the last 7 days and the 3 most visited pages.
 
-Guard: one new page a day. If `main` already has a "Resources:" commit that adds a page dated today, skip the new
+Guard: two new pages a day, never 3. If `main` already has 2 "Resources:" commits that add a page dated today, skip the new
 page and still do steps 4 to 6. Run `git pull origin main` before every push. On a conflict, keep the other chat's
 version and add yours around it.
 
@@ -80,8 +84,10 @@ These add to "The rules" below.
 
 ### Open items and dates
 
-- **December 17:** list line 036, `made-for-you/leak-when-you-run` (not a Kegel day).
-- **December 18:** Kegel day, `kegel-exercises/posterior-pelvic-tilt` (figure from `HumanKegelLying.tsx`).
+- **December 16, 14:47:** Kegel page `kegel-exercises/posterior-pelvic-tilt` (figure from `HumanKegelLying.tsx`).
+- **December 17:** 06:47 list line 036, `made-for-you/leak-when-you-run`. 14:47 Kegel page
+  `kegel-exercises/transverse-abdominis-march`.
+- **December 18:** 06:47 list line 037, `made-for-you/runners`. 14:47 Kegel page `kegel-exercises/heel-slides`.
 - **The NHS queue,** oldest first: `classes/quick-flicks`, `classes/pelvic-floor-101`, `tools/kegel-plan-by-age`.
 - **Monday December 21:** the first weekly report from PostHog.
 - **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. It waits for Dr. Kivlin to
@@ -196,7 +202,7 @@ Q4 `compare/pelvic-floor-therapy-vs-kegels` (answer page done), Q7 `compare/best
 
 ### Priority pages
 
-Taken before "The list", one a day, with the same routine and the same Kegel day 1 in 3.
+Taken before "The list", one a day, with the same routine. The Kegel pages run apart, every day at 14:47.
 
 - [x] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough; the Tät trial (an app tested in a randomized trial, check it on PubMed) as proof that an app can help; link it from `compare/best-pelvic-floor-app-for-women`
 - [x] P2 · `compare/do-you-need-a-kegel-device` · do I need a kegel device (Q6) · what the NHS, NICE and Cochrane say about devices and biofeedback; with a device or without, Health Class as one side
@@ -253,25 +259,18 @@ In this order, one item each, each its own commit:
   yes. Facts from the site's pages only, every number with its source, no medical advice, "Education, not medical
   advice" at the end. When a site picks topic 2 or 3, write that one next.
 
-## Kegel exercises: 1 day in 3
+## Kegel exercises: 1 page every day
 
-This starts the day `/resources/kegel-exercises` is live on `main`, with its first 3 pages (lying down, the bridge,
-belly breathing). From then on, 1 daily page out of 3 is a new Kegel exercise, until every line of "The planned Kegel
-exercises" below is ticked. Then the routine goes back to the list alone.
+Since December 16, 2026 (founder), the 14:47 task "Healthclass · Blog · Kegel page" writes 1 new Kegel exercise every
+day: the first unticked line of "The planned Kegel exercises" below. The 06:47 page always comes from "The list". When
+every Kegel line is ticked, the 14:47 task writes a news page instead.
 
-- **Which day.** List the last 2 resource pages added on `main`:
-  `git log origin/main --no-merges --diff-filter=A --name-only --format= -- content/resources/ | grep '\.mdx$' | head -2`.
-  If neither is in `content/resources/kegel-exercises/`, today is a Kegel day: take the first unticked line of the
-  planned Kegel exercises in place of step 1. On the other days, follow "The list" as usual.
-  `--no-merges` reads the commits that wrote each page and skips merges: a merge of `main` into a branch lists every
-  page `main` already had as new (December 5, 2026), so `--first-parent -m` read the wrong 2 pages.
-- **A figure owed first.** On a Kegel day, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
+- **A figure owed first.** At 14:47, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
   that page's woman today in place of a new Kegel page ("Drawing the woman" below; start again from the closest
-  existing figure), and take today's page from "The list" (step 1). Still one new page and
-  one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
+  existing figure), and publish no new Kegel page that day. Still one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
   commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
-  `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the Kegel days then go on with new pages, and the
-  report says so once. Adding `figure:` to an old page adds no `.mdx`, so "Which day" ignores it.
+  `tries: 3`, write `(figure owed, tries: 3, for the founders)`: the 14:47 runs then go on with new pages, and the
+  report says so once. Adding `figure:` to an old page adds no `.mdx`, so the guard ignores it.
 - **Format.** Same format as the 3 first pages: copy the front matter and the sections of
   `kegel-exercises/kegels-lying-down.mdx` (`position`, `line`, `cue`, `counts`; then what it trains, how to do it, the
   count, 3 mistakes and their fix, when to stop, keep going). For a line marked "from the classes", the steps, counts
@@ -288,7 +287,7 @@ exercises" below is ticked. Then the routine goes back to the list alone.
   page: link it from the hub. When a Kegel page answers a search of "The list", tick that line too, with
   "(done in `kegel-exercises/<slug>`)". The day the section goes live, do this for 072, 078 and 092, answered by the
   first 3 pages. A line of "The list" that a planned Kegel line "also answers" (071, 073, 079, 093, 094) waits for
-  that Kegel page: skip it on a List day.
+  that Kegel page: skip it at 06:47.
 - **Checks and publish:** steps 2 and 4 to 7, as for any page. Commit `Resources: <title>`, and tick the line here.
 
 ### Drawing the woman
@@ -314,7 +313,7 @@ new one, and the full quality checklist.
    build and shoot again. One fix and a new pair of shots is a round.
 6. **Fallback.** If after 2 rounds a checklist line still fails, publish the page that day with the cat and the cue
    loop (no `figure:` line), and leave the unfinished file out of `main` (delete it before the commit). Tick the page's line with `(figure owed, tries: 1)`. Say it in
-   the founders' report: the page and the checklist line that failed. The next Kegel day retries it ("A figure
+   the founders' report: the page and the checklist line that failed. The next 14:47 run retries it ("A figure
    owed first").
 
 ### The planned Kegel exercises
@@ -446,6 +445,13 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - Made for you: `made-for-you/leak-when-you-sneeze.mdx` (`goal`, `fit`).
 
 ## The list
+
+**DataForSEO wording (founder, December 16, 2026).** Keep the topics and their order. Before each page, read the
+monthly searches (DataForSEO, Google Ads volume, United States, English) for 3 to 6 ways to say the line's search, and
+use the one with the most searches in the line's search words, the slug (only if the page is not written yet), the
+title, the H2s and the FAQ. Write the volume on the line as "· <words> <N>/mo (DataForSEO, <date>)". Cap: 0.20 USD
+per page. Read the balance first: under 5 USD, skip the check, write with the line's words and say so in the report.
+Every Monday, "Healthclass · Blog · weekly topics" does the same for the next 14 unticked lines.
 
 ### Leaks with effort
 
