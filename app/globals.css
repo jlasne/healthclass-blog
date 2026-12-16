@@ -1053,6 +1053,14 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
 .diary__tbl th:first-child, .diary__tbl td:first-child { width: 15%; }
 .diary__ex td { color: var(--muted); font-style: italic; }
 .diary .diary__legend { margin: 16px 0 0; }
+/* the 12-week plan (tools/12-week-pelvic-floor-plan): 1 sample week on screen, 3 pages on paper (the diary's print path) */
+.plan12__tbl th:first-child, .plan12__tbl td:first-child { width: 21%; }
+.plan12__tbl thead th:not(:first-child) { text-align: center; }
+.plan12__tbl tbody th { padding: 6px; font: 600 12px/1.2 var(--sans); color: var(--muted-dk); background: none; border-top: 1px solid var(--hair-2); }
+.plan12__tbl .plan12__wk th { color: var(--plum); background: var(--plum-mist); }
+.plan12__tbl td { height: 30px; }
+.plan12__box::after { content: ''; display: block; width: 15px; height: 15px; margin: auto; border-radius: 4px; box-shadow: inset 0 0 0 1.4px var(--hair-2); background: var(--white); }
+.plan12__tbl .plan12__chk td { height: auto; padding: 7px 6px; font: 500 12px/1.3 var(--sans); color: var(--muted); }
 #print-root { display: none; }
 @media print {
   html.print-sheet body > *:not(#print-root) { display: none !important; }
@@ -1070,6 +1078,10 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
   #print-root .diary__tbl--print th:nth-child(2), #print-root .diary__tbl--print th:last-child { width: 26%; }
   #print-root .diary__foot { margin: 8px 0 0; font: 500 10.5px/1.4 var(--sans); color: #555; }
   #print-root .weeks__list li { padding-top: 10px; padding-bottom: 10px; }
+  #print-root .plan12__step { margin: 0 0 10px; font: 500 12.5px/1.4 var(--sans); }
+  #print-root .plan12__tbl th, #print-root .plan12__tbl td { border: 1px solid #999; }
+  #print-root .plan12__tbl td { height: 36px; }
+  #print-root .plan12__box::after { width: 18px; height: 18px; box-shadow: inset 0 0 0 1px #777; }
   .sheet__row i { box-shadow: inset 0 0 0 1px #999; }
 }
 @media (max-width: 480px) {

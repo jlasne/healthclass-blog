@@ -12,7 +12,7 @@ import matter from 'gray-matter';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'content/resources');
 const FAMILIES = ['tools', 'compare', 'classes', 'made-for-you', 'kegel-exercises'];
-const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer', 'bladder-training-schedule', 'weeks-postpartum-calculator', 'which-pelvic-floor-program-quiz'];
+const TOOLS = ['leak-type-quiz', 'kegel-timer', 'kegel-plan-by-age', 'fiber-calculator', 'exercise-sheet', 'bladder-diary', 'overactive-bladder-quiz', 'urge-wave-timer', 'bladder-training-schedule', 'weeks-postpartum-calculator', 'which-pelvic-floor-program-quiz', '12-week-pelvic-floor-plan'];
 const TONES = ['rosy', 'plum', 'blush', 'sky'];
 // the 4 levels of a Kegel exercise (LEVELS in lib/resources.ts), easiest first
 const LEVELS = ['easy', 'moderate', 'difficult', 'very-difficult'];

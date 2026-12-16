@@ -97,7 +97,7 @@ Taken before "The list", one a day, with the same routine and the same Kegel day
 - [x] P4 · `made-for-you/menopause` · bladder leaks in menopause, what works (Q8; ticks 046 too) · pelvic floor training, vaginal estrogen only as a question for her doctor with its guideline, daily habits; NICE NG123, ACOG, Cochrane, the NHS
 - [x] P5 · `classes/urologist-designed-pelvic-floor-program` · doctor designed pelvic floor program / kegel app made by a doctor / urologist recommended pelvic floor exercises (Q2, Q10) · who Dr. Kivlin is (facts from `/dana-kivlin` and `lib/site.ts` only), how the 2 classes are built, what NICE QS77 and the guidelines ask of a pelvic floor program
 - [x] P6 · `tools/which-pelvic-floor-program-quiz` · which pelvic floor program is right for me (the study's quiz tool) · 5 to 6 questions, a result that points to Pelvic Floor 101, Bladder leaks, or a doctor or pelvic floor physical therapist first (pain, a bulge, blood, symptoms that get worse); built from `LeakQuiz.tsx`
-- [ ] P7 · `tools/12-week-pelvic-floor-plan` · 12 week pelvic floor exercise plan printable (the study's printable plan; also answers 154, tick it too) · the NICE dose (at least 8 squeezes, 3 times a day, for at least 3 months) as a 12-week chart to print and tick, built like the bladder diary's print block
+- [x] P7 · `tools/12-week-pelvic-floor-plan` · 12 week pelvic floor exercise plan printable (the study's printable plan; also answers 154, tick it too) · the NICE dose (at least 8 squeezes, 3 times a day, for at least 3 months) as a 12-week chart to print and tick, built like the bladder diary's print block
 
 ### The page format
 
@@ -562,4 +562,4 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 - [ ] 151 · `tools/urine-color-chart` · urine color chart for hydration
 - [ ] 152 · `tools/water-intake-calculator` · water intake calculator by weight / does drinking more water help overactive bladder (Dr. Kivlin, confirmed November 2026: aim for balance, pale yellow urine; too little and too much both hurt; caffeine: scale back, keep what you love)
 - [ ] 153 · `tools/bristol-stool-chart` · bristol stool chart
-- [ ] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version) (written as priority page P7: tick it with P7)
+- [x] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version) (done in `tools/12-week-pelvic-floor-plan`)

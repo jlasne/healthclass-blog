@@ -13,6 +13,7 @@ import { UrgeTimer } from './UrgeTimer';
 import { BladderSchedule } from './BladderSchedule';
 import { PostpartumWeeks } from './PostpartumWeeks';
 import { ProgramQuiz } from './ProgramQuiz';
+import { TwelveWeekPlan } from './TwelveWeekPlan';
 
 const page = (ref: string, fallback: string) => resolve(ref)?.path ?? fallback;
 const letter = (slug: string) => (getArticle(slug) ? `/letters/${slug}` : undefined);
@@ -72,6 +73,7 @@ export function Tool({ id }: { id: string }) {
     return <FiberCalc links={{ guide: '/dana-kivlin/fiber', classes: page('classes/pelvic-floor-101', '/resources/classes') }} />;
   }
   if (id === 'exercise-sheet') return <ExerciseSheet />;
+  if (id === '12-week-pelvic-floor-plan') return <TwelveWeekPlan links={{ timer: resolve('tools/kegel-timer')?.path }} />;
   if (id === 'bladder-diary') return <BladderDiary />;
   if (id === 'weeks-postpartum-calculator') {
     return <PostpartumWeeks links={{ classes: page('classes/pelvic-floor-101', '/resources/classes'), letter: letter('pelvic-floor-exercises-pregnancy'), plan: resolve('tools/kegel-plan-by-age')?.path }} />;
