@@ -9,6 +9,111 @@ The founders do not review each page: the rules and the check below are the revi
 `proxy.ts`, the `/letters` page or their tests (`tests/proxy.mjs`). The founders change them in another chat. The app
 switch follows the same rule: see "The app launch is the founder's call" below.
 
+## Handover (2026-12-16)
+
+From December 17, 2026, the daily task "Healthclass · Blog · page of the day" (07:39, Paris time) runs in the chat
+"HEALTHCLASS : BLOG". This section holds what the earlier chat knew that the rest of this file does not say. Read it
+first, then the whole file. Where this section and the task's stored prompt differ, this section wins.
+
+### Each day, in short
+
+1. Pull jlasne/healthclass-blog (`main`, then `npm ci`) and jlasne/healthclass (the app).
+2. Step 0, the app check. The app repo had no commit from December 14 to 16, 2026.
+3. One new page. P1 to P7 and the 4 answer pages are all done: take "The list" now, with the Kegel day 1 in 3.
+4. After the new page, each its own commit: the NHS source on 1 older page, the 90-day checks, and in January 2027 the
+   year in titles.
+5. The store check (App Store and Google Play): report only.
+6. The live check (below), then a short report for the founders in French.
+7. Mondays: visits of the last 7 days and the 3 most visited pages.
+
+Guard: one new page a day. If `main` already has a "Resources:" commit that adds a page dated today, skip the new
+page and still do steps 4 to 6. Run `git pull origin main` before every push. On a conflict, keep the other chat's
+version and add yours around it.
+
+### What changed since the routine above was written
+
+- **Hosting.** Production moved to Cloudflare Workers on December 13, 2026 (`wrangler.jsonc`, `worker.ts`). Each push
+  to `main` deploys. Vercel still builds but serves nothing: read "Vercel deploys" in step 6 as "Cloudflare deploys",
+  and skip the Vercel `create_deployment` fallback. The crons moved from `vercel.json` to `wrangler.jsonc`.
+- **The live check.** Poll the new URL until it answers 200 with the new text (about 1 to 3 minutes after a push).
+  Then check that `https://www.healthclass.app/sitemap.xml` lists it. A live answer carries the header
+  `server: cloudflare`.
+- **Weekly numbers.** Vercel Web Analytics answers "project not found" since the move. Use PostHog instead: the blog's
+  own project, not the app's. It tracks from December 10, 2026, with no cookies, so 1 view counts as 1 visitor. Use
+  the web overview and the web stats by page. The numbers go in the report only: this repo is public.
+
+### Rules the founder gave in the earlier chat
+
+These add to "The rules" below.
+- **Hands off,** confirmed twice: the landing page, the home redirect, `/letters`, `tests/proxy.mjs` and the store
+  switch in `lib/site.ts`. Never "Get the app", a store badge or "available now".
+- **The app is not out.** It has an App Store listing (version 1.1, December 12, 2026), but the founder says it is not
+  released. Keep the waitlist wording until the founder says otherwise in writing.
+- **Her role.** "Created by Dr. Kivlin" is fine. Avoid "taught by" on new pages. Never write that she wrote, reviewed
+  or approved a page.
+- **Safest option.** When a choice is open, take the safest one (founder, December 5, 2026).
+- **The newsletter is off limits for this task.** On December 13, 2026, the founder asked to stop the newsletter
+  automation, then to keep the welcome email and the inactive-reader automation. Later the founder restarted the
+  Class Notes autopilot (commit `2af7afa`, first send Wednesday December 16, 12:00 New York). The newsletter chat owns
+  all of it.
+- **The report.** French, tl;dr, decisions and key facts only. No em dashes, sentences under 30 words, a number
+  instead of an adjective, no weasel words, simple words, no technical terms. Say what is done, not what is not.
+
+### How-to notes
+
+- nhs.uk and nice.org.uk need a browser user agent. Mayo Clinic refuses automated reads (403): use the NHS or NICE.
+  PubMed: the eutils API with `db=pubmed`.
+- NHS addresses: "10 ways to stop leaks" is at `/conditions/urinary-incontinence/10-ways-to-stop-leaks/`. The old
+  `/live-well/healthy-body/...` address is a 404. "Blood in urine" moved to `/symptoms/blood-in-urine/`.
+  `/conditions/kegel-exercises/` is a 404.
+- Kegel figures: `node tests/figure-shots.mjs http://localhost:3005 <slug> <older-slug>`. It writes into
+  `tests/screens`: undo it with `git checkout -- tests/screens` before the commit. Stop the local site with
+  `pkill -f next-server`.
+- A cue with 3 phases (breathe in, squeeze, let go): copy the word column of `HumanKnack.tsx` or `HumanBallSqueeze.tsx`.
+- The app times a "strength" move (`www/js/player.js`): breathe in for 30% of its seconds, move, then let go for 30%.
+  The ball squeeze, 5 seconds: breathe in 2, squeeze 1, let go 2.
+- The MDX has no Markdown tables. A decision table is a list of bold "If" lines (see "What to do, by what happens" in
+  `tools/12-week-pelvic-floor-plan.mdx`).
+- GitHub: only `gh api` (REST) works. `gh pr` and `gh issue` are refused.
+
+### Open items and dates
+
+- **December 17:** list line 036, `made-for-you/leak-when-you-run` (not a Kegel day).
+- **December 18:** Kegel day, `kegel-exercises/posterior-pelvic-tilt` (figure from `HumanKegelLying.tsx`).
+- **The NHS queue,** oldest first: `classes/quick-flicks`, `classes/pelvic-floor-101`, `tools/kegel-plan-by-age`.
+- **Monday December 21:** the first weekly report from PostHog.
+- **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. It waits for Dr. Kivlin to
+  read and sign it. The founders then send it (contacts doc, email 2).
+- **The contacts doc** (link in "For the founders"): update it when one of these pages changes:
+  `compare/best-pelvic-floor-app-for-women`, `compare/pelvic-floor-app-prices`, `compare/best-pelvic-floor-app-postpartum`,
+  `made-for-you/postpartum`, `compare/elvie-trainer-vs-perifit`, `compare/squeezy-vs-perifit-vs-elvie`,
+  `kegel-exercises/the-knack`, `made-for-you/menopause`. Last change: December 11, 2026.
+- **January 2027, first run:** "(2026)" becomes "(2027)" in the `seoTitle`s ("The year" above).
+- **First 90-day checks due:** the comparisons' `checked` (oldest November 9, 2026) on February 7, 2027. The oldest
+  `updated` (November 14, 2026) on February 12, 2027.
+
+### Blocked
+
+- **019, the weak or tight quiz:** waits for Dr. Kivlin to confirm the path for a tight pelvic floor.
+- **Her 3 unsourced numbers** ("1 in 2", "6.5 years", "6 to 7 months"): wait for her sources.
+- **The guest article:** waits for her signature.
+- **Google Play:** no listing yet (404). Report it, change nothing.
+
+### The last 7 days (December 10 to 16, 2026)
+
+All pages answered 200 and showed in the sitemap.
+- **Dec 10:** P3, Squeezy, Perifit or Elvie Trainer. NHS source on leak when you walk. App facts: the Ask us chat.
+- **Dec 11:** P4, menopause. NHS source on Health Class vs Perifit.
+- **Dec 12:** Kegel page, 360 breathing, with its drawn woman. NHS source on Health Class vs Elvie Trainer.
+- **Dec 13:** P5, the program created by a urologist. NHS source on Elvie Trainer vs Perifit. Hosting moved to
+  Cloudflare (another chat).
+- **Dec 14:** P6, the program quiz. NHS source on the Kegel timer.
+- **Dec 15:** Kegel page, ball squeeze, with a new drawn woman (`HumanBallSqueeze.tsx`). It follows the class: sitting,
+  not lying down as the line said. NHS source on slow holds.
+- **Dec 16:** P7, the 12-week plan to print (also answers 154), a new print tool (`TwelveWeekPlan.tsx`). NHS source
+  on leak when you lift.
+- **Each day:** no page due for a 90-day check. No app change. App Store: version 1.1, 0 ratings. Google Play: none.
+
 ## The 4 families
 
 | Folder | Name on the site | What a page is |
