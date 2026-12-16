@@ -12,7 +12,7 @@ Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, cal
 7. **Sentences of 25 words or fewer, with 1 comma at most.** Write in waves: never 3 sentences in a row of the same length band (short 3 to 8 words, medium 9 to 16, long 17 to 25). The ask line counts as a sentence, and a paragraph break does not start a new run (only a list, a bold heading or the greeting does).
 8. **No em dashes, no en dashes, no semicolons.** Use "to" for ranges: "3 to 6 months".
 9. **Zero words to avoid.** The weasel words first: very, really, just, actually, quite, maybe, some, many, often, simply, a bit. Also hype words (unlock, boost, master, hack, journey, essential), office words (utilize, regarding, in order to) and robot transitions (moreover, additionally, ultimately). The full list is in `check.mjs`.
-10. **No app line until the app is out.** No "the app opens soon", no launch-day email link, no store link. The site and the sender also drop any such paragraph.
+10. **No app line, except in an issue with `app: true` in its front matter** (the app is out since December 16, 2026, Jeremy: an app issue opens with value first, then the app). Elsewhere: No "the app opens soon", no launch-day email link, no store link. The site and the sender also drop any such paragraph.
 11. **No question answered right away** ("New here? Start with..." or "How long until it works? 12 weeks."). Say it straight: "Plan on 12 weeks." A question to the reader that you leave open is fine ("Which group will you be in?").
 12. **The subject keeps its promise.** If the subject says "week by week", the body goes week by week.
 13. **Body under 350 words.** Numbers over adjectives, simple words a 9-year-old knows, Dr. Kivlin's first person.

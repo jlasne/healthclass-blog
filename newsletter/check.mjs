@@ -78,7 +78,8 @@ function check(file, raw, { issue = true } = {}) {
     if (/[—–]/.test(s)) fails.push(`dash: "${s}"`);
     if (/;/.test(s)) fails.push(`semicolon: "${s}"`);
     for (const m of s.matchAll(AVOID_RE)) fails.push(`avoid "${m[1]}": "${s}"`);
-    if (APP_RE.test(s)) fails.push(`app line: "${s}"`);
+    // app: true in the front matter: an issue about the app, allowed since the launch (Jeremy, 2026-12-16)
+    if (data.app !== 'true' && APP_RE.test(s)) fails.push(`app line: "${s}"`);
   }
   const urls = [...body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((m) => m[1]);
   const links = urls.length + (issue && hasSources ? 1 : 0);
