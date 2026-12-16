@@ -74,6 +74,8 @@ These add to "The rules" below.
   The ball squeeze, 5 seconds: breathe in 2, squeeze 1, let go 2.
 - The MDX has no Markdown tables. A decision table is a list of bold "If" lines (see "What to do, by what happens" in
   `tools/12-week-pelvic-floor-plan.mdx`).
+- A quiz tool: before the commit, click through every result path in a headless browser (Playwright) and check each
+  result and its buttons. The earlier test script lived in a scratch folder and is gone: write a new one.
 - GitHub: only `gh api` (REST) works. `gh pr` and `gh issue` are refused.
 
 ### Open items and dates
