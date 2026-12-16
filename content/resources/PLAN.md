@@ -446,12 +446,14 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 ## The list
 
-**DataForSEO wording (founder, December 16, 2026).** Keep the topics and their order. Before each page, read the
-monthly searches (DataForSEO, Google Ads volume, United States, English) for 3 to 6 ways to say the line's search, and
-use the one with the most searches in the line's search words, the slug (only if the page is not written yet), the
-title, the H2s and the FAQ. Write the volume on the line as "· <words> <N>/mo (DataForSEO, <date>)". Cap: 0.20 USD
-per page. Read the balance first: under 5 USD, skip the check, write with the line's words and say so in the report.
-Every Monday, "Healthclass · Blog · weekly topics" does the same for the next 14 unticked lines.
+**DataForSEO wording (founder, December 16, 2026).** Keep the topics and their order. The page tasks make no
+DataForSEO call: they use the search words and the volume already written on their line, in the title, the H2s and
+the FAQ (and the slug only if the page is not written yet). One batch a week, Monday 10:13, by "Healthclass · Blog ·
+weekly topics": all the search ideas (3 to 6 per line) for the next 14 unticked lines in ONE Google Ads search volume
+call (US, English). A related-keywords call only for a line with under 3 ideas. Cap: 0.50 USD a week. Read the
+balance first: under 10 USD, make no call and tell the founder. Write each call's real cost (the `cost` field of the
+answer) and the balance after in "DataForSEO spend" at the end of this file. Line format:
+"· <words> <N>/mo (DataForSEO, <date>; also: ...; was: ...)".
 
 ### Leaks with effort
 
