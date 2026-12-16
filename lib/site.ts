@@ -28,6 +28,12 @@ export const site = {
   // App Store campaign links: the provider token (pt) from App Store Connect › Analytics › Acquisition › Campaign Link
   // Generator. Empty until the app is live (Apple shows Analytics only then): links still work, Apple just does not count them.
   appStorePt: '',
+  // the magic link only (healthclass.app, proxy.ts): the live store pages, so a phone reaches its store. The site's own
+  // buttons still follow appStoreUrl / playStoreUrl above (founder, 2026-12-16: one link for the launch letter).
+  linkStores: {
+    appStore: 'https://apps.apple.com/us/app/pelvic-health-class-for-women/id6829746935',
+    playStore: 'https://play.google.com/store/apps/details?id=app.healthclass',
+  },
   price: { monthly: '$11.99', annual: '$99.99', trialDays: 3 },
   newsletter: {
     name: 'Class Notes',

@@ -6,7 +6,7 @@
 // to Google Play (install referrer utm_source) and to the site (utm_source), and each click is counted in PostHog
 // (event link_click: source, medium, campaign, content, platform, destination; anonymous, no cookie, no IP kept).
 // Only real clicks count: a GET for a page, not a prefetch, not a bot or a link preview. Every request still gets its
-// redirect. Until a store is live, phones and computers land on /letters (the free letters).
+// redirect. Phones go to their store (site.linkStores), computers land on /letters (the blog).
 // Every other path on the bare domain, like healthclass.app/privacy, goes to the same path on www.
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { linkSources, site } from '@/lib/site';
@@ -75,8 +75,8 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && /Mobile/i.test(ua));
   const android = /Android/i.test(ua);
   const platform = ios ? 'ios' : android ? 'android' : 'desktop';
-  const appStore = process.env.APP_STORE_URL || site.appStoreUrl;
-  const play = process.env.PLAY_STORE_URL || site.playStoreUrl;
+  const appStore = process.env.APP_STORE_URL || site.appStoreUrl || site.linkStores.appStore;
+  const play = process.env.PLAY_STORE_URL || site.playStoreUrl || site.linkStores.playStore;
 
   let dest: URL;
   if (ios && appStore) {

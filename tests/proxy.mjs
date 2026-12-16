@@ -40,7 +40,7 @@ const DESKTOP = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605
 const HTML = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
 // one request, the way a phone's browser sends it unless a case changes one thing
-async function hit(path, { method = 'GET', ua = IPHONE, accept = HTML, headers = {}, host = 'healthclass.app' } = {}) {
+async function hit(path, { method = 'GET', ua = DESKTOP, accept = HTML, headers = {}, host = 'healthclass.app' } = {}) {
   sent.length = 0;
   pending = [];
   const h = { host, 'user-agent': ua, ...headers };
@@ -55,16 +55,16 @@ let fails = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) fails++; };
 const www = (r) => r.to && r.to.origin === 'https://www.healthclass.app';
 
-// the stores are not live in lib/site.ts yet: env values stand in for them in the store cases
+// env values stand in for the stores in the pt case; without them the link uses site.linkStores (the live stores)
 const clearStores = () => { delete process.env.APP_STORE_URL; delete process.env.PLAY_STORE_URL; delete process.env.APP_STORE_PT; };
 clearStores();
 
-// 1. the positive control: a real tap on an iPhone, stores not live
+// 1. the positive control: a real click on a computer
 let r = await hit('/ig');
-ok(r.status === 302 && www(r) && r.to.pathname === '/letters', '/ig on an iPhone (no store yet): 302 to www/letters (the free letters)');
+ok(r.status === 302 && www(r) && r.to.pathname === '/letters', '/ig on a computer: 302 to www/letters (the blog)');
 ok(r.clicks.length === 1 && r.urls[0] === 'https://eu.i.posthog.com/i/v0/e/', '/ig: exactly 1 link_click sent to PostHog');
 ok(r.clicks[0]?.event === 'link_click' && r.clicks[0]?.properties.source === 'instagram', '/ig: source instagram');
-ok(r.clicks[0]?.properties.platform === 'ios' && r.clicks[0]?.properties.medium === 'magic-link' && r.clicks[0]?.properties.stores_live === false, '/ig: platform ios, medium magic-link, stores_live false');
+ok(r.clicks[0]?.properties.platform === 'desktop' && r.clicks[0]?.properties.medium === 'magic-link' && r.clicks[0]?.properties.stores_live === true, '/ig: platform desktop, medium magic-link, stores_live true');
 ok(r.clicks[0]?.properties.$process_person_profile === false && r.clicks[0]?.distinct_id !== r.clicks[0]?.properties.source, '/ig: anonymous (no person profile)');
 ok(r.to?.searchParams.get('utm_source') === 'instagram' && r.to?.searchParams.get('utm_medium') === 'magic-link', '/ig: the www URL carries utm_source=instagram');
 
@@ -114,10 +114,17 @@ r = await hit('/web', { ua: CUBOT });
 ok(r.status === 302 && r.to?.hostname === 'play.google.com' && r.clicks.length === 1 && r.clicks[0].properties.source === 'website', 'CUBOT KINGKONG 9 (Instagram in-app) on /web, Play live: 302 to Google Play, counted as website');
 process.env.APP_STORE_URL = 'https://apps.apple.com/app/id6740000000';
 process.env.APP_STORE_PT = '123456';
-r = await hit('/ig');
+r = await hit('/ig', { ua: IPHONE });
 ok(r.to?.hostname === 'apps.apple.com' && r.to.searchParams.get('ct') === 'instagram' && r.to.searchParams.get('pt') === '123456', 'iPhone, App Store live: ct=instagram, pt set');
 ok(r.clicks[0]?.properties.destination === 'app-store', 'App Store: destination app-store');
 clearStores();
+// the live stores (site.linkStores, founder 2026-12-16): one link, each phone to its store, a computer to the blog
+r = await hit('/nl', { ua: IPHONE });
+ok(r.status === 302 && r.to?.href.startsWith('https://apps.apple.com/us/app/pelvic-health-class-for-women/id6829746935') && r.to.searchParams.get('ct') === 'newsletter' && r.clicks[0]?.properties.destination === 'app-store', '/nl on an iPhone: 302 to the App Store, ct=newsletter, counted');
+r = await hit('/nl', { ua: ANDROID });
+ok(r.status === 302 && r.to?.hostname === 'play.google.com' && r.to.searchParams.get('id') === 'app.healthclass' && r.clicks[0]?.properties.destination === 'google-play', '/nl on Android: 302 to Google Play, counted');
+r = await hit('/', { ua: DESKTOP });
+ok(r.status === 302 && www(r) && r.to.pathname === '/letters' && r.clicks[0]?.properties.destination === 'website', '/ on a computer: 302 to www/letters, counted');
 
 // 4. only real clicks count (7b): each case differs from the control by one thing, and still gets its redirect
 r = await hit('/ig', { method: 'HEAD' });
