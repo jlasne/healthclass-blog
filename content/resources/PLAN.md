@@ -508,27 +508,27 @@ Every Monday, "Healthclass · Blog · weekly topics" does the same for the next 
 
 ### Running and jumping
 
-- [ ] 036 · `made-for-you/leak-when-you-run` · leaking when running
-- [ ] 037 · `made-for-you/runners` · pelvic floor exercises for runners
-- [ ] 038 · `made-for-you/postpartum-runners` · pelvic floor exercises postpartum running
-- [ ] 039 · `tools/return-to-running-postpartum-test` · return to running postpartum test
-- [ ] 040 · `made-for-you/leak-when-you-jump` · bladder leaks when jumping
-- [ ] 041 · `made-for-you/trampoline-moms` · peeing on trampoline
-- [ ] 042 · `classes/bladder-leaks-week-5` · Bladder leaks week 5 (title from the app)
+- [ ] 036 · `made-for-you/leak-when-you-run` · peeing while running · peeing while running 320/mo (DataForSEO, 2026-12-16; also: pee when running 320, incontinence when running 210; was: leaking when running)
+- [ ] 037 · `made-for-you/runners` · pelvic floor exercises for runners · pelvic floor exercises for runners 390/mo (DataForSEO, 2026-12-16; also: pelvic floor exercises for running 140; was: pelvic floor exercises for runners)
+- [ ] 038 · `made-for-you/postpartum-runners` · postpartum running · postpartum running 390/mo (DataForSEO, 2026-12-16; also: return to running postpartum 170, running after pregnancy 90; was: pelvic floor exercises postpartum running)
+- [ ] 039 · `tools/return-to-running-postpartum-test` · return to running after pregnancy · return to running after pregnancy 10/mo (DataForSEO, 2026-12-16; the test wordings had no measurable volume; was: return to running postpartum test)
+- [ ] 040 · `made-for-you/leak-when-you-jump` · peeing when jumping · peeing when jumping 70/mo (DataForSEO, 2026-12-16; also: pee when i jump 70; was: bladder leaks when jumping)
+- [ ] 041 · `made-for-you/trampoline-moms` · peeing on trampoline · peeing on trampoline 50/mo (DataForSEO, 2026-12-16; also: trampoline pee 40; was: peeing on trampoline)
+- [ ] 042 · `classes/bladder-leaks-week-5` · bladder control exercises (title from the app) · bladder control exercises 2400/mo (DataForSEO, 2026-12-16; also: exercises for bladder leakage 590; title stays the app's; was: Bladder leaks week 5)
 
 ### Menopause
 
-- [ ] 043 · `tools/perimenopause-quiz` · perimenopause quiz free no email
-- [ ] 044 · `tools/menopause-symptoms-checklist` · menopause symptoms checklist printable
-- [ ] 045 · `made-for-you/perimenopause` · pelvic floor perimenopause
+- [ ] 043 · `tools/perimenopause-quiz` · perimenopause quiz · perimenopause quiz 1900/mo (DataForSEO, 2026-12-16; also: am i in perimenopause quiz 590; "perimenopause test" has 12100 but people mean a lab test, so it stays out of the title: use it once in the FAQ, saying the quiz is not a test; was: perimenopause quiz free no email)
+- [ ] 044 · `tools/menopause-symptoms-checklist` · perimenopause symptoms checklist · perimenopause symptoms checklist 1000/mo (DataForSEO, 2026-12-16; also: menopause symptoms checklist 260; was: menopause symptoms checklist printable)
+- [ ] 045 · `made-for-you/perimenopause` · perimenopause incontinence · perimenopause incontinence 390/mo (DataForSEO, 2026-12-16; also: perimenopause bladder problems 110; was: pelvic floor perimenopause)
 - [x] 046 · `made-for-you/menopause` · pelvic floor menopause (written as priority page P4: tick it with P4)
-- [ ] 047 · `made-for-you/women-over-50` · pelvic floor exercises for women over 50
-- [ ] 048 · `classes/menopause` · menopause class (status: soon)
-- [ ] 049 · `compare/emsella-vs-kegels` · emsella vs kegels
+- [ ] 047 · `made-for-you/women-over-50` · pelvic floor exercises for seniors · pelvic floor exercises for seniors 140/mo (DataForSEO, 2026-12-16; also: pelvic floor exercises for women over 50 90; was: pelvic floor exercises for women over 50)
+- [ ] 048 · `classes/menopause` · menopause exercises (status: soon) · menopause exercises 720/mo (DataForSEO, 2026-12-16; also: menopause workout 720, exercise for menopause 720; class title stays the app's; was: menopause class)
+- [ ] 049 · `compare/emsella-vs-kegels` · emsella chair vs kegels · emsella chair vs kegels 8100/mo (DataForSEO, 2026-12-16; 8100 is "emsella chair"; also: emsella chair reviews 480, emsella chair cost 210, does emsella work 110; was: emsella vs kegels)
 
 ### Everyday bladder
 
-- [ ] 050 · `tools/how-often-should-you-pee` · how many times a day should you pee female (Dr. Kivlin, confirmed November 2026: balance, pale yellow urine; clearer urine irritates less; sip steadily, drink after waking, stop 2 to 3 hours before bed)
+- [ ] 050 · `tools/how-often-should-you-pee` · how many times a day should you pee (Dr. Kivlin, confirmed November 2026: balance, pale yellow urine; clearer urine irritates less; sip steadily, drink after waking, stop 2 to 3 hours before bed) · how many times a day should you pee 14800/mo (DataForSEO, 2026-12-16; also: how often should you pee 9900, how often should you urinate 9900; was: how many times a day should you pee female)
 - [ ] 051 · `tools/nighttime-pee-checker` · how often should you pee at night
 - [ ] 052 · `tools/bladder-irritants-checker` · bladder irritants list
 - [ ] 053 · `tools/caffeine-and-bladder-calculator` · caffeine bladder urgency
@@ -676,3 +676,11 @@ Every Monday, "Healthclass · Blog · weekly topics" does the same for the next 
 - [ ] 152 · `tools/water-intake-calculator` · water intake calculator by weight / does drinking more water help overactive bladder (Dr. Kivlin, confirmed November 2026: aim for balance, pale yellow urine; too little and too much both hurt; caffeine: scale back, keep what you love)
 - [ ] 153 · `tools/bristol-stool-chart` · bristol stool chart
 - [x] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version) (done in `tools/12-week-pelvic-floor-plan`)
+
+## DataForSEO spend
+
+Read from the `cost` field of each API answer. Balance read right after.
+
+| Date | What | Keywords | Cost (USD) | Balance after (USD) |
+|---|---|---|---|---|
+| 2026-12-16 | Google Ads search volume, 1 call, lines 036 to 050 | 75 | 0.09 | 49.902 |
