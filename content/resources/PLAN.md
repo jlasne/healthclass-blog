@@ -11,7 +11,7 @@ switch follows the same rule: see "The app launch is the founder's call" below.
 
 ## Handover (2026-12-16)
 
-From December 17, 2026, the daily task "Healthclass · Blog · page of the day" (07:39, Paris time) runs in the chat
+From December 17, 2026, the daily task "Healthclass · Blog · page of the day" (06:47, Paris time) runs in the chat
 "HEALTHCLASS : BLOG". This section holds what the earlier chat knew that the rest of this file does not say. Read it
 first, then the whole file. Where this section and the task's stored prompt differ, this section wins.
 
@@ -52,10 +52,10 @@ These add to "The rules" below.
 - **Her role.** "Created by Dr. Kivlin" is fine. Avoid "taught by" on new pages. Never write that she wrote, reviewed
   or approved a page.
 - **Safest option.** When a choice is open, take the safest one (founder, December 5, 2026).
-- **The newsletter is off limits for this task.** On December 13, 2026, the founder asked to stop the newsletter
-  automation, then to keep the welcome email and the inactive-reader automation. Later the founder restarted the
-  Class Notes autopilot (commit `2af7afa`, first send Wednesday December 16, 12:00 New York). The newsletter chat owns
-  all of it.
+- **The newsletter is off limits for this task.** The welcome email stays on. The old inactive-reader automations
+  are deleted: the 4-tag system (`lib/newsletter-status.ts`) and the 2 "Last chance" automations replace them
+  (founder, December 16, 2026). The Class Notes autopilot runs again (commit `2af7afa`, first send Wednesday
+  December 16, 12:00 New York). The newsletter tasks of the same chat own all of it.
 - **The report.** French, tl;dr, decisions and key facts only. No em dashes, sentences under 30 words, a number
   instead of an adjective, no weasel words, simple words, no technical terms. Say what is done, not what is not.
 
