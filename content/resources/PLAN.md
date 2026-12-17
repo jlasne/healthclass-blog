@@ -88,7 +88,7 @@ These add to "The rules" below.
 - **December 17:** 06:47 list line 036, `made-for-you/leak-when-you-run`. 14:47 Kegel page
   `kegel-exercises/transverse-abdominis-march`.
 - **December 18:** 06:47 list line 037, `made-for-you/runners`. 14:47 Kegel page `kegel-exercises/heel-slides`.
-- **The NHS queue,** oldest first: `classes/quick-flicks`, `classes/pelvic-floor-101`, `tools/kegel-plan-by-age`.
+- **The NHS queue,** oldest first: `classes/pelvic-floor-101`, `tools/kegel-plan-by-age` (`classes/quick-flicks` done December 17).
 - **Monday December 21:** the first weekly report from PostHog.
 - **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. It waits for Dr. Kivlin to
   read and sign it. The founders then send it (contacts doc, email 2).
