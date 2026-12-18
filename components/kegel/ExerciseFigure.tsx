@@ -8,6 +8,7 @@ import { HumanBallSqueeze } from './HumanBallSqueeze';
 import { HumanBreathing } from './HumanBreathing';
 import { HumanBreathing360 } from './HumanBreathing360';
 import { HumanBridge } from './HumanBridge';
+import { HumanHeelSlide } from './HumanHeelSlide';
 import { HumanKegelLying } from './HumanKegelLying';
 import { HumanKegelSitting } from './HumanKegelSitting';
 import { HumanKegelStanding } from './HumanKegelStanding';
@@ -22,6 +23,7 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
   'human-breathing-360': 'Your pelvic floor drops a little as your ribs widen.',
   'human-bridge': 'Your pelvic floor lifts first. Then your hips rise.',
+  'human-heel-slide': 'Your pelvic floor lifts with a light Kegel as your belly turns on. It stays up while the heel slides out and back.',
   'human-kegel-lying': 'Your pelvic floor lifts as you squeeze and drops as you let go.',
   'human-kegel-sitting': 'Your pelvic floor lifts off the seat as you squeeze and drops as you let go.',
   'human-kegel-standing': 'Your pelvic floor lifts as you squeeze, against the most weight, and drops as you let go.',
@@ -36,6 +38,7 @@ export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge>
   'human-breathing': HumanBreathing,
   'human-breathing-360': HumanBreathing360,
   'human-bridge': HumanBridge,
+  'human-heel-slide': HumanHeelSlide,
   'human-kegel-lying': HumanKegelLying,
   'human-kegel-sitting': HumanKegelSitting,
   'human-kegel-standing': HumanKegelStanding,
