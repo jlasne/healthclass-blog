@@ -19,7 +19,7 @@ function priceLine() {
 }
 
 export const appFacts = {
-  checked: '2026-12-10',
+  checked: '2026-12-18',
   maker: 'Dr. Kivlin, board-certified urologist',
   price: priceLine(),
   trial: 'Week 1 is open to everyone',
@@ -35,7 +35,7 @@ export const appFacts = {
   device: 'No device: you train with your own muscles',
   feedback: 'No sensor: you follow the cues on screen and answer daily check-ins',
   languages: 'English',
-  privacy: 'Your health answers and your log stay on your phone. No ads.',
+  privacy: 'Your log stays on your phone. No ads.',
   after: 'A plan for life made from your 6 weeks, and a routine on the days you pick',
   postpartum: 'A postpartum program is still to come. In the 6 weeks after birth, the app asks you to check with your doctor first',
 } as const;
