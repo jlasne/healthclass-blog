@@ -511,7 +511,7 @@ answer) and the balance after in "DataForSEO spend" at the end of this file. Lin
 ### Running and jumping
 
 - [x] 036 · `made-for-you/leak-when-you-run` · peeing while running · peeing while running 320/mo (DataForSEO, 2026-12-16; also: pee when running 320, incontinence when running 210; was: leaking when running)
-- [ ] 037 · `made-for-you/runners` · pelvic floor exercises for runners · pelvic floor exercises for runners 390/mo (DataForSEO, 2026-12-16; also: pelvic floor exercises for running 140; was: pelvic floor exercises for runners)
+- [x] 037 · `made-for-you/runners` · pelvic floor exercises for runners · pelvic floor exercises for runners 390/mo (DataForSEO, 2026-12-16; also: pelvic floor exercises for running 140; was: pelvic floor exercises for runners)
 - [ ] 038 · `made-for-you/postpartum-runners` · postpartum running · postpartum running 390/mo (DataForSEO, 2026-12-16; also: return to running postpartum 170, running after pregnancy 90; was: pelvic floor exercises postpartum running)
 - [ ] 039 · `tools/return-to-running-postpartum-test` · return to running after pregnancy · return to running after pregnancy 10/mo (DataForSEO, 2026-12-16; the test wordings had no measurable volume; was: return to running postpartum test)
 - [ ] 040 · `made-for-you/leak-when-you-jump` · peeing when jumping · peeing when jumping 70/mo (DataForSEO, 2026-12-16; also: pee when i jump 70; was: bladder leaks when jumping)
