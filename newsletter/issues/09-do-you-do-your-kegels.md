@@ -25,17 +25,17 @@ The trials that show Kegels work ran 3 to 6 months. Strength and healing come fr
 
 Aim for at least 8 squeezes 3 times a day. After week 12 you can keep it to 3 days a week.
 
-**Try it today: pick your 3 anchors**
+**Try it today: 1 minute after your coffee**
 
-Think of 3 things you do every day without fail. Your morning coffee. Washing your hands before lunch or getting into bed at night.
+After your next coffee, do 1 set of 8 Kegels. Squeeze and lift for 3 seconds, then let go for 3 seconds. That is 8 times in under 1 minute.
 
-Each one is now a cue. Do 8 lifts right there. Write the 3 on a sticky note and put it on your mirror.
+Repeat it after coffee all week. The goal is not a long workout but a habit you do without thinking.
 
 **A question I hear in clinic**
 
 "I missed a whole week. Did I lose everything?"
 
-No, a missed week is a pause and not a restart. Do 1 set of 8 today and build back to 3 sets a day over the next week.
+No, you restart small with 1 set of 8 Kegels today: 3 seconds squeeze and 3 seconds rest. Tomorrow add a second set after lunch. In 3 days you are back to 3 sets a day.
 
 **Thank you for the warm welcome**
 
@@ -43,8 +43,8 @@ Since December 16 our team has read every message and answered each one.
 
 Staying regular is the hard part. That is why we built the Health Class app. It turns Kegels into a daily habit that grows with you, from 2 second holds in week 1 to 8 seconds by week 6. It has 2 classes of 6 weeks: Pelvic Floor 101 and Bladder leaks.
 
-A new Kegel exercise goes up on the site every day with a drawing of each move: [see the daily Kegel exercises](https://www.healthclass.app/resources/kegel-exercises)
-
 Get it on your phone: [download the Health Class app](https://healthclass.app/nl)
+
+A new Kegel exercise goes up on the site every day with a drawing of each move: [see the daily Kegel exercises](https://www.healthclass.app/resources/kegel-exercises)
 
 Dr. Kivlin
