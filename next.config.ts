@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       { source: '/live', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/live/access', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/qa/access', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // /test/screens: every screen of the programs for Dr. Kivlin's review, encrypted behind a password (public/test)
+      { source: '/test/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       // the cats and the fonts never change under the same name
       { source: '/cats/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
     ];
@@ -53,6 +55,8 @@ const nextConfig: NextConfig = {
       { source: '/app', destination: '/', permanent: true },
       { source: '/rss.xml', destination: '/feed.xml', permanent: true },
       { source: '/download', destination: '/', permanent: true },
+      // /test/screens: its page is a file in public/ (Cloudflare serves files as they are, no folder index)
+      { source: '/test/screens', destination: '/test/screens/index.html', permanent: false },
     ].map((r) => (isCode(r.source) ? { ...r, missing: notMagicHost } : r));
   },
 };
