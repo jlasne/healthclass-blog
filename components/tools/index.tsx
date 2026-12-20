@@ -14,6 +14,7 @@ import { BladderSchedule } from './BladderSchedule';
 import { PostpartumWeeks } from './PostpartumWeeks';
 import { ProgramQuiz } from './ProgramQuiz';
 import { TwelveWeekPlan } from './TwelveWeekPlan';
+import { RunReadyCheck } from './RunReadyCheck';
 
 const page = (ref: string, fallback: string) => resolve(ref)?.path ?? fallback;
 const letter = (slug: string) => (getArticle(slug) ? `/letters/${slug}` : undefined);
@@ -49,6 +50,21 @@ export function Tool({ id }: { id: string }) {
           plan: resolve('tools/kegel-plan-by-age')?.path,
           pregnancy: letter('pelvic-floor-exercises-pregnancy'),
           weeks: resolve('tools/weeks-postpartum-calculator')?.path,
+        }}
+      />
+    );
+  }
+  if (id === 'return-to-running-postpartum-test') {
+    return (
+      <RunReadyCheck
+        links={{
+          basics: page('classes/pelvic-floor-101', '/resources/classes'),
+          runners: resolve('made-for-you/postpartum-runners')?.path,
+          leakRun: resolve('made-for-you/leak-when-you-run')?.path,
+          weeks: resolve('tools/weeks-postpartum-calculator')?.path,
+          postpartum: resolve('made-for-you/postpartum')?.path,
+          knack: resolve('kegel-exercises/the-knack')?.path,
+          kegels: letter('how-to-do-kegels-correctly'),
         }}
       />
     );
