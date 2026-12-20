@@ -14,6 +14,7 @@ import { HumanKegelLying } from './HumanKegelLying';
 import { HumanKegelSitting } from './HumanKegelSitting';
 import { HumanKegelStanding } from './HumanKegelStanding';
 import { HumanKnack } from './HumanKnack';
+import { HumanObliquePress } from './HumanObliquePress';
 import { HumanPelvicTilt } from './HumanPelvicTilt';
 import { HumanTaMarch } from './HumanTaMarch';
 import s from './kegel.module.css';
@@ -30,6 +31,7 @@ const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-kegel-sitting': 'Your pelvic floor lifts off the seat as you squeeze and drops as you let go.',
   'human-kegel-standing': 'Your pelvic floor lifts as you squeeze, against the most weight, and drops as you let go.',
   'human-knack': 'Your pelvic floor lifts first, stays up through the cough, and drops as you let go.',
+  'human-oblique-press': 'Your hand and knee press into each other, and the knee barely moves. A light Kegel lifts your pelvic floor with it.',
   'human-pelvic-tilt': 'Your low back flattens as your belly draws in. A light Kegel lifts your pelvic floor with it.',
   'human-ta-march': 'Your pelvic floor lifts with a light Kegel as your belly tightens. Then your foot comes up.',
 };
@@ -46,6 +48,7 @@ export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge>
   'human-kegel-sitting': HumanKegelSitting,
   'human-kegel-standing': HumanKegelStanding,
   'human-knack': HumanKnack,
+  'human-oblique-press': HumanObliquePress,
   'human-pelvic-tilt': HumanPelvicTilt,
   'human-ta-march': HumanTaMarch,
 };
