@@ -4,13 +4,14 @@
 // (the first 6 weeks; advice at the postnatal check before high-impact exercise such as running), the birth (NHS: a
 // caesarean or a complicated birth takes longer; NICE NG210 1.3.12: supervised training after forceps, vacuum or an anal
 // sphincter injury), mood (Deering 2024: change the plan for mental health; NHS: talk to your midwife, health visitor or
-// GP), then the 7 moves of the readiness checklist in the 2026 guide by James, Donnelly, Moore et al. (no pain,
-// heaviness, dragging or leak). The best result is "ask about a walk-run start": never a clearance to run. It never
+// GP), then the 7 moves of the load and impact assessment (Goom, Donnelly, Brockwell 2019; collected again in the 2024 guide
+// by James et al.): no pain, heaviness, dragging or leak. Before 3 months the best result is "keep building" (Goom 2019:
+// running is not advisable before 3 months postnatal). The best result is "ask about a walk-run start": never a clearance to run. It never
 // diagnoses: the result says so. Built from ProgramQuiz: the same card, option tiles and result block. Nothing is sent or saved.
 import { useState } from 'react';
 import { GetApp } from '../Waitlist';
 
-type Result = 'doctor' | 'early' | 'check' | 'mood' | 'build' | 'try' | 'ready';
+type Result = 'doctor' | 'early' | 'check' | 'mood' | 'build' | 'try' | 'soon' | 'ready';
 export type RunReadyLinks = {
   basics: string; runners?: string; leakRun?: string; weeks?: string; postpartum?: string; knack?: string; kegels?: string;
 };
@@ -64,7 +65,8 @@ const RESULTS: Record<Result, { cat: string; t: [string, string, string]; p: str
   check: { cat: 'think', t: ['Ask your ', 'doctor or midwife', ' first.'], p: 'The NHS says to get advice at your postnatal check before high-impact exercise, such as running. After a C-section or a complicated birth, recovery takes longer. Bring this page and ask when you can start.' },
   mood: { cat: 'think', t: ['Talk to ', 'someone you trust', ' first.'], p: 'Low mood is common after a baby, and help works. The NHS asks you to talk to your midwife, health visitor or doctor. Gentle walks can lift your mood. Your run can wait a few weeks.' },
   build: { cat: 'stretch', t: ['Build your ', 'base', ' first.'], p: 'A move that brings pain, heaviness or a leak means your body needs more time. Keep walking, do your pelvic floor exercises 3 times a day, and add strength work. Stay at this stage a little longer, then try the moves again.' },
-  try: { cat: 'think', t: ['Try the ', '7 moves', ' first.'], p: 'The moves show how your pelvic floor copes with impact. Try them on a day you feel fresh, with an empty bladder, near a wall for balance. Stop at the first sign of pain, heaviness or a leak.' },
+  try: { cat: 'think', t: ['Try the ', '7 moves', ' first.'], p: 'The moves show how your pelvic floor copes with impact. A pelvic health physical therapist can go through them with you. If you try them alone, stand near a wall and stop at the first sign of pain, heaviness or a leak.' },
+  soon: { cat: 'stretch', t: ['Keep building, run ', 'after 3 months', '.'], p: 'Your answers look good. A 2019 UK guideline for health professionals says running is not advisable before 3 months after the birth. Keep walking, keep your pelvic floor set, and add strength work until then.' },
   ready: { cat: 'cheer', t: ['Ask about a ', 'walk-run start', '.'], p: 'Your answers fit the first steps that experts agree on: a walk-run start, small steps up, and strength work alongside. Keep your pelvic floor exercises going. Go back a step if pain, heaviness or a leak shows up.' },
 };
 
@@ -83,7 +85,7 @@ export function RunReadyCheck({ links }: { links: RunReadyLinks }) {
     if (id === 'check') return v === 'no' ? setResult('check') : setPath([...path, 'birth']);
     if (id === 'birth') return setPath([...path, 'mood']);
     if (id === 'mood') return v === 'yes' ? setResult('mood') : setPath([...path, 'moves']);
-    return setResult(v === 'yes' ? 'ready' : v === 'some' ? 'build' : 'try');
+    return setResult(v === 'yes' ? (a.weeks === 'late' ? 'ready' : 'soon') : v === 'some' ? 'build' : 'try');
   };
 
   if (result) {
@@ -94,14 +96,14 @@ export function RunReadyCheck({ links }: { links: RunReadyLinks }) {
       csection: 'After a C-section, the NHS says recovery takes longer. Tell your doctor you plan to run, and go slowly with belly exercises.',
       other: 'After a complicated birth, the NHS says recovery takes longer. Tell your doctor you plan to run.',
     };
-    const extra = (result === 'build' || result === 'try' || result === 'ready') ? birth[a.birth] : undefined;
+    const extra = (result === 'build' || result === 'try' || result === 'soon' || result === 'ready') ? birth[a.birth] : undefined;
     const more: [string | undefined, string][] = [];
-    if (result === 'ready' || result === 'build' || result === 'try') more.push([links.runners, 'Postpartum running: how to build back'], [links.leakRun, 'If you leak on a run: peeing while running']);
-    if (result === 'build' || result === 'ready') more.push([links.knack, 'The Knack: squeeze before impact']);
+    if (result === 'ready' || result === 'soon' || result === 'build' || result === 'try') more.push([links.runners, 'Postpartum running: how to build back'], [links.leakRun, 'If you leak on a run: peeing while running']);
+    if (result === 'build' || result === 'soon' || result === 'ready') more.push([links.knack, 'The Knack: squeeze before impact']);
     if (result === 'early') more.push([links.weeks, 'How many weeks postpartum are you?'], [links.kegels, 'A letter: how to do Kegels the right way']);
     if (result === 'check' || result === 'doctor' || result === 'mood') more.push([links.postpartum, 'For new moms whose pelvic floor feels different']);
     const shown = more.filter(([href]) => href) as [string, string][];
-    const main = result === 'build' || result === 'try' || result === 'early' || result === 'ready';
+    const main = result === 'build' || result === 'try' || result === 'soon' || result === 'early' || result === 'ready';
     return (
       <div className="tool tool--done" aria-live="polite">
         <div className="tool__res">
