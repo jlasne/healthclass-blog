@@ -515,7 +515,7 @@ answer) and the balance after in "DataForSEO spend" at the end of this file. Lin
 - [x] 037 · `made-for-you/runners` · pelvic floor exercises for runners · pelvic floor exercises for runners 390/mo (DataForSEO, 2026-12-16; also: pelvic floor exercises for running 140; was: pelvic floor exercises for runners)
 - [x] 038 · `made-for-you/postpartum-runners` · postpartum running · postpartum running 390/mo (DataForSEO, 2026-12-16; also: return to running postpartum 170, running after pregnancy 90; was: pelvic floor exercises postpartum running)
 - [x] 039 · `tools/return-to-running-postpartum-test` · return to running after pregnancy · return to running after pregnancy 10/mo (DataForSEO, 2026-12-16; the test wordings had no measurable volume; was: return to running postpartum test)
-- [ ] 040 · `made-for-you/leak-when-you-jump` · peeing when jumping · peeing when jumping 70/mo (DataForSEO, 2026-12-16; also: pee when i jump 70; was: bladder leaks when jumping)
+- [x] 040 · `made-for-you/leak-when-you-jump` · peeing when jumping · peeing when jumping 70/mo (DataForSEO, 2026-12-16; also: pee when i jump 70; was: bladder leaks when jumping)
 - [ ] 041 · `made-for-you/trampoline-moms` · peeing on trampoline · peeing on trampoline 50/mo (DataForSEO, 2026-12-16; also: trampoline pee 40; was: peeing on trampoline)
 - [ ] 042 · `classes/bladder-leaks-week-5` · bladder control exercises (title from the app) · bladder control exercises 2400/mo (DataForSEO, 2026-12-16; also: exercises for bladder leakage 590; title stays the app's; was: Bladder leaks week 5)
 
