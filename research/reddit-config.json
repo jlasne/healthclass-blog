@@ -1,6 +1,7 @@
 {
+ "project": "healthclass",
  "updated": "2026-12-21",
- "note": "2026-12-21 after the test file: 'leaking' replaced by 'bladder leaks' (5 of 6 'leaking' posts were anal or off topic); 'diastasis recti' swapped for 'perifit' to catch app and device talk; test run showed 9 of 19 r/PelvicFloor posts are male, the other 4 subs are women-focused.",
+ "note": "2026-12-21 after the test file: 'leaking' replaced by 'bladder leaks' (5 of 6 'leaking' posts were anal or off topic); 'diastasis recti' swapped for 'perifit' to catch app and device talk; test run showed 9 of 19 r/PelvicFloor posts are male, the other 4 subs are women-focused. 2026-12-21: Reddit-wide search per keyword added (finds new subreddits and question titles for FAQ sections).",
  "subs": [
   "PelvicFloor",
   "Menopause",
