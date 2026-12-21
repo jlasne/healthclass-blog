@@ -5,10 +5,12 @@
 // Privacy: no cookies and no local storage (memory only), no session replay, no autocapture, no form text, no IP kept
 // (set in the PostHog project), no person profiles. See /privacy#website.
 // Events: $pageview (with the campaign labels of the link, e.g. utm_campaign=tool-kegel-timer), $pageleave,
-// tool_used (first click in a free tool, per page view), letters_signup (MailCheap's form reports a signup).
+// tool_used (first click in a free tool, per page view), cta_click (a click on the "Get the free letters" button,
+// with the page it came from), letters_signup (MailCheap's form reports a signup: { type: 'mailcheap:joined' }).
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type { PostHog } from 'posthog-js';
+import { lettersCta } from '@/lib/site';
 
 const KEY = 'phc_wdCrnPX4bPB5W4UL6Mb9Swc9f8ju4FAexMo6N5sarv5U';
 const HOST = 'https://eu.i.posthog.com';
@@ -52,6 +54,8 @@ export function PostHogTracker() {
     if (!isTracked(path)) return;
     let used = false;
     const onClick = (e: MouseEvent) => {
+      const cta = (e.target as HTMLElement | null)?.closest?.(`a[href="${lettersCta.href}"]`) as HTMLAnchorElement | null;
+      if (cta) load().then((p) => p.capture('cta_click', { cta: 'letters', place: cta.closest('header') ? 'header' : 'page', path }, { send_instantly: true, transport: 'sendBeacon' }));
       const box = (e.target as HTMLElement | null)?.closest?.('[data-tool]') as HTMLElement | null;
       if (!box || used) return;
       used = true;
@@ -61,7 +65,7 @@ export function PostHogTracker() {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== 'https://mailcheap.ai') return;
       const t = String((e.data as { type?: string } | null)?.type ?? '');
-      if (/subscrib|signup|success/i.test(t)) load().then((p) => p.capture('letters_signup', { path }));
+      if (/joined|subscrib|signup|success/i.test(t)) load().then((p) => p.capture('letters_signup', { path }));
     };
     load().then((p) => p.capture('$pageview', { $current_url: window.location.href }));
     document.addEventListener('click', onClick);
