@@ -91,8 +91,9 @@ These add to "The rules" below.
 - **December 19:** 06:47 list line 038, `made-for-you/postpartum-runners`. 14:47 Kegel page `kegel-exercises/gentle-crunch`.
 - **The NHS queue,** oldest first: `compare/kegels-vs-pelvic-floor-exercises`, then `made-for-you/desk-workers`, `tools/bladder-diary` (`classes/printable-pelvic-floor-exercises` done December 21, `classes/quick-flicks` done December 17, `classes/pelvic-floor-101` December 18, `tools/kegel-plan-by-age` December 19, `tools/fiber-calculator` December 20).
 - **Monday December 21:** the first weekly report from PostHog.
-- **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. It waits for Dr. Kivlin to
-  read and sign it. The founders then send it (contacts doc, email 2).
+- **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. Dr. Kivlin signed it
+  (founder, December 20, 2026). The offer went to NAFC and Bladder & Bowel Community on December 20, 2026: send the
+  article when one says yes.
 - **The contacts doc** (link in "For the founders"): update it when one of these pages changes:
   `compare/best-pelvic-floor-app-for-women`, `compare/pelvic-floor-app-prices`, `compare/best-pelvic-floor-app-postpartum`,
   `made-for-you/postpartum`, `compare/elvie-trainer-vs-perifit`, `compare/squeezy-vs-perifit-vs-elvie`,
@@ -105,7 +106,7 @@ These add to "The rules" below.
 
 - **019, the weak or tight quiz:** waits for Dr. Kivlin to confirm the path for a tight pelvic floor.
 - **Her 3 unsourced numbers** ("1 in 2", "6.5 years", "6 to 7 months"): wait for her sources.
-- **The guest article:** waits for her signature.
+- **The guest article:** signed December 20, 2026. Offer sent to NAFC and Bladder & Bowel Community, waiting for a yes.
 - **Google Play:** no listing yet (404). Report it, change nothing.
 
 ### The last 7 days (December 10 to 16, 2026)
@@ -255,7 +256,7 @@ In this order, one item each, each its own commit:
 - The sites to contact and what to send them live in the founders' doc "Healthclass : sites à contacter"
   (https://claude.ai/artifact/SbH73kEjoh8rvkDs9GiUaU). When a page it cites changes, or the founders say the app is out (add the store link then),
   update the doc and say it in the report.
-- `outreach/guest-article-nafc.md` (written December 7, 2026, waiting for her to read and sign): a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
+- `outreach/guest-article-nafc.md` (written December 7, 2026, signed December 20, 2026, offer sent the same day): a guest article in Dr. Kivlin's name for the NAFC and Bladder & Bowel Community,
   on topic 1 of the doc's email 2 (the Knack), by December 12, 2026 (she gave her GO), so it goes out within 1 week of a
   yes. Facts from the site's pages only, every number with its source, no medical advice, "Education, not medical
   advice" at the end. When a site picks topic 2 or 3, write that one next.
