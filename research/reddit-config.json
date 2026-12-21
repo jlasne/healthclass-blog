@@ -1,7 +1,38 @@
 {
-  "updated": "2026-12-21",
-  "note": "Read by the weekly Reddit collection (Chrome agent, Thursday). Updated every Friday by the weekly topics task: core keywords stay, test keywords rotate.",
-  "subs": ["PelvicFloor", "Menopause", "Perimenopause", "beyondthebump", "BabyBumps"],
-  "core_keywords": ["kegel", "leaking", "prolapse", "pelvic floor physio", "pelvic floor app"],
-  "test_keywords": ["pee when sneeze", "diastasis recti", "tight pelvic floor", "postpartum incontinence", "bladder urgency"]
+ "updated": "2026-12-21",
+ "note": "2026-12-21 after the test file: 'leaking' replaced by 'bladder leaks' (5 of 6 'leaking' posts were anal or off topic); 'diastasis recti' swapped for 'perifit' to catch app and device talk; test run showed 9 of 19 r/PelvicFloor posts are male, the other 4 subs are women-focused.",
+ "subs": [
+  "PelvicFloor",
+  "Menopause",
+  "Perimenopause",
+  "beyondthebump",
+  "BabyBumps"
+ ],
+ "core_keywords": [
+  "kegel",
+  "bladder leaks",
+  "prolapse",
+  "pelvic floor physio",
+  "pelvic floor app"
+ ],
+ "test_keywords": [
+  "pee when sneeze",
+  "postpartum incontinence",
+  "bladder urgency",
+  "tight pelvic floor",
+  "perifit"
+ ],
+ "history": [
+  {
+   "date": "2026-12-21",
+   "added": [
+    "bladder leaks",
+    "perifit"
+   ],
+   "dropped": [
+    "leaking",
+    "diastasis recti"
+   ]
+  }
+ ]
 }
