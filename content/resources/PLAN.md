@@ -89,7 +89,7 @@ These add to "The rules" below.
   `kegel-exercises/transverse-abdominis-march`.
 - **December 18:** 06:47 list line 037, `made-for-you/runners`. 14:47 Kegel page `kegel-exercises/heel-slides`.
 - **December 19:** 06:47 list line 038, `made-for-you/postpartum-runners`. 14:47 Kegel page `kegel-exercises/gentle-crunch`.
-- **The NHS queue,** oldest first: `compare/kegels-vs-pelvic-floor-exercises`, then `made-for-you/desk-workers`, `tools/bladder-diary` (`classes/printable-pelvic-floor-exercises` done December 21, `classes/quick-flicks` done December 17, `classes/pelvic-floor-101` December 18, `tools/kegel-plan-by-age` December 19, `tools/fiber-calculator` December 20).
+- **The NHS queue,** oldest first: `made-for-you/desk-workers`, then `tools/bladder-diary` (`compare/kegels-vs-pelvic-floor-exercises` done December 22, `classes/printable-pelvic-floor-exercises` done December 21, `classes/quick-flicks` done December 17, `classes/pelvic-floor-101` December 18, `tools/kegel-plan-by-age` December 19, `tools/fiber-calculator` December 20).
 - **Monday December 21:** the first weekly report from PostHog.
 - **The NAFC guest article** (`outreach/guest-article-nafc.md`): written December 7, 2026. Dr. Kivlin signed it
   (founder, December 20, 2026). The offer went to NAFC and Bladder & Bowel Community on December 20, 2026: send the
