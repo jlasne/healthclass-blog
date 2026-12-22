@@ -4,6 +4,16 @@ Written by the write task (Tuesday and Saturday). Rates are on delivered emails,
 
 ## Lessons
 
+### 2026-12-22 (for the issue of 2026-12-23)
+
+Ranked on open rate and click rate together (rank on each, ranks added). Best: "It's live. And you're first." (rank sum 2). Worst: "56 versus 6" (rank sum 7, tied with "Find your leak type in 3 questions", which wins the tie on click rate: 6.84% against 5.47%). The Dec 20 issue is left out: its numbers are not complete.
+
+- **Keep:** 1 ask target only (the sender adds the sources link). "It's live. And you're first." had 1 link only and got the best open rate (71.8%) and the best click rate (14.66%, 116 of 791) of the 4.
+- **Stop:** an ask to read about the evidence. Ask her to do something on the page instead (a test, a count, an exercise). In "56 versus 6", 44 of 1,005 clicked the main link (4.4%). The exercise letter got 49 of 622 (7.9%).
+- **Caution:** the launch letter was a one-time event, sent to the "Newsletter readers" segment (791). Part of its lead comes from the news, not the format.
+- **Spam complaints:** Dec 20 ("Kegels don't work unless you do them daily") had 1 complaint, from Outlook: 1 of 771 = 0.13%, above 0.08%. That issue had an app link (2nd app pitch in 4 days) and 2 ask targets against 1 in earlier issues. What the Dec 23 issue changes: no app line, 1 ask target (the resource page, top and end), and a subject the body keeps.
+- No "## Week of" sections exist yet.
+
 ### 2026-12-19 (for the issue of 2026-12-20)
 
 Ranked on open rate and click rate together (rank on each, ranks added). Best: "24 good Kegels beat 100 rushed ones" (rank sum 3). Worst: "56 versus 6" (rank sum 7).
@@ -22,3 +32,4 @@ Ranked on open rate and click rate together (rank on each, ranks added). Best: "
 | 2026-12-02 | 24 good Kegels beat 100 rushed ones | let-go-is-half-the-exercise | 622 | 57.7% | 8.68% | 4 | 0 (0%) | let-go letter (49) |
 | 2026-12-10 | 56 versus 6: the Kegel number to keep | 56-versus-6 | 1,005 | 52.3% | 5.47% | 11 | 2 (0.20%) | do-kegels-work letter (44) |
 | 2026-12-13 | Find your leak type in 3 questions | leak-type-quiz | 1,023 | 49.9% | 6.74% | 10 | 2 (0.20%) | leak type quiz (52) |
+| 2026-12-16 | It's live. And you're first. | health-class-app-launch | 791 | 71.8% | 14.66% | 8 | 1 (0.13%) | app download link (116) |
