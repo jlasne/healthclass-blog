@@ -1,6 +1,6 @@
 ---
 subject: "Fiber is key. Here's what I give every patient"
-preview: "1 banana is 3 grams. Your target is a range of 25 to 35 grams a day."
+preview: "61% of women with prolapse had strained on the toilet as young adults."
 slug: "fiber-what-i-give-every-patient"
 topic: "Fiber"
 cat: "write"
@@ -8,46 +8,42 @@ tone: "blush"
 ---
 Hi {{first_name|there}},
 
-Your pelvic floor feels every push you make on the toilet. Fiber keeps stool soft. So you push less [1].
+How hard do you push on the toilet? Your pelvic floor feels every one of those pushes.
 
-Here is the guide I hand every patient: [open my fiber guide and build your day](https://www.healthclass.app/dana-kivlin/fiber)
+Here is the guide I hand every patient to make those trips easy: [open my fiber guide](https://www.healthclass.app/dana-kivlin/fiber)
 
-My target for you is a range of 25 to 35 grams a day [1].
+Your pelvic floor has 2 jobs at the toilet. It holds things in all day. Then it has to let go so stool can pass.
 
-Grams mean little on their own. So here is what they look like on a plate [1]:
+Hard stool turns that into a fight. You strain. The push goes straight down onto your bladder and the muscles that hold your organs up.
 
-- **3 grams:** 1 banana, 1 large kiwi or 1 cup of cooked oatmeal.
-- **5.5 grams:** 1 pear.
-- **8 grams:** ½ cup of raspberries.
-- **15 grams:** 1 cup of cooked black beans.
+Over years, those pushes add up.
 
-Mix them up. Oatmeal with raspberries and lentils at lunch give you 17.6 grams. Add a pear and ½ cup of broccoli to reach 25.5 grams [1].
+In a 1994 study, 61% of women with prolapse had strained at stool as young adults. Among women with neither prolapse nor leaks, it was 4% [2].
 
-**Aim for the range, not a perfect number.**
+So I hand out fiber.
 
-You don't need to weigh every bite. A day at 27 grams counts as a good day. So does a day at 33.
+Fiber keeps stool soft, so it passes with less push. Less push means less load on your pelvic floor [1].
 
-Tracking is a check-in, not a test. It shows you where you stand and which food moves you the most.
+**Try it today: give your pelvic floor an easy exit**
 
-3 rules from my guide:
+1. Rest your feet on a low stool when you sit on the toilet [3].
+2. Check your fiber for 1 normal day in my guide. My target is a range of 25 to 35 grams [1].
 
-1. **Go slow.** Add a few grams a week so your body adjusts.
-2. **Drink water with it.** Water is the activator. Pale yellow urine is the sign of balance.
-3. **Food first.** Supplements alone are not enough.
-
-**Try it today: your fiber snapshot**
-
-Pick 1 normal day. Tick what you ate in my guide and see your total next to the range. Then choose 1 food from the list above to add next week.
+A range, not a perfect score. 1 pear is 5.5 grams and ½ cup of raspberries is 8 [1]. Add a few grams a week with water. Softer stool and less straining tell you it works [1].
 
 **A question I hear in clinic**
 
-"Why does a urologist care about fiber?"
+"I already do my exercises. Why does constipation matter?"
 
-Constipation makes you strain. Each push presses down on your bladder and pelvic floor. Less straining means a lower risk of leaks and prolapse [1].
+Training builds the muscle, while straining wears it down at the same time. You want both on your side: a trained pelvic floor and soft stool.
 
-Your day in the range starts with 1 normal day in my guide: [open my fiber guide and build your day](https://www.healthclass.app/dana-kivlin/fiber)
+**See a doctor if** constipation lasts more than 3 weeks, or you see blood in your stool.
+
+Give your pelvic floor an easy exit: [open my fiber guide](https://www.healthclass.app/dana-kivlin/fiber)
 
 Dr. Kivlin
 
 **Sources**
 1. Kivlin D. Fiber, the superfood: the fiber guide I give every patient. Health Class, 2026.
+2. Spence-Jones C, Kamm MA, Henry MM, Hudson CN. [Bowel dysfunction: a pathogenic factor in uterovaginal prolapse and urinary stress incontinence](https://pubmed.ncbi.nlm.nih.gov/8305390/). British Journal of Obstetrics and Gynaecology, 1994.
+3. NHS. [Constipation](https://www.nhs.uk/conditions/constipation/). Checked December 20, 2026.
