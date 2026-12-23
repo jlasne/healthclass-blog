@@ -10,13 +10,12 @@ export function StoreBlock() {
   return (
     <aside className="storeblock" aria-labelledby="store-block">
       <div className="storeblock__copy">
-        <span className="eyebrow">The app</span>
         <p id="store-block" className="storeblock__title">Health Class is on the App Store and Google Play.</p>
         <p className="storeblock__line">{appFacts.classes}, by {appFacts.maker}. {appFacts.price}.</p>
       </div>
       <div className="stores">
-        <a className="store" href={site.linkStores.appStore} rel="noopener" data-store="app_store"><Icon name="apple" /><span><small>Download on the</small><b>App Store</b></span></a>
-        <a className="store" href={site.linkStores.playStore} rel="noopener" data-store="google_play"><Icon name="play" /><span><small>Get it on</small><b>Google Play</b></span></a>
+        <a className="store" href={site.linkStores.appStore} rel="noopener" data-store="app_store"><Icon name="apple" /><span><b>App Store</b></span></a>
+        <a className="store" href={site.linkStores.playStore} rel="noopener" data-store="google_play"><Icon name="play" /><span><b>Google Play</b></span></a>
       </div>
     </aside>
   );

@@ -1367,7 +1367,7 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
 /* the small app block (components/StoreBlock.tsx): a quiet card above the letters, on comparisons only */
 .storeblock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 32px 0 8px; padding: 20px 22px; border-radius: 24px; background: var(--plum-mist); border: 1px solid var(--hair); }
 .storeblock__copy { flex: 1 1 280px; min-width: 0; }
-.storeblock__title { margin: 6px 0 4px; font: 600 clamp(19px, 2.2vw, 22px)/1.25 var(--serif); color: var(--plum-deep); text-wrap: balance; }
+.storeblock__title { margin: 0 0 4px; font: 600 clamp(19px, 2.2vw, 22px)/1.25 var(--serif); color: var(--plum-deep); text-wrap: balance; }
 .storeblock__line { margin: 0; font-size: 15px; line-height: 1.5; opacity: .82; }
 .storeblock .stores { flex: 0 0 auto; }
 @media (max-width: 520px) { .storeblock .stores { width: 100%; flex-wrap: nowrap; } .storeblock .store { flex: 1 1 0; justify-content: center; gap: 8px; padding: 0 10px; } .storeblock .store small { white-space: nowrap; font-size: 10px; } .storeblock .store b { font-size: 15px; white-space: nowrap; } }
