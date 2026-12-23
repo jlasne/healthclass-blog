@@ -10,7 +10,7 @@ Same design language as the app: paper, rose and plum, Playfair Display and Sour
 
 | Page | What |
 |---|---|
-| `/` | One goal: get the app (store buttons, QR code). Below: Dr. Kivlin, the letters, the lives |
+| `/` | The landing page (it no longer redirects to `/letters`). One goal: get the app (store buttons, QR code). Then what a pelvic floor does, the app in motion, the class week by week, Dr. Kivlin, the letters |
 | `/letters`, `/letters/<slug>` | The letter signup, then the archive with search. Each letter has a hand-drawn sketch, sources, FAQ, share image |
 | `/live` | The monthly live with Dr. Kivlin. Locked: a premium plan in the app + the free letter. One email field unlocks it |
 | `/dana-kivlin` | Dr. Kivlin in her own words: credentials, why the class, where to find her, podcasts |

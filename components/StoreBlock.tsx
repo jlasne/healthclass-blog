@@ -7,7 +7,7 @@ import { StoreButtons } from './StoreButtons';
 
 export function StoreBlock() {
   return (
-    <aside className="storeblock" aria-labelledby="store-block">
+    <aside className="storeblock" data-place="block" aria-labelledby="store-block">
       <div className="storeblock__copy">
         <p id="store-block" className="storeblock__title">Take the class on your phone.</p>
         <StoreButtons />

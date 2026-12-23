@@ -92,6 +92,11 @@ r = await hit('/?utm_source=ig&utm_medium=Story&utm_campaign=Launch%20Week!&utm_
 ok(r.clicks[0]?.properties.medium === 'story' && r.clicks[0]?.properties.campaign === 'launchweek' && r.clicks[0]?.properties.content.length === 40, 'medium, campaign and content are cleaned (lowercase, a-z 0-9 -, 40 characters)');
 r = await hit('/qr');
 ok(r.clicks[0]?.properties.source === 'qr', '/qr: source qr');
+ok(r.clicks.length === 2 && r.clicks[1].event === 'qr_scan' && r.clicks[1].api_key !== r.clicks[0].api_key, '/qr: 1 qr_scan more, to the website project');
+r = await hit('/qr', { ua: IPHONE });
+ok(r.clicks[1]?.properties.destination === 'app-store' && r.clicks[1]?.properties.platform === 'ios', '/qr on an iPhone: qr_scan to the App Store');
+r = await hit('/ig', { ua: IPHONE });
+ok(r.clicks.length === 1, '/ig: no qr_scan');
 r = await hit('/web', { ua: ANDROID });
 ok(r.clicks[0]?.properties.source === 'website' && r.clicks[0]?.properties.platform === 'android', '/web on Android: source website');
 

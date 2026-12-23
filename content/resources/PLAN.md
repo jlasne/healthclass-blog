@@ -7,7 +7,8 @@ Google suggests (checked on November 4, 2026), links to the other 3 families, an
 urologist program page also carry the app block above it (founder, 2026-12-23): see "The app is out" below.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
-**Hands off the landing page (founder, 2026-12-06).** Never change the home page (`app/page.tsx`), the home redirect in
+**Hands off the landing page (founder, 2026-12-06).** Since December 23, 2026 the home page is the landing page, with no
+redirect to `/letters`. Never change it (`app/page.tsx`, `components/AppShow.tsx`, `public/media/app`), the links in
 `proxy.ts`, the `/letters` page or their tests (`tests/proxy.mjs`). The founders change them in another chat. The app
 switch follows the same rule: see "The app is out, the switch stays off" below.
 

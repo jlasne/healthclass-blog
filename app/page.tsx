@@ -60,7 +60,7 @@ export default async function Home() {
   );
   return (
     <div className="lnd wrap">
-      <section className="lnd__hero">
+      <section className="lnd__hero" data-place="hero">
         <div>
           <h1 className="h1">Fewer leaks.<br />Stronger body.<br /><em>More confidence.</em></h1>
           <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
@@ -121,7 +121,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="lnd__app" id="get">
+      <section className="lnd__app" id="get" data-place="end">
         <div>
           <h2 className="h2">Get the app.<br /><em>Get confident as&nbsp;a&nbsp;woman.</em></h2>
           {get}

@@ -7,8 +7,11 @@
 // Events: $pageview (with the campaign labels of the link, e.g. utm_campaign=tool-kegel-timer), $pageleave,
 // tool_used (first click in a free tool, per page view), cta_click (a click on the "Get the free letters" button,
 // with the page it came from), letters_signup (MailCheap's form reports a signup: { type: 'mailcheap:joined' }).
-// store_click (founder, 2026-12-23): a click on an App Store or Google Play button of the app block ([data-store]),
-// with the store and the page. It is the only event sent from a page under a main page: no page view there.
+// store_click (founder, 2026-12-23): a click on an App Store or Google Play button ([data-store]), with the store, the
+// page and the place ([data-place]: hero or end on the home page, block in the app block). On a main page it carries the
+// same random id as the page view, so PostHog can tell how many visits end on a store. It is the only event sent from
+// a page under a main page: no page view there. cta_click with cta 'get_app' is the "Get the app" button of the header.
+// qr_scan comes from proxy.ts: a scan of the QR code of the home page.
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type { PostHog } from 'posthog-js';
@@ -52,13 +55,18 @@ function load() {
 }
 
 // the page leaves for the store at once, before posthog-js could load: this one event goes out as a plain beacon.
-// Anonymous like the rest: a new random id each time, no person profile.
-function storeClick(store: string, path: string) {
+// Anonymous like the rest: the random id of this visit (memory only, gone when she leaves), or a new one, no profile.
+function storeClick(store: string, place: string, path: string) {
   const body = JSON.stringify({
     api_key: KEY,
     event: 'store_click',
-    distinct_id: crypto.randomUUID(),
-    properties: { store, path, $process_person_profile: false, $lib: 'web-beacon' },
+    distinct_id: ph?.get_distinct_id() ?? crypto.randomUUID(),
+    properties: {
+      store, place, path,
+      $current_url: window.location.origin + path, $host: window.location.host, $pathname: path,
+      ...(ph ? { $session_id: ph.get_session_id() } : {}),
+      $process_person_profile: false, $lib: 'web-beacon',
+    },
   });
   navigator.sendBeacon(`${HOST}/i/v0/e/`, new Blob([body], { type: 'text/plain' }));
 }
@@ -69,7 +77,7 @@ export function PostHogTracker() {
     // the app block's store buttons: counted on every page, with the store and the page (nothing else on subpages)
     const onStore = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.('a[data-store]') as HTMLAnchorElement | null;
-      if (a) storeClick(a.dataset.store ?? '', path);
+      if (a) storeClick(a.dataset.store ?? '', (a.closest('[data-place]') as HTMLElement | null)?.dataset.place ?? 'page', path);
     };
     document.addEventListener('click', onStore);
     if (!isTracked(path)) return () => document.removeEventListener('click', onStore);
@@ -77,6 +85,8 @@ export function PostHogTracker() {
     const onClick = (e: MouseEvent) => {
       const cta = (e.target as HTMLElement | null)?.closest?.(`a[href="${lettersCta.href}"]`) as HTMLAnchorElement | null;
       if (cta) load().then((p) => p.capture('cta_click', { cta: 'letters', place: cta.closest('header') ? 'header' : 'page', path }, { send_instantly: true, transport: 'sendBeacon' }));
+      const app = (e.target as HTMLElement | null)?.closest?.('header a[href="#get"]');
+      if (app) load().then((p) => p.capture('cta_click', { cta: 'get_app', place: 'header', path }));
       const box = (e.target as HTMLElement | null)?.closest?.('[data-tool]') as HTMLElement | null;
       if (!box || used) return;
       used = true;
