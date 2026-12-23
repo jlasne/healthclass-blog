@@ -14,7 +14,7 @@ import { getResource } from '@/lib/resources';
 // is about first (leaks, sex, confidence, growing older), then the real app in motion, the classes week by week, 1 line on the ones to
 // come, Dr. Kivlin, the free letters, and the app with its QR code. 1 plain background, no price, "created with a
 // urogynecologist" (his words; her credentials are on /dana-kivlin). Outcomes in
-// the text, never the how; better sex is in the 4 points, out of the big title (founder, 2026-12-23); on a phone, titles only. The exercise drawings of the site are the old
+// the text, never the how; better sex is the last of the 4 points, out of the big title (founder, 2026-12-23); on a phone, titles only. The exercise drawings of the site are the old
 // style: show the app's own screens here.
 const DESCRIPTION = 'Fewer leaks, better sex, more confidence: the pelvic floor class for women, 5 to 10 minutes a day. Created with a urogynecologist.';
 export const metadata = {
@@ -25,10 +25,10 @@ export const metadata = {
 
 // what a pelvic floor is about: 4 things from her life
 const ABOUT: { cat: Pose; title: string }[] = [
-  { cat: 'laugh', title: 'Laugh, sneeze, jump.' },
+  { cat: 'stretch', title: 'Stay active at 60.' },
+  { cat: 'cheer', title: 'Win back your confidence.' },
+  { cat: 'laugh', title: 'Laugh without leaks.' },
   { cat: 'heart', title: 'Better sex.' },
-  { cat: 'hello', title: 'Wear the white jeans.' },
-  { cat: 'stretch', title: 'Stay active at 70.' },
 ];
 // clips of the real app (public/media/app), filmed on 2026-12-23, build 40. 600x1300, the top 90 px free for the clock and camera drawn by AppShow
 const CLIPS = [
