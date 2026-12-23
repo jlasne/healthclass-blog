@@ -45,8 +45,10 @@ body::before { display: none; }
 .hd__nav a:hover { background: rgba(255, 255, 255, .2); color: var(--on); }
 .hd__nav a[aria-current="page"]::after { border-color: currentColor; }
 .hd__nav .hd__ic, .hd__nav .hd__face, .hd__nav a[href="/live"]::before { display: none; }
-.hd__cta { --b: var(--cta); background: var(--cta); color: var(--cta-ink); transition: opacity .3s, visibility .3s; } .hd__cta:hover { background: var(--cta); }
-:root:has(.lnd__hero[data-top]) .hd__cta { opacity: 0; visibility: hidden; }
+.hd__cta { --b: var(--cta); background: var(--cta); color: var(--cta-ink); } .hd__cta:hover { background: var(--cta); }
+.hd__cta--app { white-space: nowrap; }
+@media (max-width: 880px) { .hd__cta--app { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 16px; font-size: 16px; } .hd__cta--app + .hd__menu { margin-left: 0; } .hd__in:has(.hd__cta--app) { gap: 10px; } }
+@media (max-width: 480px) { .hd__in:has(.hd__cta--app) .brand { gap: 8px; } .hd__in:has(.hd__cta--app) .brand__mark { width: 34px; } .hd__in:has(.hd__cta--app) .brand__name b { font-size: 15px; } .hd__in:has(.hd__cta--app) .brand__name i { font-size: 12px; } .hd__cta--app { padding: 0 12px; font-size: 15px; } }
 .hd__menu summary { background: var(--cta); color: var(--cta-ink); box-shadow: none; }
 .hd__sheet { box-shadow: 0 30px 60px -28px rgba(74, 36, 51, .5); }
 .progress { display: none; }
@@ -200,12 +202,12 @@ body::before { display: none; }
 /* ------------------------------------------------------------------ calm (founder, 2026-12-23: "not too much, remove
    shapes, outlines and inside colors; a list is better centered, phone shaped, even on desktop"). Color lives in 2
    places: the top of the page and 1 block near the end. Between them: plain rows on the paper, 1 centered column. */
-:root { --col: 600px; }
+:root { --col: 600px; --pic: 92px; --pic-gap: 22px; --row: 20px; --toc: 0; }
 .letters, .agrid, .doors, .doors--4, .related, .recs, .tools-more ul, .issue-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: var(--col); margin-inline: auto; }
 .archive__h, .archive .search, .archive .search__topics, .archive .search__empty, .wrap > .sec__hd:has(+ :is(.related, .recs)), .recs + .nl-fine { max-width: var(--col); margin-inline: auto !important; }
 .archive__h { margin-bottom: 14px; }
 .letters > li:nth-child(n) .letter, .agrid > li:nth-child(n) .acard, .agrid .acard:not(.acard--big), .acard.acard--big, .acard.acard--big:hover, .door, .door:hover, .related .card.card.card.card, .related .card.card.card.card:hover, .recs__mini, .recs__mini:hover, .recs .card.recs__app, .recs .card.recs__app:hover, .tools-more li a, .issue-nav a {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 22px; align-items: center; height: auto; min-height: 0; padding: 20px 0; border-radius: 0; background: none; box-shadow: none; color: var(--plum-deep); overflow: visible; transform: none;
+  display: grid; grid-template-columns: var(--pic) minmax(0, 1fr); gap: 0 var(--pic-gap); align-items: center; height: auto; min-height: 0; padding: var(--row) 0; border-radius: 0; background: none; box-shadow: none; color: var(--plum-deep); overflow: visible; transform: none;
 }
 .letter > div, .door > div, .acard .acard__body, .acard--big .acard__body { grid-column: 2; padding: 0; }
 .letter .letter__art, .acard .acard__art, .acard--big .acard__art, .door .tone-disc, .card.card .card__art, .recs__mini .tone-disc { grid-column: 1; grid-row: 1 / span 3; align-self: start; width: 92px; height: auto; min-height: 0; margin: 0; overflow: visible; }
@@ -217,10 +219,10 @@ body::before { display: none; }
 .letter__x, .acard__x, .letter__meta, .acard__meta { color: var(--ink-2) !important; } .acard__body { gap: 6px; }
 .acard__go { display: none; } .acard--big .acard__go { display: inline-flex; margin-top: 8px; }
 .related .card.card { grid-template-rows: auto auto; row-gap: 4px; } .card.card > :not(.card__art) { grid-column: 2; margin: 0; align-self: start; }
-.recs .card.recs__app { row-gap: 8px; } .recs .card.recs__app .card__art { grid-row: 1 / span 5; } .recs__cta { justify-self: start; } .recs__side { gap: 0; }
+.recs .card.recs__app .card__art { grid-row: 1 / span 4; } .recs .card.recs__app .recs__wins { margin-top: 6px; } .recs__side { gap: 0; }
 .tools-more li a { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; } .issue-nav a { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
 .search, .search:focus-within { background: var(--well); box-shadow: none; }
-.search__topics button, .search__topics button[aria-pressed="true"] { padding: 0; min-height: 44px; margin-right: 18px; background: none; box-shadow: none; color: var(--plum-deep); font-size: 16px; } .search__topics button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--rose-ink); }
+.search__topics button, .search__topics button[aria-pressed="true"] { padding: 0; min-height: 44px; margin-right: 18px; background: none; box-shadow: none; color: var(--plum-deep); font-size: 16px; } .search__topics button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--rose-ink); border-radius: 0; }
 /* inside a page: words on the paper. The doctor's note keeps its color, so she sees it. */
 .box:not(.box--doctor), .res .box:not(.box--doctor), .wins__col, .pick, body:has(.storeblock) .pick, .goal__card, .goal__fit, .goal__fit:hover, .doc__short, .reviewed, .nl, .join-steps li, .prose blockquote, .qlist li, .impacts li, .weeks__facts li { padding-left: 0; padding-right: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 .box--answer { margin: 0 0 2.2em; padding: 0; } .box--answer p { font-size: clamp(21px, 2vw, 25px); }
@@ -228,7 +230,7 @@ body::before { display: none; }
 .goal { gap: 26px; } .goal__card, .goal__fit { padding-top: 0; padding-bottom: 0; } .goal__card .tone-disc { margin-bottom: 0; }
 .join-steps { gap: 0; } .join-steps li { padding-top: 14px; padding-bottom: 14px; }
 .weeks__facts, .impacts { gap: 4px 20px; }
-.doc__toc { gap: 4px 20px; } .doc__toc a, .doc__toc a:hover { padding: 6px 0; min-height: 0; background: none; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 5px; font-size: 16px; }
+.doc__toc { gap: 4px 20px; } .doc__toc a, .doc__toc a:hover { padding: 6px 0; min-height: var(--toc); background: none; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 5px; font-size: 16px; }
 .vs__tbl { background: none; border-radius: 0; } .vs thead th, .vs thead th.vs__us { padding-left: 0; background: none; color: var(--plum-deep); font-size: 22px; } .vs thead th.vs__us { color: var(--rose-ink); } .vs td.vs__us { background: none; } .vs th, .vs td { padding-left: 0; }
 .sketch { background: none; } .tool { box-shadow: none; } .opt { background: var(--well); box-shadow: none; }
 .faq details { box-shadow: none; border: 0; } .pref--light { background: none; } .band { background: none; }
@@ -239,8 +241,9 @@ body::before { display: none; }
 .vs tbody th { padding-left: 0 !important; } .vs td, .vs tbody tr:last-child td { padding-left: 0; }
 .nl .h3 { font-size: clamp(29px, 3.4vw, 42px); }
 @media (max-width: 760px) {
-  .letters > li:nth-child(n) .letter, .agrid > li:nth-child(n) .acard, .agrid .acard:not(.acard--big), .acard.acard--big, .door, .related .card.card, .recs__mini, .recs .card.recs__app { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 16px 0; }
+  :root { --pic: 72px; --pic-gap: 16px; --row: 16px; --toc: 44px; }
   .letter .letter__art, .acard .acard__art, .acard--big .acard__art, .door .tone-disc, .card.card .card__art, .recs__mini .tone-disc, .letter .letter__art img, .agrid .acard .acard__art img, .acard--big .acard__art img, .door .tone-disc img, .card.card .card__art img, .recs__mini .tone-disc img { width: 72px; }
   .letter__t, .acard__t, .card.card > b, .recs__mini b { font-size: 24px; } .acard--big .acard__t { font-size: 32px; } .door b { font-size: 30px; }
-  .doc__toc a { min-height: 44px; }
 }
+/* rows stay still under the mouse: only the title changes color */
+:is(.issue-nav a, .pref, .goal__fit, .letter, .acard, .door, .card, .recs__mini):hover { transform: none; }

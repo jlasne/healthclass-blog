@@ -1238,7 +1238,6 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
 .recs__wins { list-style: none; display: grid; gap: 6px; margin: 14px 0 18px; padding: 0; font: 500 15.5px/1.35 var(--sans); color: var(--ink-2); }
 .recs__wins li { display: flex; gap: 8px; align-items: baseline; }
 .recs__wins li::before { content: "✓"; color: var(--rose-ink); font-weight: 700; }
-.recs__cta { margin-top: auto; align-self: flex-start; }
 .recs__side { display: grid; gap: 14px; grid-auto-rows: 1fr; }
 .recs__mini { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hair); text-decoration: none; color: inherit; transition: transform .5s var(--spring), box-shadow .3s; }
 .recs__mini:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--hair-2); }
@@ -1251,7 +1250,6 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
   .recs { grid-template-columns: 1fr; gap: 12px; }
   .recs__side { gap: 10px; grid-auto-rows: auto; }
   .recs__app .card__art { height: 160px; }
-  .recs__cta { align-self: stretch; }
 }
 
 /* /roadmap password card */
@@ -1395,7 +1393,6 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd section > .wrap { max-width: 1240px; }
 .lnd__big { font-size: clamp(48px, 7.4vw, 104px); line-height: .94; letter-spacing: -.03em; }
 :where(.lnd section) p:not(.nl-fine) { margin: 0; font-size: 20px; line-height: 1.45; }
-:root:has(.lnd__hero[data-top]) .hd__cta { opacity: 0; visibility: hidden; }
 .lnd .lnd__hero { padding: 0; background: var(--hero); color: var(--on); }
 .lnd__hero .wrap { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: clamp(640px, calc(100svh - 70px), 780px); padding-bottom: 30px; }
 .lnd__hero h1 { width: min-content; }

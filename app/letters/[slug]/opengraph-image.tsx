@@ -14,6 +14,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const slug = (await params).slug;
   const a = getArticle(slug);
   const i = a ? null : getIssue(slug);
-  if (i) return ogImage({ eyebrow: `Class Notes · No. ${i.n}`, title: i.subject, pose: i.cat, tone: i.tone });
+  if (i) return ogImage({ eyebrow: i.topic, title: i.subject, pose: i.cat, tone: i.tone });
   return ogImage({ eyebrow: a?.topic ?? 'Letter', title: a?.title ?? 'Health Class', pose: a?.cat ?? 'read', tone: a?.tone ?? 'rosy' });
 }

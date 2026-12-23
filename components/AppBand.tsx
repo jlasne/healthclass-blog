@@ -15,7 +15,7 @@ export function LettersCta({ id, title, pose = 'write', from, peek = false }: { 
         <div className={peek ? 'appcard appcard--peek' : 'appcard'} data-rise>
           {peek && <Cat pose="peek" width={130} className="appcard__peek" />}
           <div className="appcard__copy">
-            <span className="eyebrow">Class Notes</span>
+            <span className="eyebrow">Letters</span>
             <h2 id={id} className="h2">{title}</h2>
             <p className="appcard__line">Free letters from {dana.name}, every Wednesday and Sunday.</p>
             <div className="appcard__form"><NewsletterForm source={from ?? id} tag={from ?? id} fine="Unsubscribe in 1 click." /></div>

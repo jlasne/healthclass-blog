@@ -1,23 +1,16 @@
 'use client';
 // The one button of the home page. A computer: the QR code, with the 2 stores as text links. A phone: 1 button that opens
-// her own store (healthclass.app/web sends an iPhone to the App Store, an Android phone to Google Play). It also tells the
-// header when the hero has left the screen (data-top), so the page shows 1 "Get the app" at a time.
+// her own store (healthclass.app/web sends an iPhone to the App Store, an Android phone to Google Play).
 import { useEffect, useRef } from 'react';
+import { myStore } from '@/lib/my-store';
 import { magicLink, site } from '@/lib/site';
 
 export function GetTheApp({ qr }: { qr: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = box.current!, a = el.querySelector<HTMLAnchorElement>('.lnd__btn')!, ua = navigator.userAgent;
-    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-    if (ios) { a.dataset.store = 'app_store'; if (!/iPhone|iPod/i.test(ua)) a.href = site.linkStores.appStore; }
-    else if (/Android/i.test(ua)) a.dataset.store = 'google_play';
+    const el = box.current!, a = el.querySelector<HTMLAnchorElement>('.lnd__btn')!, mine = myStore();
+    if (mine) { a.dataset.store = mine.store; a.href = mine.href; }
     else el.dataset.computer = '';   // a narrow window on a computer keeps the QR code
-    const hero = el.closest<HTMLElement>('.lnd__hero');
-    if (!hero) return;
-    const eye = new IntersectionObserver(([e]) => hero.toggleAttribute('data-top', e.isIntersecting));
-    eye.observe(el);
-    return () => eye.disconnect();
   }, []);
   return (
     <div ref={box} className="lnd__get">

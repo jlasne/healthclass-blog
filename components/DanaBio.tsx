@@ -2,7 +2,7 @@ import { Cat } from '@/components/Cat';
 import { Icon } from '@/components/Icon';
 import { Smile } from '@/components/Smile';
 import { Newsletter } from '@/components/Newsletter';
-import { dana, lettersCta, site } from '@/lib/site';
+import { dana, site } from '@/lib/site';
 
 // Dr. Kivlin's page body, in her own words (her bio, November 2026): who she is and where to follow her, why the
 // class, her recommendations (her fiber guide, her Amazon list, her chair), then the letter. Used by /dana-kivlin.
@@ -68,19 +68,16 @@ export function DanaBio() {
       <section className="sec" aria-labelledby="recs">
         <div className="wrap">
           <div className="sec__hd"><div><h2 id="recs" className="h2">My recommendations</h2><p>What I give my patients, and what I use myself.</p></div></div>
-          {/* my free letters first and big (no app call to action until the app is out); the 3 other picks smaller
-              beside it (stacked below on a phone) */}
+          {/* my free letters first: the whole row opens /letters; then the other picks */}
           <div className="recs">
-            <div className="card recs__app tone--rosy">
+            <a className="card recs__app tone--rosy" href="/letters">
               <span className="card__art" aria-hidden="true"><Cat pose="write" width={168} /></span>
-              <span className="eyebrow">My free letters</span>
-              <b>{site.newsletter.name}</b>
+              <b>My free letters</b>
               <ul className="recs__wins">
                 <li>{site.newsletter.cadence}</li>
-                <li>From me, a urologist</li>
+                <li>From me, a urologist →</li>
               </ul>
-              <a className="btn recs__cta" href={lettersCta.href}>{lettersCta.label}</a>
-            </div>
+            </a>
             <div className="recs__side">
               <a className="recs__mini tone--sky" href="/dana-kivlin/fiber">
                 <span className="tone-disc" aria-hidden="true"><Cat pose="reading" width={64} /></span>

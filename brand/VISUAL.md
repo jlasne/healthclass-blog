@@ -62,6 +62,9 @@ No video stills. A new photo needs her approval.
 - Between them: words on the paper. No outline, no card, no glow, no pill.
 - A list is 1 centered column, 600 px wide, phone shaped, on a computer too.
 - 1 giant title, 1 big cat beside it, 1 clear button.
+- The top button: "Get the free letters" on the letters and the resources, "Get the app" on every other page.
+- 1 name on the site for every letter: "Letters". "Class Notes" stays the name of the email.
+- A row stays still under the mouse: only its title changes color.
 - Each family has its color: letters rose and blush, classes rose, comparisons plum, tools sky, Kegel exercises blue,
   made for you blush. It is set once (`hue` in `lib/resources.ts`, `data-hue` on a page) and painted in `app/bold.css`.
 - On the website, these rules win over the paper, card and glow rules on this page.

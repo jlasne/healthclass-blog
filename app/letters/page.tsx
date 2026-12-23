@@ -19,12 +19,12 @@ export const metadata = meta({
 export default function Page() {
   const all = getArticles();
   const issues = sentIssues();
-  // every Class Notes issue already sent, and every letter, newest first
+  // every letter, newest first: the issues already sent by email and the longer ones
   const unsorted: LetterItem[] = [
-    ...all.map((a) => ({ slug: a.slug, kind: 'letter' as const, title: a.title, excerpt: a.excerpt, topic: a.topic, tone: a.tone, cat: a.cat as string, date: a.date, dateLabel: fmtDate(a.date, 'short'), minutes: a.minutes, keywords: a.keywords })),
-    ...issues.map((i) => ({ slug: i.slug, kind: 'issue' as const, n: i.n, title: i.subject, excerpt: i.preview, topic: i.topic, tone: i.tone, cat: i.cat as string, date: i.date, dateLabel: fmtDate(i.date, 'short'), minutes: i.minutes, keywords: [i.topic] })),
+    ...issues.map((i) => ({ slug: i.slug, title: i.subject, excerpt: i.preview, topic: i.topic, tone: i.tone, cat: i.cat as string, date: i.date, dateLabel: fmtDate(i.date, 'short'), minutes: i.minutes, keywords: [i.topic] })),
+    ...all.map((a) => ({ slug: a.slug, title: a.title, excerpt: a.excerpt, topic: a.topic, tone: a.tone, cat: a.cat as string, date: a.date, dateLabel: fmtDate(a.date, 'short'), minutes: a.minutes, keywords: a.keywords })),
   ];
-  const items = unsorted.sort((x, y) => y.date.localeCompare(x.date) || (y.n ?? 0) - (x.n ?? 0));
+  const items = unsorted.sort((x, y) => y.date.localeCompare(x.date));
   return (
     <>
       <section className="hero hero--center hero--band" data-hue="rose">

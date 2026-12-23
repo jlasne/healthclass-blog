@@ -54,7 +54,7 @@ export default async function Home() {
   const { offers: _offers, ...appNoPrice } = app;   // no price on this page, so none in its structured data
   return (
     <div className="lnd" data-hue="rose">
-      <section className="lnd__hero" data-place="hero" data-top="">
+      <section className="lnd__hero" data-place="hero">
         <div className="wrap">
           <h1><b>Fewer leaks</b> <span>Stronger body.<br />More confidence.</span></h1>
           <GetTheApp qr={qr} />

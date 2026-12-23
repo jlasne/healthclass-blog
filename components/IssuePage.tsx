@@ -22,7 +22,7 @@ export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Iss
         <div className="post-hd__in">
           <div className="post-hd__top">
             <a className="post-hd__back" href="/letters">Letters</a>
-            <span className="pill">Class Notes · No. {issue.n}</span>
+            <span className="pill">{issue.topic}</span>
             <span className="post-hd__meta"><time dateTime={issue.date}>{fmtDate(issue.date)}</time> · {issue.minutes} min read</span>
           </div>
           <div className="post-hd__art" aria-hidden="true"><Cat pose={issue.cat} width={120} priority /></div>
@@ -76,7 +76,7 @@ export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Iss
       </div>
 
       {(prev || next) && (
-        <nav className="read issue-nav" aria-label="More Class Notes">
+        <nav className="read issue-nav" aria-label="More letters">
           {prev ? <a href={`/letters/${prev.slug}`}><small>Before · No. {prev.n}</small><b>{prev.subject}</b></a> : <span />}
           {next ? <a href={`/letters/${next.slug}`} data-next><small>Next · No. {next.n}</small><b>{next.subject}</b></a> : <span />}
         </nav>

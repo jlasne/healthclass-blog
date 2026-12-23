@@ -13,7 +13,7 @@ export function LettersCard({ title, pose = 'write' }: { title: string; pose?: P
       <div className="wrap">
         <div className="appcard" data-rise>
           <div className="appcard__copy">
-            <span className="eyebrow">Class Notes</span>
+            <span className="eyebrow">Letters</span>
             <h2 id="letters-cta" className="h2"><Em text={title} /></h2>
             <p className="appcard__line">Free letters from Dr. Hapee Bladder, every Wednesday and Sunday.</p>
             <div className="appcard__form"><NewsletterForm source="kegel" tag="kegel" fine="Unsubscribe in 1 click." /></div>

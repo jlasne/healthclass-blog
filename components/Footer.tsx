@@ -1,3 +1,4 @@
+import { AppLink } from './AppLink';
 import { Brand } from './Logo';
 import { Cat } from './Cat';
 import { Icon } from './Icon';
@@ -47,6 +48,7 @@ export function Footer() {
           <div>
             <h2>The class</h2>
             <ul>
+              <li><AppLink place="footer" /></li>
               <li><a href="/letters">Get the free letters</a></li>
               <li><a href="/faq">FAQ and help</a></li>
             </ul>
