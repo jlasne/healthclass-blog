@@ -14,7 +14,7 @@ import { getResource } from '@/lib/resources';
 // is about first (leaks, sex, confidence, growing older), then the real app in motion, the classes week by week, 1 line on the ones to
 // come, Dr. Kivlin, the free letters, and the app with its QR code. 1 plain background, no price, "created with a
 // urogynecologist" (his words; her credentials are on /dana-kivlin). Outcomes in
-// the text, never the how; on a phone, titles only. The exercise drawings of the site are the old
+// the text, never the how; better sex is in the 4 points, out of the big title (founder, 2026-12-23); on a phone, titles only. The exercise drawings of the site are the old
 // style: show the app's own screens here.
 const DESCRIPTION = 'Fewer leaks, better sex, more confidence: the pelvic floor class for women, 5 to 10 minutes a day. Created with a urogynecologist.';
 export const metadata = {
@@ -29,7 +29,7 @@ const ABOUT: { cat: Pose; title: string; line: string }[] = [
   { cat: 'hello', title: 'More confidence', line: 'Wear the white jeans.' },
   { cat: 'stretch', title: 'Stronger with age', line: 'Stay active at 50, 60 and 70.' },
 ];
-// clips of the real app (public/media/app), filmed from jlasne/healthclass on 2026-12-23, build 40
+// clips of the real app (public/media/app), filmed on 2026-12-23, build 40. 600x1300, the top 90 px free for the clock and camera drawn by AppShow
 const CLIPS = [
   { clip: 'learn', title: 'Know why you leak', alt: 'The app: the lesson "Why a laugh can cause a leak", with moving drawings' },
   { clip: 'train', title: 'Feel it get stronger', alt: 'The app: a guided bridge, with a woman who lifts her hips and a count' },
@@ -62,11 +62,11 @@ export default async function Home() {
     <div className="lnd wrap">
       <section className="lnd__hero">
         <div>
-          <h1 className="h1">Fewer leaks.<br />Better sex.<br /><em>More confidence.</em></h1>
-          <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
+          <h1 className="h1">Fewer leaks.<br />Bigger laughs.<br /><em>More confidence.</em></h1>
+          <p>Run, jump, dance and make love without a second thought. At 35 and at 75.</p>
           {get}
         </div>
-        <HeroPhone clip="hero" alt="The app: today's lesson, then today's exercise with a guide" />
+        <HeroPhone clip="hero" alt="The app: today's lesson, then a guided squat with a count" />
       </section>
 
       <section className="lnd__about" aria-label="What your pelvic floor does">
