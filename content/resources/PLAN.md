@@ -3,13 +3,13 @@
 One new page a day under `/resources` (founder, December 23, 2026; it replaces the 2 pages a day of December 16): at
 06:47 Paris the next unticked line of "The list". The Kegel exercises open "The list", so a new Kegel exercise goes
 out every day until they are done, then the other lines follow. Never 2 in a day. Each page targets a search that
-Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on "Get the free letters" (to
-`/letters`) until the app is out. No app call to action on the site before then.
+Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on the free letters form. The comparisons and the
+urologist program page also carry the app block above it (founder, 2026-12-23): see "The app is out" below.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
 
 **Hands off the landing page (founder, 2026-12-06).** Never change the home page (`app/page.tsx`), the home redirect in
 `proxy.ts`, the `/letters` page or their tests (`tests/proxy.mjs`). The founders change them in another chat. The app
-switch follows the same rule: see "The app launch is the founder's call" below.
+switch follows the same rule: see "The app is out, the switch stays off" below.
 
 ## Handover (2026-12-16)
 
@@ -51,9 +51,12 @@ version and add yours around it.
 
 These add to "The rules" below.
 - **Hands off,** confirmed twice: the landing page, the home redirect, `/letters`, `tests/proxy.mjs` and the store
-  switch in `lib/site.ts`. Never "Get the app", a store badge or "available now".
-- **The app is not out.** It has an App Store listing (version 1.1, December 12, 2026), but the founder says it is not
-  released. Keep the waitlist wording until the founder says otherwise in writing.
+  switch in `lib/site.ts`.
+- **The app is out** (founder, in writing, 2026-12-23): on the App Store and Google Play since December 16, 2026. Never
+  write "not out yet", "launch price" or "at launch". The site's app switch stays off.
+- **The app block.** Every new `compare` page sets `appBlock: true` in its front matter (`components/StoreBlock.tsx`:
+  the cat with a phone, the 2 store buttons, no small text, no outline). The letters form stays under it. Every other
+  resource page keeps the letters as its only call to action. Its clicks are `store_click` in PostHog, by page.
 - **Her role.** "Created by Dr. Kivlin" is fine. Avoid "taught by" on new pages. Never write that she wrote, reviewed
   or approved a page.
 - **Safest option.** When a choice is open, take the safest one (founder, December 5, 2026).
@@ -179,11 +182,9 @@ day), fix what changed, set `checked` and `updated` to today, and commit `Resour
 **Mondays**, add the weekly report: pages published, page views per resource page and visits from Google over the
 last 7 days (Vercel Web Analytics, project `healthclass-blog`), and the 3 pages with the most visits.
 
-**The app launch is the founder's call, never the routine's** (founder, 2026-12-06: "the app is not released"). Never set
-`appStoreUrl`, `appStoreId` or `playStoreUrl` in `lib/site.ts`, never turn off the home redirect to /letters, and never
-add "Get the app", a store badge or "available now" to any page, even when a store listing can be found online. A listing
-that answers is not a release. If you see one, only say it in the founders' report. The switch happens when the founder
-says so in writing, done by hand in the founder's chat.
+**The app is out, the switch stays off** (founder, in writing, 2026-12-23). Leave `appStoreUrl`, `appStoreId` and
+`playStoreUrl` empty in `lib/site.ts`, and never edit `linkStores`. The only store buttons on resource pages are in the
+app block, on the `compare` pages and the urologist program page. The home page and its redirect are the founder's.
 
 ## The AEO plan (founders' study, December 5, 2026)
 
