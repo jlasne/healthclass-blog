@@ -21,6 +21,7 @@ const HOST = 'https://eu.i.posthog.com';
 // one added later), never a subpage (/letters/..., /resources/...). Legal, hidden and team pages stay out.
 const SKIP = new Set(['privacy', 'terms', 'live', 'roadmap', 'brand', 'proposals', 'api']);
 const isTop = (path: string) => {
+  if (path === '/') return true;   // the home page
   const m = /^\/([^/]+)\/?$/.exec(path);
   return Boolean(m && !SKIP.has(m[1]));
 };

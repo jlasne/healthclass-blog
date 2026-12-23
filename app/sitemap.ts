@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, lastModified: string, changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly', priority: number) => ({ url: absoluteUrl(path), lastModified, changeFrequency, priority });
   return [
     // the home page redirects to /letters until the app is out, so it stays out of the sitemap
+    page('/', latest, 'weekly', 1),
     page('/letters', latest, 'weekly', 1),
     ...articles.map((a) => ({
       url: absoluteUrl(`/letters/${a.slug}`),

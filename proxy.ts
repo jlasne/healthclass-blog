@@ -6,7 +6,7 @@
 // to Google Play (install referrer utm_source) and to the site (utm_source), and each click is counted in PostHog
 // (event link_click: source, medium, campaign, content, platform, destination; anonymous, no cookie, no IP kept).
 // Only real clicks count: a GET for a page, not a prefetch, not a bot or a link preview. Every request still gets its
-// redirect. Phones go to their store (site.linkStores), computers land on /letters (the blog).
+// redirect. Phones go to their store (site.linkStores), computers land on the home page, with its QR code.
 // Every other path on the bare domain, like healthclass.app/privacy, goes to the same path on www.
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
 import { linkSources, site } from '@/lib/site';
@@ -42,15 +42,8 @@ function isRealClick(req: NextRequest) {
 
 export function proxy(req: NextRequest, ev: NextFetchEvent) {
   const host = (req.headers.get('host') ?? '').toLowerCase().split(':')[0];
-  // Until the app is out, the home page is the letters page (founder, 2026-11-30). Temporary redirect, query kept.
-  if (host !== site.magicHost) {
-    if (req.nextUrl.pathname === '/') {
-      const to = req.nextUrl.clone();
-      to.pathname = '/letters';
-      return NextResponse.redirect(to, 307);
-    }
-    return NextResponse.next();
-  }
+  // every other host (www): nothing to do. The home page is the landing page (founder, 2026-12-23: no more redirect to /letters).
+  if (host !== site.magicHost) return NextResponse.next();
 
   const url = req.nextUrl;
   const code = url.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -92,7 +85,7 @@ export function proxy(req: NextRequest, ev: NextFetchEvent) {
     ref.set('utm_medium', medium);
     dest.searchParams.set('referrer', ref.toString());
   } else {
-    dest = new URL('/letters', WWW);
+    dest = new URL('/', WWW);
     utm.forEach(([k, v]) => dest.searchParams.set(k, v));
     dest.searchParams.set('utm_source', source);
     dest.searchParams.set('utm_medium', medium);

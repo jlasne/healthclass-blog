@@ -61,7 +61,7 @@ clearStores();
 
 // 1. the positive control: a real click on a computer
 let r = await hit('/ig');
-ok(r.status === 302 && www(r) && r.to.pathname === '/letters', '/ig on a computer: 302 to www/letters (the blog)');
+ok(r.status === 302 && www(r) && r.to.pathname === '/', '/ig on a computer: 302 to the www home page');
 ok(r.clicks.length === 1 && r.urls[0] === 'https://eu.i.posthog.com/i/v0/e/', '/ig: exactly 1 link_click sent to PostHog');
 ok(r.clicks[0]?.event === 'link_click' && r.clicks[0]?.properties.source === 'instagram', '/ig: source instagram');
 ok(r.clicks[0]?.properties.platform === 'desktop' && r.clicks[0]?.properties.medium === 'magic-link' && r.clicks[0]?.properties.stores_live === true, '/ig: platform desktop, medium magic-link, stores_live true');
@@ -124,7 +124,7 @@ ok(r.status === 302 && r.to?.href.startsWith('https://apps.apple.com/us/app/pelv
 r = await hit('/nl', { ua: ANDROID });
 ok(r.status === 302 && r.to?.hostname === 'play.google.com' && r.to.searchParams.get('id') === 'app.healthclass' && r.clicks[0]?.properties.destination === 'google-play', '/nl on Android: 302 to Google Play, counted');
 r = await hit('/', { ua: DESKTOP });
-ok(r.status === 302 && www(r) && r.to.pathname === '/letters' && r.clicks[0]?.properties.destination === 'website', '/ on a computer: 302 to www/letters, counted');
+ok(r.status === 302 && www(r) && r.to.pathname === '/' && r.clicks[0]?.properties.destination === 'website', '/ on a computer: 302 to the www home page, counted');
 
 // 4. only real clicks count (7b): each case differs from the control by one thing, and still gets its redirect
 r = await hit('/ig', { method: 'HEAD' });
@@ -167,7 +167,7 @@ ok(r.status === 308 && www(r) && r.to.pathname === '/privacy' && r.clicks.length
 r = await hit('/ig', { host: 'www.healthclass.app' });
 ok(r.status === 200 && !r.to && r.clicks.length === 0, 'www.healthclass.app/ig: the proxy lets it through');
 r = await hit('/?utm_source=ig', { host: 'www.healthclass.app' });
-ok(r.status === 307 && www(r) && r.to.pathname === '/letters' && r.to.searchParams.get('utm_source') === 'ig' && r.clicks.length === 0, 'www.healthclass.app/: 307 to /letters until the app is out, query kept, no count');
+ok(!r.to && r.status === 200 && r.clicks.length === 0, 'www.healthclass.app/: the home page, no redirect, no count');
 
 console.log(fails ? `\n${fails} failed.` : '\nAll proxy checks pass.');
 process.exit(fails ? 1 : 0);

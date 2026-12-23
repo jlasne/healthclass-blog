@@ -28,14 +28,15 @@ export function Header() {
             <a key={n.href} href={n.href} aria-current={current(n.href)}><Mark icon={n.icon} />{n.label}</a>
           ))}
         </nav>
-        <GetApp className="btn btn--sm hd__cta" />
+        {/* on the home page the button is the app (founder, 2026-12-23); every other page keeps the free letters */}
+        {path === '/' ? <a className="btn btn--sm hd__cta" href="#get">Get the app</a> : <GetApp className="btn btn--sm hd__cta" />}
         <details className="hd__menu" ref={menu}>
           <summary aria-label="Menu"><Icon name="menu" /></summary>
           <div className="hd__sheet">
             {nav.map((n) => (
               <a key={n.href} href={n.href} aria-current={current(n.href)}><Mark icon={n.icon} />{n.label}</a>
             ))}
-            <GetApp className="btn" />
+            {path === '/' ? <a className="btn" href="#get">Get the app</a> : <GetApp className="btn" />}
           </div>
         </details>
       </div>
