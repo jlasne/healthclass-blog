@@ -518,7 +518,7 @@ answer) and the balance after in "DataForSEO spend" at the end of this file. Lin
 - [x] 039 · `tools/return-to-running-postpartum-test` · return to running after pregnancy · return to running after pregnancy 10/mo (DataForSEO, 2026-12-16; the test wordings had no measurable volume; was: return to running postpartum test)
 - [x] 040 · `made-for-you/leak-when-you-jump` · peeing when jumping · peeing when jumping 70/mo (DataForSEO, 2026-12-16; also: pee when i jump 70; was: bladder leaks when jumping)
 - [x] 041 · `made-for-you/trampoline-moms` · peeing on trampoline · peeing on trampoline 50/mo (DataForSEO, 2026-12-16; also: trampoline pee 40; was: peeing on trampoline)
-- [ ] 042 · `classes/bladder-leaks-week-5` · bladder control exercises (title from the app) · bladder control exercises 2400/mo (DataForSEO, 2026-12-16; also: exercises for bladder leakage 590; title stays the app's; was: Bladder leaks week 5)
+- [x] 042 · `classes/bladder-leaks-week-5` · bladder control exercises (title from the app) · bladder control exercises 2400/mo (DataForSEO, 2026-12-16; also: exercises for bladder leakage 590; title stays the app's; was: Bladder leaks week 5)
 
 ### Menopause
 
