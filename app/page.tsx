@@ -1,7 +1,8 @@
+import localFont from 'next/font/local';
 import QRCode from 'qrcode';
 import { Cat, type Pose } from '@/components/Cat';
 import { AppShow, HeroPhone } from '@/components/AppShow';
-import { StoreButtons } from '@/components/StoreButtons';
+import { GetTheApp } from '@/components/GetTheApp';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { JsonLd } from '@/components/JsonLd';
 import { app, graph, meta } from '@/lib/seo';
@@ -22,12 +23,15 @@ export const metadata = {
   title: { absolute: `${site.appName} · The pelvic floor class for women` },
 };
 
-// what a pelvic floor is about: 4 outcomes
-const ABOUT: { cat: Pose; title: string; line: string }[] = [
-  { cat: 'laugh', title: 'Fewer leaks', line: 'Laugh, sneeze and jump freely.' },
-  { cat: 'heart', title: 'Better sex', line: 'The same muscles, in bed.' },
-  { cat: 'hello', title: 'More confidence', line: 'Wear the white jeans.' },
-  { cat: 'stretch', title: 'Stronger with age', line: 'Stay active at 50, 60 and 70.' },
+// the fat title letters of this page only: Caprasimo (OFL), the heavy sister of Fraunces, the app's title font
+const fat = localFont({ src: './fonts/caprasimo-latin-400-normal.woff2', weight: '400', variable: '--fat', display: 'swap' });
+
+// what a pelvic floor is about: 4 things from her life
+const ABOUT: { cat: Pose; title: string }[] = [
+  { cat: 'laugh', title: 'Laugh, sneeze, jump.' },
+  { cat: 'heart', title: 'Better sex.' },
+  { cat: 'hello', title: 'Wear the white jeans.' },
+  { cat: 'stretch', title: 'Stay active at 70.' },
 ];
 // clips of the real app (public/media/app), filmed on 2026-12-23, build 40. 600x1300, the top 90 px free for the clock and camera drawn by AppShow
 const CLIPS = [
@@ -51,82 +55,87 @@ export default async function Home() {
   // healthclass.app/qr: sends an iPhone to the App Store and an Android phone to Google Play, and counts the scans
   const qr = await QRCode.toString(magicLink('qr'), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
   const { offers: _offers, ...appNoPrice } = app;   // no price on this page, so none in its structured data
-  // 1 block for the 3 ways in: the QR code for a computer, the 2 stores beside it. A phone shows the 2 stores only.
-  const get = (
-    <div className="lnd__get">
-      <span className="lnd__qr" role="img" aria-label={`QR code: scan it to open ${site.magicHost} on your phone`} dangerouslySetInnerHTML={{ __html: qr }} />
-      <StoreButtons />
-    </div>
-  );
   return (
-    <div className="lnd wrap">
-      <section className="lnd__hero" data-place="hero">
-        <div>
-          <h1 className="h1">Fewer leaks.<br />Stronger body.<br /><em>More confidence.</em></h1>
-          <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
-          {get}
+    <div className={`lnd ${fat.variable}`}>
+      <section className="lnd__hero" data-place="hero" data-top="">
+        <div className="wrap">
+          <h1><b>Fewer leaks</b> <span>Stronger body.<br />More confidence.</span></h1>
+          <GetTheApp qr={qr} />
+          <div className="lnd__phones">
+            <HeroPhone clip="hero" alt="The app: today's lesson, then a guided squat with a count" />
+            <HeroPhone clip="train" alt="The app: a guided bridge" still />
+          </div>
         </div>
-        <HeroPhone clip="hero" alt="The app: today's lesson, then a guided squat with a count" />
       </section>
 
       <section className="lnd__about" aria-label="What your pelvic floor does">
-        {ABOUT.map((x) => (
-          <div key={x.title}><Cat pose={x.cat} width={64} /><div><h2>{x.title}</h2><p>{x.line}</p></div></div>
-        ))}
-      </section>
-
-      <section className="lnd__sec" aria-labelledby="how">
-        <h2 id="how" className="h2">The pelvic floor class for <em>women</em>.</h2>
-        <AppShow clips={CLIPS} />
-      </section>
-
-      <section className="lnd__sec lnd__weeks" aria-labelledby="weeks">
-        <div>
-          <h2 id="weeks" className="h2">Your class, in <em>6 weeks</em>.</h2>
-          <Cat pose="reading" width={210} />
-        </div>
-        <div>
-          {CLASSES.map((c, i) => (
-            <details key={c.slug} className="lnd__class" open={i === 0}>
-              <summary>{c.name}</summary>
-              <ol>
-                {(getResource('classes', c.slug)?.weeks ?? []).map((w, n) => (
-                  <li key={w.title}><b>{n + 1}</b><h3>{w.title}</h3></li>
-                ))}
-              </ol>
-            </details>
-          ))}
-          <p className="lnd__soon">We&rsquo;re working on {programs.filter((x) => x.status === 'soon').map((x) => x.name.toLowerCase()).join(', ')} and casual exercises.</p>
+        <div className="wrap">
+          {ABOUT.map((x) => <div key={x.title}><Cat pose={x.cat} width={92} /><h2 className="lnd__big">{x.title}</h2></div>)}
         </div>
       </section>
 
-      <section className="lnd__sec lnd__doc">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={dana.bioPhoto} alt={dana.name} width={190} height={190} loading="lazy" />
-        <div>
-          <h2 className="h2">Created with a <em>urogynecologist</em>.</h2>
-          <p><a href="/dana-kivlin">Meet {dana.name}</a>, board certified in urology and fellowship trained in urogynecology.</p>
+      <section className="lnd__app3" aria-labelledby="how">
+        <div className="wrap">
+          <h2 id="how" className="lnd__big">The pelvic floor class for&nbsp;women</h2>
+          <AppShow clips={CLIPS} />
         </div>
       </section>
 
-      <section className="lnd__sec lnd__free" aria-labelledby="letters">
-        <div>
-          <h2 id="letters" className="h2">Join <em>1,000+ women</em>.</h2>
-          <p>Feel better in your body, 1 free letter at a time.</p>
-          <NewsletterForm source="/#letters" tag="home" fine="Unsubscribe in 1 click." />
-        </div>
-        <div>
-          {letters.map((l) => <a key={l.href} href={l.href}><Cat pose={l.cat} width={48} /><b>{l.title}</b></a>)}
-          <a className="link" href="/letters">All letters →</a>
+      <section className="lnd__weeks" aria-labelledby="weeks">
+        <div className="wrap">
+          <div>
+            <h2 id="weeks" className="lnd__big">Your class, in 6&nbsp;weeks</h2>
+            <Cat pose="reading" width={190} />
+          </div>
+          <div>
+            {CLASSES.map((c, i) => (
+              <details key={c.slug} className="lnd__class" open={i === 0}>
+                <summary>{c.name}</summary>
+                <ol>
+                  {(getResource('classes', c.slug)?.weeks ?? []).map((w, n) => (
+                    <li key={w.title}><b>{n + 1}</b><h3>{w.title}</h3></li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+            <p className="lnd__soon">We&rsquo;re working on {programs.filter((x) => x.status === 'soon').map((x) => x.name.toLowerCase()).join(', ')} and casual exercises.</p>
+          </div>
         </div>
       </section>
 
-      <section className="lnd__app" id="get" data-place="end">
-        <div>
-          <h2 className="h2">Get the app.<br /><em>Get confident as&nbsp;a&nbsp;woman.</em></h2>
-          {get}
+      <section className="lnd__doc">
+        <div className="wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={dana.bioPhoto} alt={dana.name} width={340} height={340} loading="lazy" />
+          <div>
+            <h2 className="lnd__big">Created with a urogynecologist</h2>
+            <p><a href="/dana-kivlin">Meet {dana.name}</a>, board certified in urology and fellowship trained in urogynecology.</p>
+          </div>
         </div>
-        <Cat pose="selfie" width={250} />
+      </section>
+
+      <section className="lnd__free" aria-labelledby="letters">
+        <div className="wrap">
+          <div>
+            <h2 id="letters" className="lnd__big">Join 1,000+ women</h2>
+            <p>Feel better in your body, 1 free letter at a time.</p>
+            <NewsletterForm source="/#letters" tag="home" fine="Unsubscribe in 1 click." />
+          </div>
+          <div>
+            {letters.map((l) => <a key={l.href} href={l.href}><Cat pose={l.cat} width={52} /><b>{l.title}</b></a>)}
+            <a className="link" href="/letters">All letters →</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="lnd__end" id="get" data-place="end">
+        <div className="wrap">
+          <div>
+            <h2><b>Get confident</b> <span>as a woman</span></h2>
+            <GetTheApp qr={qr} />
+          </div>
+          <Cat pose="selfie" width={250} />
+        </div>
       </section>
       <JsonLd data={graph({ ...appNoPrice, description: DESCRIPTION })} />
     </div>

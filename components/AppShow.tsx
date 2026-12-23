@@ -15,15 +15,16 @@ function Phone({ clip, alt, loop = false }: { clip: string; alt: string; loop?: 
   );
 }
 
-export function HeroPhone({ clip, alt }: { clip: string; alt: string }) {
+// still: the phone behind, on its first frame
+export function HeroPhone({ clip, alt, still = false }: { clip: string; alt: string; still?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const v = box.current?.querySelector('video');
-    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!v || still || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     v.muted = true;
     v.play().catch(() => {});
-  }, []);
-  return <div ref={box} className="lnd__herophone"><Phone clip={clip} alt={alt} loop /></div>;
+  }, [still]);
+  return <div ref={box} className="lnd__herophone"><Phone clip={clip} alt={alt} loop={!still} /></div>;
 }
 
 export function AppShow({ clips }: { clips: Clip[] }) {
