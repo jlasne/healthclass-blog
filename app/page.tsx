@@ -1,5 +1,6 @@
 import QRCode from 'qrcode';
 import { Cat, type Pose } from '@/components/Cat';
+import { AppShow, HeroPhone } from '@/components/AppShow';
 import { StoreButtons } from '@/components/StoreButtons';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { JsonLd } from '@/components/JsonLd';
@@ -10,9 +11,10 @@ import { sentIssues } from '@/lib/newsletter';
 import { getResource } from '@/lib/resources';
 
 // The home page (founder, 2026-12-23: the app is out, so the home page no longer sends to /letters). What a pelvic floor
-// is about first (leaks, sex, confidence, growing older), then 3 real app screens, the classes week by week and the ones
-// to come, Dr. Kivlin, the free letters, and the app with its QR code. 1 plain background, no price, "created with a
-// urogynecologist" (his words; her credentials are on /dana-kivlin). The exercise drawings of the site are the old
+// is about first (leaks, sex, confidence, growing older), then the real app in motion, the classes week by week, 1 line on the ones to
+// come, Dr. Kivlin, the free letters, and the app with its QR code. 1 plain background, no price, "created with a
+// urogynecologist" (his words; her credentials are on /dana-kivlin). Outcomes in
+// the text, never the how; on a phone, titles only. The exercise drawings of the site are the old
 // style: show the app's own screens here.
 const DESCRIPTION = 'Fewer leaks, better sex, more confidence: the pelvic floor class for women, 5 to 10 minutes a day. Created with a urogynecologist.';
 export const metadata = {
@@ -20,18 +22,18 @@ export const metadata = {
   title: { absolute: `${site.appName} · The pelvic floor class for women` },
 };
 
-// what a pelvic floor is about, in 4 plain lines
+// what a pelvic floor is about: 4 outcomes
 const ABOUT: { cat: Pose; title: string; line: string }[] = [
-  { cat: 'laugh', title: 'Fewer leaks', line: 'It helps keep your bladder closed when you laugh, sneeze or run.' },
-  { cat: 'heart', title: 'Better sex', line: 'It plays a part in sensation and orgasm.' },
-  { cat: 'hello', title: 'More confidence', line: 'You choose the run, the trampoline and the white jeans.' },
-  { cat: 'stretch', title: 'Stronger with age', line: 'It is a muscle. You can train it at 30, 50 and 70.' },
+  { cat: 'laugh', title: 'Fewer leaks', line: 'Laugh, sneeze and jump freely.' },
+  { cat: 'heart', title: 'Better sex', line: 'The same muscles, in bed.' },
+  { cat: 'hello', title: 'More confidence', line: 'Wear the white jeans.' },
+  { cat: 'stretch', title: 'Stronger with age', line: 'Stay active at 50, 60 and 70.' },
 ];
-// real screens of the app (public/media/app, captured from jlasne/healthclass on 2026-12-23)
-const HOW = [
-  { img: 'today', title: 'Read a 3-minute lesson', alt: 'The app: the lesson "Why a laugh can cause a leak", 3 minutes' },
-  { img: 'player', title: 'Train 5 to 10 minutes a day', alt: 'The app: a guided exercise with the cue "Breathe out and lift"' },
-  { img: 'plan', title: 'Follow your 6 weeks', alt: 'The app: the Bladder leaks class, 23 of 42 sessions done' },
+// clips of the real app (public/media/app), filmed from jlasne/healthclass on 2026-12-23, build 40
+const CLIPS = [
+  { clip: 'learn', title: 'Know why you leak', alt: 'The app: the lesson "Why a laugh can cause a leak", with moving drawings' },
+  { clip: 'train', title: 'Feel it get stronger', alt: 'The app: a guided bridge, with a woman who lifts her hips and a count' },
+  { clip: 'plan', title: 'Watch your progress', alt: 'The app: the Bladder leaks class, 23 of 42 sessions done' },
 ];
 const CLASSES = [
   { slug: 'bladder-leaks', name: 'Bladder leaks' },
@@ -54,31 +56,21 @@ export default async function Home() {
       <section className="lnd__hero">
         <div>
           <h1 className="h1">Fewer leaks.<br />Better sex.<br /><em>More confidence.</em></h1>
-          <p>It starts with your pelvic floor. Train it 5 to 10 minutes a day, and stay strong as you grow older.</p>
+          <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
           <StoreButtons />
         </div>
-        <Cat pose="cheer" width={400} priority />
+        <HeroPhone clip="hero" alt="The app: today's lesson, then today's exercise with a guide" />
       </section>
 
       <section className="lnd__about" aria-label="What your pelvic floor does">
         {ABOUT.map((x) => (
-          <div key={x.title}><Cat pose={x.cat} width={118} /><h2>{x.title}</h2><p>{x.line}</p></div>
+          <div key={x.title}><Cat pose={x.cat} width={64} /><div><h2>{x.title}</h2><p>{x.line}</p></div></div>
         ))}
       </section>
 
       <section className="lnd__sec" aria-labelledby="how">
         <h2 id="how" className="h2">The pelvic floor class for <em>women</em>.</h2>
-        <ol className="lnd__how">
-          {HOW.map((s) => (
-            <li key={s.img}>
-              <h3>{s.title}</h3>
-              <span className="lnd__scr">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/media/app/${s.img}.webp`} alt={s.alt} width={640} height={1316} loading="lazy" />
-              </span>
-            </li>
-          ))}
-        </ol>
+        <AppShow clips={CLIPS} />
       </section>
 
       <section className="lnd__sec lnd__weeks" aria-labelledby="weeks">
@@ -97,11 +89,7 @@ export default async function Home() {
               </ol>
             </details>
           ))}
-          <ul className="lnd__soon">
-            {programs.filter((x) => x.status === 'soon').map((x) => (
-              <li key={x.name}><b>{x.name}</b><span>{x.line}</span><i>Soon</i></li>
-            ))}
-          </ul>
+          <p className="lnd__soon">We&rsquo;re working on {programs.filter((x) => x.status === 'soon').map((x) => x.name.toLowerCase()).join(', ')} and casual exercises.</p>
         </div>
       </section>
 
@@ -117,18 +105,18 @@ export default async function Home() {
       <section className="lnd__sec lnd__free" aria-labelledby="letters">
         <div>
           <h2 id="letters" className="h2">Join <em>1,000+ women</em>.</h2>
-          <p>Get the free letters: 1 idea and 1 exercise, every Wednesday and Sunday.</p>
+          <p>Feel better in your body, 1 free letter at a time.</p>
           <NewsletterForm source="/#letters" tag="home" fine="Unsubscribe in 1 click." />
         </div>
         <div>
-          {letters.map((l) => <a key={l.href} href={l.href}><Cat pose={l.cat} width={84} /><b>{l.title}</b></a>)}
+          {letters.map((l) => <a key={l.href} href={l.href}><Cat pose={l.cat} width={48} /><b>{l.title}</b></a>)}
           <a className="link" href="/letters">All letters →</a>
         </div>
       </section>
 
       <section className="lnd__app" id="get">
         <div>
-          <h2 className="h2">Get the app.<br /><em>Get confident.</em></h2>
+          <h2 className="h2">Get the app.<br /><em>Get confident as&nbsp;a&nbsp;woman.</em></h2>
           <StoreButtons />
         </div>
         <div className="lnd__qr">
