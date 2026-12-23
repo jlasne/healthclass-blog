@@ -1430,10 +1430,9 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd__class > summary::-webkit-details-marker { display: none; }
 .lnd__class > summary::after { content: "+"; font: 400 30px/1 var(--sans); } .lnd__class[open] > summary::after { content: "\2212"; }
 .lnd__class ol { margin: 0; padding: 0 0 24px; list-style: none; }
-.lnd__class li { display: grid; grid-template-columns: 54px minmax(0, 1fr); padding: 16px 0; }
+.lnd__class li { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: baseline; padding: 11px 0; }
 .lnd__class li > b { font: 400 40px/1 var(--serif); color: var(--rose-ink); }
-.lnd__class h3 { margin: 0 0 6px; font: 500 25px/1.2 var(--serif); color: var(--ink); }
-.lnd__class p { font-size: 17.5px; }
+.lnd__class h3 { margin: 0; font: 500 27px/1.2 var(--serif); color: var(--ink); }
 .lnd__class ~ .lnd__soon { margin-top: 22px; font-size: 16.5px; }
 .lnd__doc { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 48px); }
 .lnd__doc img { flex: none; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
@@ -1461,18 +1460,18 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
   .lnd__hero p { margin: 16px auto 20px; font-size: 18.5px; text-wrap: balance; }
   .lnd__hero .stores, .lnd__app .stores { justify-content: center; flex-wrap: nowrap; }
   .lnd__hero .store, .lnd__app .store { flex: 0 1 170px; justify-content: center; gap: 8px; padding: 14px 10px; } .lnd__hero .store b, .lnd__app .store b { font-size: 16px; white-space: nowrap; }
-  /* the phone shows its top 2 thirds, cut by the 4 outcomes */
-  .lnd__herophone { width: 250px; height: 350px; overflow: hidden; border-radius: 46px 46px 0 0; animation: none; }
+  /* the whole phone: a cut or a fade hides the play button of the exercise (4 versions compared, 2026-12-23) */
+  .lnd__herophone { width: 230px; animation: none; } .lnd__herophone .lnd__scr { padding: 7px; border-radius: 41px; } .lnd__herophone video { border-radius: 34px; }
   .lnd__about { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; margin-top: 28px; }
-  .lnd__about > div { gap: 9px; } .lnd__about .cat { width: 34px; height: 38px; } .lnd__about h2 { font-size: 17.5px; } .lnd__about p { display: none; }
+  .lnd__about > div { gap: 8px; } .lnd__about .cat { width: 32px; height: 36px; } .lnd__about h2 { font-size: 16.5px; } .lnd__about p { display: none; }
   /* 1 whole phone at a time, its neighbors behind it: swipe, or tap a title */
   .lnd__bars { gap: 6px; margin-top: 20px; } .lnd__bars button { padding: 10px 0 16px; font-size: 16.5px; text-wrap: balance; } .lnd__bars button::before, .lnd__bars button::after { width: 76px; margin-left: -38px; }
   .lnd__stage { grid-template-columns: 1fr; margin: 24px calc(var(--pad) * -1) 0; padding: 6px 0; overflow: hidden; touch-action: pan-y; }
   .lnd__stage > div { grid-area: 1 / 1; width: 238px; transition-delay: 0s !important; }
   .lnd__stage > div[data-at="on"] { transform: none; } .lnd__stage > div[data-at="next"] { transform: translateX(80%) scale(.8); } .lnd__stage > div[data-at="prev"] { transform: translateX(-80%) scale(.8); }
   .lnd__weeks, .lnd__free { grid-template-columns: 1fr; gap: 18px; }
-  .lnd__weeks > div:first-child { position: static; text-align: center; } .lnd__weeks .cat, .lnd__class li p { display: none; }
-  .lnd__class li { grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; padding: 8px 0; } .lnd__class li > b { font-size: 25px; } .lnd__class h3 { margin: 0; font-size: 20px; } .lnd__class ol { padding-bottom: 8px; }
+  .lnd__weeks > div:first-child { position: static; text-align: center; } .lnd__weeks .cat { display: none; }
+  .lnd__class li { grid-template-columns: 34px minmax(0, 1fr); align-items: baseline; padding: 8px 0; } .lnd__class li > b { font-size: 25px; } .lnd__class h3 { font-size: 20px; } .lnd__class ol { padding-bottom: 8px; }
   .lnd__class ~ .lnd__soon { margin-top: 12px; font-size: 16px; }
   .lnd__doc { flex-direction: column; gap: 18px; text-align: center; } .lnd__doc img { width: 124px; height: 124px; } .lnd__doc p { font-size: 17px; }
   .lnd__free { text-align: center; } .lnd__free > div > p { font-size: 17px; }

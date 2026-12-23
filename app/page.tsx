@@ -84,7 +84,7 @@ export default async function Home() {
               <summary>{c.name}</summary>
               <ol>
                 {(getResource('classes', c.slug)?.weeks ?? []).map((w, n) => (
-                  <li key={w.title}><b>{n + 1}</b><div><h3>{w.title}</h3><p>{w.line}</p></div></li>
+                  <li key={w.title}><b>{n + 1}</b><h3>{w.title}</h3></li>
                 ))}
               </ol>
             </details>
