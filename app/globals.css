@@ -1364,10 +1364,24 @@ a, button, summary, input, textarea, label { touch-action: manipulation; }
 .inbox-pop__actions .btn { flex: 1; justify-content: center; }
 @keyframes inbox-pop-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* the small app block (components/StoreBlock.tsx): a quiet card above the letters, on comparisons only */
-.storeblock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 32px 0 8px; padding: 20px 22px; border-radius: 24px; background: var(--plum-mist); border: 1px solid var(--hair); }
-.storeblock__copy { flex: 1 1 280px; min-width: 0; }
-.storeblock__title { margin: 0 0 4px; font: 600 clamp(19px, 2.2vw, 22px)/1.25 var(--serif); color: var(--plum-deep); text-wrap: balance; }
-.storeblock__line { margin: 0; font-size: 15px; line-height: 1.5; opacity: .82; }
-.storeblock .stores { flex: 0 0 auto; }
-@media (max-width: 520px) { .storeblock .stores { width: 100%; flex-wrap: nowrap; } .storeblock .store { flex: 1 1 0; justify-content: center; gap: 8px; padding: 0 10px; } .storeblock .store small { white-space: nowrap; font-size: 10px; } .storeblock .store b { font-size: 15px; white-space: nowrap; } }
+/* the small app block (components/StoreBlock.tsx): flat sky, no outline, the cat with a phone standing on its floor */
+.storeblock { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: end; gap: 12px; margin: 40px 0 8px; padding: 0 28px 0 36px; border-radius: 32px; background: var(--sky-soft); overflow: hidden; }
+.storeblock__copy { position: relative; z-index: 1; align-self: center; padding: 36px 0; }
+.storeblock__title { margin: 0 0 22px; font: 500 clamp(28px, 3.4vw, 38px)/1.1 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); text-wrap: balance; }
+.storeblock__cat { position: relative; display: grid; place-items: end center; align-self: end; height: 236px; }
+.storeblock__cat::before { content: ""; z-index: 0; position: absolute; left: 50%; bottom: -84px; width: 250px; height: 250px; border-radius: 50%; background: var(--sky); transform: translateX(-50%); }
+.storeblock__cat img { position: relative; width: 220px; height: auto; margin-bottom: 2px; }
+@media (max-width: 620px) {
+  .storeblock { grid-template-columns: 1fr; gap: 0; padding: 0 22px; border-radius: 28px; }
+  .storeblock__copy { padding: 30px 0 14px; text-align: center; }
+  .storeblock .stores { flex-wrap: nowrap; }
+  .storeblock .store { flex: 1 1 0; justify-content: center; gap: 8px; padding: 0 8px; }
+  .storeblock .store b { font-size: 16px; white-space: nowrap; }
+  .storeblock__cat { height: 206px; }
+  .storeblock__cat img { width: 200px; }
+}
+/* on the pages with the app block, the boxes lose their thin outlines: color and a soft shadow carry them (founder, 2026-12-23) */
+body:has(.storeblock) :is(.box, .wins__col) { box-shadow: none; }
+body:has(.storeblock) .pick { box-shadow: none; background: var(--well); }
+body:has(.storeblock) :is(.vs__tbl, .card:not(:hover)) { box-shadow: var(--shadow); }
+body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
