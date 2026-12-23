@@ -4,6 +4,7 @@ import { Cat } from './Cat';
 import { Icon } from './Icon';
 import { GetApp } from './Waitlist';
 import { LettersCta, Phone } from './AppBand';
+import { StoreButtons } from './StoreButtons';
 import { fmtDate, getArticle, type Article } from '@/lib/articles';
 import { FAMILIES, FAMILY_IDS, getResources, resolve, splitEm, type FamilyId, type Resource } from '@/lib/resources';
 import { appFacts } from '@/lib/app-facts';
@@ -64,18 +65,24 @@ export function FamilyDoors({ current }: { current?: FamilyId }) {
 }
 
 // the short answer: what Google can quote, what a skimmer needs
-export function ShortAnswer({ text }: { text: string }) {
+// on a comparison (`app`): the app's name links to the home page, and the 2 store buttons come right under the answer
+// (founder, 2026-12-23)
+export function ShortAnswer({ text, app = false }: { text: string; app?: boolean }) {
   if (!text) return null;
+  const named = app ? text.indexOf(`*${US}*`) : -1;
   return (
     <aside className="box box--answer">
       <span className="box__k"><Icon name="sparkle" /> The short answer</span>
-      <p><Em text={text} /></p>
+      <p>{named < 0 ? <Em text={text} /> : <><Em text={text.slice(0, named)} /><AppName /><Em text={text.slice(named + US.length + 2)} /></>}</p>
+      {app && <div className="box__app" data-place="answer"><p className="box__app-t">Try the Health Class app</p><StoreButtons /></div>}
     </aside>
   );
 }
 
 // compare: the facts table, then what each one does best, then who should pick which
 const US = 'Health Class';
+// the app's name, linked to its page (the home page), in a comparison
+const AppName = () => <a className="us" href="/">{US}</a>;
 
 // when the facts were checked: the other side's (its store page, its site) and ours (lib/app-facts.ts)
 function Checked({ them, theirs, ours }: { them?: string; theirs: string; ours?: string }) {
@@ -103,7 +110,7 @@ function CompareMany({ r }: { r: Resource }) {
       <div className="vs__tbl">
         <table className={sides.length > 3 ? 'vs--wide' : undefined}>
           <thead>
-            <tr><th scope="col"><span className="sr-only">What</span></th>{sides.map((x) => <th key={x.name} scope="col" className={x.name === US ? 'vs__us' : undefined}>{x.name}</th>)}</tr>
+            <tr><th scope="col"><span className="sr-only">What</span></th>{sides.map((x) => <th key={x.name} scope="col" className={x.name === US ? 'vs__us' : undefined}>{x.name === US ? <AppName /> : x.name}</th>)}</tr>
           </thead>
           <tbody>
             {(r.rows ?? []).map((row) => (
@@ -123,7 +130,7 @@ function CompareMany({ r }: { r: Resource }) {
         </div>
       ) : null}
       {r.pickBy?.length ? (
-        <div className="pick">{r.pickBy.map((p) => <p key={p.name}><b>Pick {p.name} if</b> {p.text}</p>)}</div>
+        <div className="pick">{r.pickBy.map((p) => <p key={p.name}><b>Pick {p.name === US ? <AppName /> : p.name} if</b> {p.text}</p>)}</div>
       ) : null}
     </section>
   );
@@ -142,7 +149,7 @@ export function CompareBlock({ r }: { r: Resource }) {
       <div className="vs__tbl">
         <table>
           <thead>
-            <tr><th scope="col"><span className="sr-only">What</span></th><th scope="col" className="vs__us">Health Class</th><th scope="col">{them}</th></tr>
+            <tr><th scope="col"><span className="sr-only">What</span></th><th scope="col" className="vs__us"><AppName /></th><th scope="col">{them}</th></tr>
           </thead>
           <tbody>
             {r.table.map((row) => (
@@ -166,7 +173,7 @@ export function CompareBlock({ r }: { r: Resource }) {
       {r.pick && (
         <div className="pick">
           <p><b>Pick {them} if</b> {r.pick.them}</p>
-          <p><b>Pick Health Class if</b> {r.pick.us}</p>
+          <p><b>Pick <AppName /> if</b> {r.pick.us}</p>
         </div>
       )}
     </section>

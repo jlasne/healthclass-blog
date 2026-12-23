@@ -250,3 +250,9 @@ body::before { display: none; }
 }
 /* rows stay still under the mouse: only the title changes color */
 :is(.issue-nav a, .pref, .goal__fit, .letter, .acard, .door, .card, .recs__mini):hover { transform: none; }
+
+/* a comparison: the app's name is a link, and the 2 store buttons sit under the short answer (founder, 2026-12-23) */
+.res--compare a.us { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.res--compare .vs thead a.us { font-weight: inherit; }
+.box__app { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; } .box--answer .box__app-t { margin: 0; font: 400 24px/1.1 var(--fat); }
+@media (max-width: 760px) { .box__app { display: grid; gap: 14px; } .box__app .stores { flex-wrap: nowrap; } .box__app .store { flex: 1 1 0; justify-content: center; gap: 8px; padding: 0 8px; } .box__app .store b { white-space: nowrap; } }

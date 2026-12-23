@@ -8,7 +8,7 @@
 // tool_used (first click in a free tool, per page view), cta_click (a click on the "Get the free letters" button,
 // with the page it came from), letters_signup (MailCheap's form reports a signup: { type: 'mailcheap:joined' }).
 // store_click (founder, 2026-12-23): a click on an App Store or Google Play button ([data-store]), with the store, the
-// page and the place ([data-place]: hero or end on the home page, header, footer, block in the app block). On a main page it carries the
+// page and the place ([data-place]: hero or end on the home page, header, footer, block in the app block, answer under a comparison's short answer). On a main page it carries the
 // same random id as the page view, so PostHog can tell how many visits end on a store. It is the only event sent from
 // a page under a main page: no page view there. cta_click with cta 'get_app' is "Get the app" in the top bar or the
 // footer on a computer (it goes to the QR code); on a phone the same link opens her store and sends store_click.

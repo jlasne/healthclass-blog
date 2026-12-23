@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { Cat } from '@/components/Cat';
 import { JsonLd } from '@/components/JsonLd';
 import { Em, FamilyDoors, ResourceRows } from '@/components/Resource';
+import { StoreBlock } from '@/components/StoreBlock';
 import { HUB_FAQ, KegelHub } from '@/components/kegel/KegelHub';
 import { FAMILIES, FAMILY_IDS, getResources, isFamily } from '@/lib/resources';
 import { breadcrumbs, graph, meta, orgId } from '@/lib/seo';
@@ -60,6 +61,8 @@ export default async function Page({ params }: { params: Promise<{ family: strin
       <section className="read archive" aria-label={f.name} style={{ paddingBottom: 56 }}>
         <h2 className="archive__h">{f.name}</h2>
         {items.length ? <ResourceRows items={items} /> : <p className="search__empty">The first page lands soon.</p>}
+        {/* the comparisons lead to the app (founder, 2026-12-23) */}
+        {family === 'compare' && <StoreBlock />}
       </section>
       <section className="wrap" aria-label="More resources" style={{ paddingBottom: 72 }}>
         <h2 className="archive__h">More resources</h2>

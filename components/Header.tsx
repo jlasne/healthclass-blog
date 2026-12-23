@@ -20,7 +20,7 @@ export function Header() {
   // the mobile sheet closes when the page changes
   useEffect(() => { if (menu.current) menu.current.open = false; }, [path]);
   const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
-  const reading = /^\/(letters|resources)(\/|$)/.test(path);
+  const reading = /^\/(letters|resources)(\/|$)/.test(path) && !/^\/resources\/compare(\/|$)/.test(path);
   return (
     <header className="hd">
       <div className="wrap hd__in">
@@ -30,7 +30,7 @@ export function Header() {
             <a key={n.href} href={n.href} aria-current={current(n.href)}><Mark icon={n.icon} />{n.label}</a>
           ))}
         </nav>
-        {/* the button (founder, 2026-12-23): the free letters on the letters and the resources, the app on every other page, always in view, on a phone too */}
+        {/* the button (founder, 2026-12-23): the free letters on the letters and the resources, the app on the comparisons and every other page, always in view, on a phone too */}
         {!reading ? <AppLink place="header" className="btn btn--sm hd__cta hd__cta--app" /> : <GetApp className="btn btn--sm hd__cta" />}
         <details className="hd__menu" ref={menu}>
           <summary aria-label="Menu"><Icon name="menu" /></summary>
