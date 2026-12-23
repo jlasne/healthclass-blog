@@ -50,13 +50,25 @@ function load() {
   return loading;
 }
 
+// the page leaves for the store at once, before posthog-js could load: this one event goes out as a plain beacon.
+// Anonymous like the rest: a new random id each time, no person profile.
+function storeClick(store: string, path: string) {
+  const body = JSON.stringify({
+    api_key: KEY,
+    event: 'store_click',
+    distinct_id: crypto.randomUUID(),
+    properties: { store, path, $process_person_profile: false, $lib: 'web-beacon' },
+  });
+  navigator.sendBeacon(`${HOST}/i/v0/e/`, new Blob([body], { type: 'text/plain' }));
+}
+
 export function PostHogTracker() {
   const path = usePathname() || '/';
   useEffect(() => {
     // the app block's store buttons: counted on every page, with the store and the page (nothing else on subpages)
     const onStore = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.('a[data-store]') as HTMLAnchorElement | null;
-      if (a) load().then((p) => p.capture('store_click', { store: a.dataset.store, path }, { send_instantly: true, transport: 'sendBeacon' }));
+      if (a) storeClick(a.dataset.store ?? '', path);
     };
     document.addEventListener('click', onStore);
     if (!isTracked(path)) return () => document.removeEventListener('click', onStore);
