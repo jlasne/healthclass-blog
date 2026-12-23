@@ -25,10 +25,10 @@ export const metadata = {
 
 // what a pelvic floor is about: 4 things from her life
 const ABOUT: { cat: Pose; title: string }[] = [
-  { cat: 'stretch', title: 'Stay active at 60.' },
-  { cat: 'cheer', title: 'Win back your confidence.' },
-  { cat: 'laugh', title: 'Laugh without leaks.' },
-  { cat: 'heart', title: 'Better sex.' },
+  { cat: 'stretch', title: 'Stay active at any age, 35 or 70.' },
+  { cat: 'cheer', title: 'Win back confidence as a woman.' },
+  { cat: 'laugh', title: 'Laugh, jump, run without leaks.' },
+  { cat: 'heart', title: 'Confidence and better sex.' },
 ];
 // clips of the real app (public/media/app), filmed on 2026-12-23, build 40. 600x1300, the top 90 px free for the clock and camera drawn by AppShow
 const CLIPS = [
