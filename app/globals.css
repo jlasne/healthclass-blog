@@ -1396,7 +1396,6 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd__hero { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: min(calc(100svh - 150px), 720px); }
 .lnd__hero .h1 { font-size: clamp(50px, 7.6vw, 104px); line-height: 1.02; letter-spacing: -.025em; }
 .lnd__hero p { margin: 32px 0 34px; max-width: 27em; font-size: 23px; text-wrap: balance; }
-.lnd__hero .store { padding: 16px 26px; } .lnd__hero .store b { font-size: 19px; }
 .lnd__herophone { justify-self: center; width: min(100%, 318px); animation: lnd-float 7s ease-in-out infinite; }
 @keyframes lnd-float { 50% { transform: translateY(-14px); } }
 .lnd__about { display: flex; justify-content: space-between; gap: 24px; margin-top: 64px; }
@@ -1445,11 +1444,14 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd__free > div:last-child .cat { width: 48px; height: 48px; object-fit: contain; }
 .lnd__free > div:last-child b { font: 500 19px/1.25 var(--serif); color: var(--ink); } .lnd__free > div:last-child > a:hover b { color: var(--rose-ink); }
 .lnd__free .link { display: inline-block; margin: 8px 0 0 64px; }
-.lnd__app { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(24px, 4vw, 64px); margin-top: clamp(80px, 10vw, 136px); padding: 0 clamp(28px, 5vw, 72px); border-radius: 40px; background: var(--sky-soft); overflow: hidden; scroll-margin-top: 110px; }
+.lnd__app { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 64px); margin-top: clamp(80px, 10vw, 136px); padding: 0 clamp(28px, 5vw, 72px); border-radius: 40px; background: var(--sky-soft); overflow: hidden; scroll-margin-top: 110px; }
 .lnd__app > div:first-child { padding: 72px 0; }
 .lnd__app .h2 { margin-bottom: 30px; font-size: clamp(38px, 4.4vw, 58px); line-height: 1.05; color: var(--plum-deep); text-wrap: balance; }
 .lnd__app > .cat { align-self: end; width: 210px; height: auto; }
-.lnd__qr { display: grid; justify-items: center; gap: 14px; color: var(--plum-deep); } .lnd__qr span { width: 172px; height: 172px; } .lnd__qr svg { display: block; width: 100%; height: 100%; } .lnd__qr b { font: 600 17px/1.2 var(--sans); }
+/* the QR code and the 2 stores as 1 block: the 2 buttons stacked, as tall as the code */
+.lnd__get { display: flex; align-items: center; gap: 18px; }
+.lnd__qr { flex: none; width: 124px; height: 124px; } .lnd__qr svg { display: block; width: 100%; height: 100%; }
+.lnd__get .stores { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; margin: 0; } .lnd__get .store { height: 57px; padding: 0 24px; } .lnd__get .store b { font-size: 18px; }
 @media (max-width: 1100px) { .lnd__app > .cat { display: none; } }
 @media (max-width: 820px) {
   .lnd { padding-top: 22px; padding-bottom: 48px; }
@@ -1476,5 +1478,5 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
   .lnd__doc { flex-direction: column; gap: 18px; text-align: center; } .lnd__doc img { width: 124px; height: 124px; } .lnd__doc p { font-size: 17px; }
   .lnd__free { text-align: center; } .lnd__free > div > p { font-size: 17px; }
   .lnd__free > div:last-child { text-align: left; } .lnd__free > div:last-child > a:not(.link) { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 5px 0; } .lnd__free > div:last-child .cat { width: 34px; height: 34px; } .lnd__free > div:last-child b { font: 500 16.5px/1.3 var(--sans); } .lnd__free .link { margin-left: 46px; }
-  .lnd__app { grid-template-columns: 1fr; justify-items: center; gap: 0; padding: 0 18px; border-radius: 32px; text-align: center; } .lnd__app > div:first-child { padding: 36px 0 18px; } .lnd__app .h2 { margin-bottom: 20px; } .lnd__app > .cat { display: block; width: 120px; } .lnd__qr { display: none; }
+  .lnd__app { grid-template-columns: 1fr; justify-items: center; gap: 0; padding: 0 18px; border-radius: 32px; text-align: center; } .lnd__app > div:first-child { padding: 36px 0 18px; } .lnd__app .h2 { margin-bottom: 20px; } .lnd__app > .cat { display: block; width: 120px; } .lnd__get { display: block; } .lnd__qr { display: none; } .lnd__get .stores { flex-direction: row; }
 }

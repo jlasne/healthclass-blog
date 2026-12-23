@@ -51,13 +51,20 @@ export default async function Home() {
   // healthclass.app/qr: sends an iPhone to the App Store and an Android phone to Google Play, and counts the scans
   const qr = await QRCode.toString(magicLink('qr'), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
   const { offers: _offers, ...appNoPrice } = app;   // no price on this page, so none in its structured data
+  // 1 block for the 3 ways in: the QR code for a computer, the 2 stores beside it. A phone shows the 2 stores only.
+  const get = (
+    <div className="lnd__get">
+      <span className="lnd__qr" role="img" aria-label={`QR code: scan it to open ${site.magicHost} on your phone`} dangerouslySetInnerHTML={{ __html: qr }} />
+      <StoreButtons />
+    </div>
+  );
   return (
     <div className="lnd wrap">
       <section className="lnd__hero">
         <div>
           <h1 className="h1">Fewer leaks.<br />Better sex.<br /><em>More confidence.</em></h1>
           <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
-          <StoreButtons />
+          {get}
         </div>
         <HeroPhone clip="hero" alt="The app: today's lesson, then today's exercise with a guide" />
       </section>
@@ -117,11 +124,7 @@ export default async function Home() {
       <section className="lnd__app" id="get">
         <div>
           <h2 className="h2">Get the app.<br /><em>Get confident as&nbsp;a&nbsp;woman.</em></h2>
-          <StoreButtons />
-        </div>
-        <div className="lnd__qr">
-          <span role="img" aria-label={`QR code: scan it to open ${site.magicHost} on your phone`} dangerouslySetInnerHTML={{ __html: qr }} />
-          <b>Scan with your phone</b>
+          {get}
         </div>
         <Cat pose="selfie" width={250} />
       </section>
