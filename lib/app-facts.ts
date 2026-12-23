@@ -4,7 +4,7 @@
 // "Health Class facts checked on" line. Source of truth: the app itself (jlasne/healthclass: www/js/content-*.js
 // for the classes, README for the phones). The price follows `site.price` in lib/site.ts, which the founders keep
 // equal to the app's plans: a change there reaches every comparison by itself (then set `checked` to that day).
-import { appLive, site } from './site';
+import { site } from './site';
 
 // "$11.99 a month or $99.99 a year, with 3 free days": built from whatever plans site.price lists
 function priceLine() {
@@ -13,13 +13,13 @@ function priceLine() {
   const plans = per.filter(([k]) => typeof p[k] === 'string' && p[k]).map(([k, unit]) => `${p[k]} ${unit}`);
   if (!plans.length) return 'Subscription, price shown in the app. Week 1 is open to everyone';
   const trial = typeof p.trialDays === 'number' && p.trialDays > 0 ? `, with ${p.trialDays} free days` : '';
-  // until a store is live, every comparison says the price is the launch price and the app is not out yet
-  if (!appLive) return `${plans.join(' or ')} at launch${trial}. The app is not out yet. Week 1 will be open to everyone`;
+  // the app is out on the App Store and Google Play since 2026-12-16 (founder, in writing, 2026-12-23). The site's app
+  // switch (appLive) stays off on purpose, so the price no longer depends on it. Prices checked on both stores that day.
   return `${plans.join(' or ')}${trial}. Week 1 is open to everyone`;
 }
 
 export const appFacts = {
-  checked: '2026-12-18',
+  checked: '2026-12-23',
   maker: 'Dr. Kivlin, board-certified urologist',
   price: priceLine(),
   trial: 'Week 1 is open to everyone',

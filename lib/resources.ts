@@ -124,6 +124,7 @@ export type Resource = {
   letters: string[];       // letters, as their slug
   doctor: string[];        // "See a doctor first if" lines for this page (the template adds the general note)
   cta: { title: string; line?: string };
+  appBlock?: boolean;      // the small store block above the letters (founder, 2026-12-23: comparisons and the urologist program page)
   // tools
   tool?: string;
   // compare
@@ -198,6 +199,7 @@ function load(): Resource[] {
         letters: (data.letters ?? []) as string[],
         doctor: (data.doctor ?? []) as string[],
         cta: (data.cta ?? { title: 'Laugh, run and jump *again*.' }) as Resource['cta'],
+        appBlock: data.appBlock === true,
         tool: data.tool ? String(data.tool) : undefined,
         rival: data.rival ? { ...data.rival, checked: d(data.rival.checked) } : undefined,
         table: data.table,

@@ -7,6 +7,8 @@
 // Events: $pageview (with the campaign labels of the link, e.g. utm_campaign=tool-kegel-timer), $pageleave,
 // tool_used (first click in a free tool, per page view), cta_click (a click on the "Get the free letters" button,
 // with the page it came from), letters_signup (MailCheap's form reports a signup: { type: 'mailcheap:joined' }).
+// store_click (founder, 2026-12-23): a click on an App Store or Google Play button of the app block ([data-store]),
+// with the store and the page. It is the only event sent from a page under a main page: no page view there.
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type { PostHog } from 'posthog-js';
@@ -35,7 +37,7 @@ function load() {
       person_profiles: 'never',
       autocapture: false,
       capture_pageview: false,
-      capture_pageleave: true,
+      capture_pageleave: isTop(window.location.pathname),
       disable_session_recording: true,
       disable_surveys: true,
       mask_all_text: true,
@@ -51,7 +53,13 @@ function load() {
 export function PostHogTracker() {
   const path = usePathname() || '/';
   useEffect(() => {
-    if (!isTracked(path)) return;
+    // the app block's store buttons: counted on every page, with the store and the page (nothing else on subpages)
+    const onStore = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[data-store]') as HTMLAnchorElement | null;
+      if (a) load().then((p) => p.capture('store_click', { store: a.dataset.store, path }, { send_instantly: true, transport: 'sendBeacon' }));
+    };
+    document.addEventListener('click', onStore);
+    if (!isTracked(path)) return () => document.removeEventListener('click', onStore);
     let used = false;
     const onClick = (e: MouseEvent) => {
       const cta = (e.target as HTMLElement | null)?.closest?.(`a[href="${lettersCta.href}"]`) as HTMLAnchorElement | null;
@@ -71,6 +79,7 @@ export function PostHogTracker() {
     document.addEventListener('click', onClick);
     window.addEventListener('message', onMessage);
     return () => {
+      document.removeEventListener('click', onStore);
       document.removeEventListener('click', onClick);
       window.removeEventListener('message', onMessage);
     };

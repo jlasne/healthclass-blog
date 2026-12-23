@@ -5,6 +5,7 @@ import { Mdx } from '@/components/Mdx';
 import { JsonLd } from '@/components/JsonLd';
 import { Tool } from '@/components/tools';
 import { KegelPage } from '@/components/kegel/KegelPage';
+import { StoreBlock } from '@/components/StoreBlock';
 import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
@@ -101,6 +102,7 @@ export default async function Page({ params }: P) {
           <Mdx source={r.body} slug={r.slug} />
         </div>
         <DoctorNote lines={r.doctor} />
+        {r.appBlock && <StoreBlock />}
       </div>
 
       <AppCta title={r.cta.title} line={r.cta.line} from={r.tool ? `tool-${r.slug}` : `${r.family}-${r.slug}`} />
