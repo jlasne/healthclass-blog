@@ -27,7 +27,7 @@ export default function Page() {
   const items = unsorted.sort((x, y) => y.date.localeCompare(x.date) || (y.n ?? 0) - (x.n ?? 0));
   return (
     <>
-      <section className="hero hero--center hero--band">
+      <section className="hero hero--center hero--band" data-hue="rose">
         <div className="read">
           <div className="hero__cat" aria-hidden="true"><Cat pose="reading" width={260} priority /></div>
           <span className="eyebrow eyebrow--center">Health for women</span>

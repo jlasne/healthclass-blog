@@ -62,7 +62,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   }
   const more = related(a);
   return (
-    <article className={`tone--${a.tone}`}>
+    <article className={`tone--${a.tone}`} data-hue="blush">
       <header className="post-hd">
         <div className="post-hd__in">
           <div className="post-hd__top">

@@ -53,7 +53,7 @@ const SCALE = 40; // the daily goal gauge, in grams
 
 export default function Page() {
   return (
-    <article className={s.page}>
+    <article className={s.page} data-hue="sky">
       {/* ------------------------------------------------------------ hero */}
       <header className={`wrap ${s.hero}`}>
         <div className={s.heroCopy}>

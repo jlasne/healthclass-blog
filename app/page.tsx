@@ -1,4 +1,3 @@
-import localFont from 'next/font/local';
 import QRCode from 'qrcode';
 import { Cat, type Pose } from '@/components/Cat';
 import { AppShow, HeroPhone } from '@/components/AppShow';
@@ -23,8 +22,6 @@ export const metadata = {
   title: { absolute: `${site.appName} · The pelvic floor class for women` },
 };
 
-// the fat title letters of this page only: Caprasimo (OFL), the heavy sister of Fraunces, the app's title font
-const fat = localFont({ src: './fonts/caprasimo-latin-400-normal.woff2', weight: '400', variable: '--fat', display: 'swap' });
 
 // what a pelvic floor is about: 4 things from her life
 const ABOUT: { cat: Pose; title: string }[] = [
@@ -56,7 +53,7 @@ export default async function Home() {
   const qr = await QRCode.toString(magicLink('qr'), { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#4A2433', light: '#0000' } });
   const { offers: _offers, ...appNoPrice } = app;   // no price on this page, so none in its structured data
   return (
-    <div className={`lnd ${fat.variable}`}>
+    <div className="lnd" data-hue="rose">
       <section className="lnd__hero" data-place="hero" data-top="">
         <div className="wrap">
           <h1><b>Fewer leaks</b> <span>Stronger body.<br />More confidence.</span></h1>

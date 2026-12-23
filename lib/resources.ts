@@ -13,6 +13,8 @@ import { appFacts, fillFacts, usesFacts } from './app-facts';
 export type Tone = 'rosy' | 'plum' | 'blush' | 'sky';
 export type FamilyId = 'tools' | 'compare' | 'classes' | 'made-for-you' | 'kegel-exercises';
 
+export type Hue = 'rose' | 'blush' | 'sky' | 'blue' | 'plum';
+
 export type Family = {
   id: FamilyId;
   name: string;          // the name people see
@@ -22,6 +24,7 @@ export type Family = {
   description: string;
   cat: Pose;
   tone: Tone;
+  hue: Hue;              // the full color of the family's pages (app/bold.css): the header, the hero, the buttons
   icon: string;
 };
 
@@ -35,6 +38,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     description: 'Free pelvic floor and bladder tools for women: a leak type quiz, a Kegel timer, a bladder diary and more. Results on screen, no email needed.',
     cat: 'think',
     tone: 'sky',
+    hue: 'sky',
     icon: 'timer',
   },
   compare: {
@@ -46,6 +50,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     description: 'Pelvic floor apps and methods compared side by side: price, plan, who made it, what each does best. Facts dated and sourced.',
     cat: 'selfie',
     tone: 'plum',
+    hue: 'plum',
     icon: 'users',
   },
   classes: {
@@ -57,6 +62,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     description: 'The pelvic floor classes in the Health Class app, week by week: Pelvic Floor 101 and Bladder leaks, plus the classes on the way.',
     cat: 'lift',
     tone: 'rosy',
+    hue: 'rose',
     icon: 'calendar',
   },
   'made-for-you': {
@@ -68,6 +74,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     description: 'Pelvic floor help for the moment you live: leaks when you sneeze, laugh or run, after birth, in menopause. Your goal and the class that fits.',
     cat: 'cheer',
     tone: 'blush',
+    hue: 'blush',
     icon: 'heart',
   },
   // one exercise per page, from the class exercises: the position, the cues, the count (components/kegel/)
@@ -80,6 +87,7 @@ export const FAMILIES: Record<FamilyId, Family> = {
     description: 'Kegel exercises for women, one per page. Lying down, the bridge and belly breathing come first. Each has the steps, the count and the fixes.',
     cat: 'lie-back',
     tone: 'rosy',
+    hue: 'blue',
     icon: 'timer',
   },
 };

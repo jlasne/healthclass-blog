@@ -22,7 +22,7 @@ const TOPICS: { id: string; q: string; a: React.ReactNode }[] = [
 
 export default function Page() {
   return (
-    <section className="doc">
+    <section className="doc" data-hue="sky">
       <div className="read">
         <div className="doc__hd">
           <div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './bold.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Analytics } from '@vercel/analytics/next';
@@ -30,6 +31,8 @@ const sourceSans = localFont({
   display: 'swap',
   fallback: ['-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
 });
+// the fat title letters: Caprasimo (OFL), the heavy sister of Fraunces, the app's title font
+const fat = localFont({ src: './fonts/caprasimo-latin-400-normal.woff2', weight: '400', variable: '--fat', display: 'swap', fallback: ['Georgia', 'serif'] });
 const caveat = localFont({
   src: [
     { path: './fonts/caveat-latin-500-normal.woff2', weight: '500', style: 'normal' },
@@ -62,7 +65,7 @@ export const viewport: Viewport = { themeColor: '#FFFBF6', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${sourceSans.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${playfair.variable} ${sourceSans.variable} ${caveat.variable} ${fat.variable}`} suppressHydrationWarning>
       <head>
         {/* motion waits for the page only when JavaScript runs; a safety net shows everything after 2.5 s */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(window.__hcMotion)return;document.querySelectorAll('[data-rise],.sketch').forEach(function(e){e.classList.add('is-in')})},2500)" }} />

@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ family: strin
   if (family === 'kegel-exercises') return <><KegelHub items={items} />{ld}</>;
   return (
     <>
-      <section className={`hero hero--center hero--band tone--${f.tone}`}>
+      <section className={`hero hero--center hero--band tone--${f.tone}`} data-hue={f.hue}>
         <div className="read">
           <a className="post-hd__back hub__back" href="/resources">Resources</a>
           <div className="hero__cat" aria-hidden="true"><Cat pose={f.cat} width={230} priority /></div>

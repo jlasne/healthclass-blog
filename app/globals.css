@@ -1389,22 +1389,12 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 /* the home page (founder, 2026-12-23): 1 plain background, real app screens, the 6 weeks as a list. The only color field
    is the store block at the end. */
 /* 2026-12-23, bold version (founder: "de-slop" the page): full color, 1 giant word, the phones in front of the letters, 1 button */
-:root:has(.lnd) { --on: #FFF3EC; --hero: var(--rose-ink); --band: var(--blush); --calm: var(--sky); --cta: #FFFBF6; --cta-ink: var(--plum-deep); }
-:root:has(.lnd) body::before { display: none; }
 .lnd { overflow-x: clip; color: var(--plum-deep); }
 .lnd h1, .lnd h2, .lnd h3 { margin: 0; font-family: var(--fat); font-weight: 400; color: inherit; text-wrap: balance; }
 .lnd section { padding: clamp(84px, 9vw, 132px) 0; }
 .lnd section > .wrap { max-width: 1240px; }
 .lnd__big { font-size: clamp(48px, 7.4vw, 104px); line-height: .94; letter-spacing: -.03em; }
 :where(.lnd section) p:not(.nl-fine) { margin: 0; font-size: 20px; line-height: 1.45; }
-/* the header takes the color of the hero; its button comes once the big one has left the screen */
-:root:has(.lnd) .hd { background: var(--hero); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-:root:has(.lnd) .hd__in { max-width: 1240px; }
-:root:has(.lnd) .hd .brand__name b, :root:has(.lnd) .hd .brand__name i, :root:has(.lnd) .hd__nav a { color: var(--on); }
-:root:has(.lnd) .hd .brand__mark path:first-child { fill: var(--on); } :root:has(.lnd) .hd .brand__mark path:last-child { stroke: var(--on); }
-:root:has(.lnd) .hd__nav a:hover { background: rgba(255, 255, 255, .16); }
-:root:has(.lnd) .hd__nav .hd__ic, :root:has(.lnd) .hd__nav .hd__face { display: none; }
-:root:has(.lnd) .hd__cta { background: var(--cta); color: var(--cta-ink); box-shadow: none; transition: opacity .3s, visibility .3s; }
 :root:has(.lnd__hero[data-top]) .hd__cta { opacity: 0; visibility: hidden; }
 .lnd .lnd__hero { padding: 0; background: var(--hero); color: var(--on); }
 .lnd__hero .wrap { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: clamp(640px, calc(100svh - 70px), 780px); padding-bottom: 30px; }
@@ -1463,7 +1453,7 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd__class > summary::after { content: "+"; font: 400 34px/1 var(--fat); } .lnd__class[open] > summary::after { content: "\2212"; }
 .lnd__class ol { margin: 0; padding: 0 0 22px; list-style: none; }
 .lnd__class li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: baseline; padding: 7px 0; }
-.lnd__class li > b { font: 400 24px/1 var(--fat); color: var(--rose-ink); }
+.lnd__class li > b { font: 400 24px/1 var(--fat); color: var(--rose-dk); }
 .lnd .lnd__class h3 { font: 600 22px/1.25 var(--sans); }
 .lnd__class ~ .lnd__soon { margin-top: 18px; font-size: 17px; }
 .lnd .lnd__doc { background: var(--bg); padding-bottom: 0; }
@@ -1492,7 +1482,6 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
   .lnd section { padding: 68px 0; }
   .lnd__big, .lnd__doc .lnd__big, .lnd__free .lnd__big { font-size: clamp(44px, 12.6vw, 64px); }
   :where(.lnd section) p:not(.nl-fine) { font-size: 18px; }
-  :root:has(.lnd) .hd__menu summary { box-shadow: none; }
   .lnd__hero .wrap { display: block; min-height: 0; padding-top: 14px; padding-bottom: 40px; }
   .lnd__hero h1 { width: auto; } .lnd__hero h1 b { font-size: min(29.8vw, 190px); }
   .lnd__hero h1 span { margin-top: 26px; font-size: min(8.4vw, 46px); }

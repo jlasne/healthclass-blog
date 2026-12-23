@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { Tool } from '@/components/tools';
 import { KegelPage } from '@/components/kegel/KegelPage';
 import { StoreBlock } from '@/components/StoreBlock';
-import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer } from '@/components/Resource';
+import { AppCta, ClassBlock, CompareBlock, DoctorNote, ForBlock, NextSteps, ShortAnswer, Title } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, getResource, getResources, nextSteps, type Resource } from '@/lib/resources';
 import { appId, breadcrumbs, danaId, dt, graph, meta, orgId, siteId } from '@/lib/seo';
@@ -75,7 +75,7 @@ export default async function Page({ params }: P) {
   // a tool page lists every other free tool, so each tool links to all the others
   const otherTools = r.tool ? getResources('tools').filter((t) => t.slug !== r.slug) : [];
   return (
-    <article className={`res res--${r.family} tone--${r.tone}`}>
+    <article className={`res res--${r.family} tone--${r.tone}`} data-hue={fam.hue}>
       <header className="post-hd">
         <div className="post-hd__in">
           <div className="post-hd__top">
@@ -84,7 +84,7 @@ export default async function Page({ params }: P) {
             <span className="post-hd__meta">Updated <time dateTime={r.updated}>{fmtDate(r.updated)}</time> · {r.minutes} min read</span>
           </div>
           <div className="post-hd__art" aria-hidden="true"><Cat pose={r.cat} width={120} priority /></div>
-          <h1 className="h1">{r.title}</h1>
+          <h1 className="h1"><Title text={r.title} /></h1>
           <p className="lede">{r.excerpt}</p>
           {!r.tool && byline}
         </div>

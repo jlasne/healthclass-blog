@@ -14,7 +14,7 @@ import s from './kegel.module.css';
 export function KegelPage({ r }: { r: Resource }) {
   const fam = FAMILIES[r.family];
   return (
-    <article className={`res res--${r.family} ${s.page}`}>
+    <article className={`res res--${r.family} ${s.page}`} data-hue={fam.hue}>
       <header className="post-hd">
         <div className="post-hd__in">
           <div className="post-hd__top">

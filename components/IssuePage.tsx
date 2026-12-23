@@ -17,7 +17,7 @@ const webBody = (md: string) =>
 export async function IssuePage({ issue, prev, next }: { issue: Issue; prev: Issue | null; next: Issue | null }) {
   return (
     <>
-    <article className={`tone--${issue.tone}`}>
+    <article className={`tone--${issue.tone}`} data-hue="blush">
       <header className="post-hd">
         <div className="post-hd__in">
           <div className="post-hd__top">

@@ -24,7 +24,7 @@ const SECTIONS = [
 
 export default function Page() {
   return (
-    <section className="doc">
+    <section className="doc" data-hue="blush">
       <div className="read">
         <div className="doc__hd">
           <div>

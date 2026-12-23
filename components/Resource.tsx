@@ -14,6 +14,11 @@ export function Em({ text }: { text: string }) {
   return <>{splitEm(text).map((p, i) => (p.em ? <em key={i}>{p.text}</em> : <span key={i}>{p.text}</span>))}</>;
 }
 
+// a title whose "6-week" stays on 1 line (the same words, wrapped in a span)
+export function Title({ text }: { text: string }) {
+  return <>{text.split(/(\d+-[a-z]+)/).map((t, i) => (i % 2 ? <span key={i} className="nb">{t}</span> : t))}</>;
+}
+
 // a family's rows, like the letters' archive: family pill, date, title, one line, the cat on its tone
 export function ResourceRows({ items, showFamily = false }: { items: Resource[]; showFamily?: boolean }) {
   return (
@@ -48,7 +53,7 @@ export function FamilyDoors({ current }: { current?: FamilyId }) {
         const fam = FAMILIES[f];
         const n = getResources(f).length;
         return (
-          <a key={f} className="door" href={`/resources/${f}`}>
+          <a key={f} className="door" data-fam={fam.hue} href={`/resources/${f}`}>
             <span className={`tone-disc tone--${fam.tone}`} aria-hidden="true"><Cat pose={fam.cat} width={76} /></span>
             <div><b>{fam.name}</b><span>{n === 0 ? 'First page soon' : `${n} ${n === 1 ? 'page' : 'pages'}`}</span></div>
           </a>

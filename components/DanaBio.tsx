@@ -10,7 +10,7 @@ import { dana, lettersCta, site } from '@/lib/site';
 export function DanaBio() {
     return (
     <>
-      <section className="hero">
+      <section className="hero" data-hue="rose">
         <div className="wrap hero__grid">
           <div className="hero__copy">
             <span className="eyebrow">About me</span>

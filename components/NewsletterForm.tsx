@@ -13,6 +13,8 @@ export function NewsletterForm({ fine, privacy = true }: { source?: string; tag?
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(50);
   const [popup, setPopup] = useState(false);
+  // the frame loads once the page listens: before, on a slow phone, it told its height too early and its button stayed hidden
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     function onMessage(e: MessageEvent) {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;   // only this frame, from MailCheap
@@ -21,6 +23,7 @@ export function NewsletterForm({ fine, privacy = true }: { source?: string; tag?
       if (d && d.type === 'mailcheap:joined' && shouldShowInboxPopup()) setPopup(true);
     }
     window.addEventListener('message', onMessage);
+    setReady(true);
     return () => window.removeEventListener('message', onMessage);
   }, []);
   return (
@@ -28,7 +31,7 @@ export function NewsletterForm({ fine, privacy = true }: { source?: string; tag?
       {popup && <InboxPopup onClose={() => setPopup(false)} />}
       <iframe
         ref={frame}
-        src={`${ORIGIN}/embed/${FORM}`}
+        src={ready ? `${ORIGIN}/embed/${FORM}` : undefined}
         title="Newsletter signup"
         scrolling="no"
         loading="lazy"

@@ -46,7 +46,7 @@ export default async function Page() {
   if (!portal) {
     return (
       <>
-        <section className="hero hero--center hero--band live-hero">
+        <section className="hero hero--center hero--band live-hero" data-hue="rose">
           <div className="read">
             <div className="live-hero__clip">
               <LiveClip src={site.qa.clip} poster={dana.bioPhoto} label={`${dana.name}, ${dana.role.toLowerCase()}`} captions={[over ? `Next live: ${soon}.` : `Next live: ${date}.`, 'Only for the list.', 'Members sign in below.']} />

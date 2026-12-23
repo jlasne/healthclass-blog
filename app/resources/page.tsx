@@ -18,7 +18,7 @@ export default function Page() {
   const all = getResources();
   return (
     <>
-      <section className="hero hero--center hero--band">
+      <section className="hero hero--center hero--band" data-hue="sky">
         <div className="read">
           <div className="hero__cat" aria-hidden="true"><Cat pose="read" width={240} priority /></div>
           <h1 className="h1 h1--xl">Resources for your <em>pelvic floor</em>.</h1>

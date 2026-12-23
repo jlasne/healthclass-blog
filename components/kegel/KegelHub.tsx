@@ -69,7 +69,7 @@ export function KegelHub({ items }: { items: Resource[] }) {
   const loose = list.filter((r) => !r.level);
   return (
     <>
-      <section className={`hero hero--center ${s.hero}`}>
+      <section className={`hero hero--center hero--band ${s.hero}`} data-hue={f.hue}>
         <div className="read">
           <a className="post-hd__back hub__back" href="/resources">Resources</a>
           <div className={s.heroCat} aria-hidden="true"><Cat pose={f.cat} width={260} priority /></div>

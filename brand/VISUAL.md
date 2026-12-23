@@ -20,9 +20,9 @@ brand level summary for all surfaces, with the website's choices added. Values: 
 |---|---|---|---|
 | App | Fraunces | Instrument Sans | |
 | Stores (images) | Fraunces Light | Instrument Sans | the headline's key word in rose-ink italic over the smile bar |
-| Website | Playfair Display | Source Sans 3 (lining numerals) | Caveat for sketch labels and the signature only |
+| Website | Caprasimo (the heavy sister of Fraunces) | Source Sans 3 (lining numerals) | Playfair Display for the logo only. Caveat for sketch labels and the signature only |
 
-The website is Editorial across the whole site (decided 2026-11-16). Titles in Playfair, tight tracking, balanced wrap.
+The website is bold across the whole site (founder, 2026-12-23): fat titles, tight tracking, no italic word.
 Body near 65 characters wide. Numbers tabular wherever they line up.
 
 ## The logo
@@ -54,6 +54,17 @@ heart, hello, laugh, lift, peek, read, reading, selfie, sleep, stretch, think, w
 
 Her professional headshot only (`assets/dana/bio.webp`, `avatar.webp`). Round avatar with a thin ring beside her name.
 No video stills. A new photo needs her approval.
+
+## The website (founder, 2026-12-23)
+
+- Color lives in 2 places: the top of the page (1 solid color, header included) and 1 block near the end. The doctor's
+  note is the one box that keeps a color inside a page.
+- Between them: words on the paper. No outline, no card, no glow, no pill.
+- A list is 1 centered column, 600 px wide, phone shaped, on a computer too.
+- 1 giant title, 1 big cat beside it, 1 clear button.
+- Each family has its color: letters rose and blush, classes rose, comparisons plum, tools sky, Kegel exercises blue,
+  made for you blush. It is set once (`hue` in `lib/resources.ts`, `data-hue` on a page) and painted in `app/bold.css`.
+- On the website, these rules win over the paper, card and glow rules on this page.
 
 ## Layout rules
 
