@@ -62,8 +62,8 @@ export default async function Home() {
     <div className="lnd wrap">
       <section className="lnd__hero">
         <div>
-          <h1 className="h1">Fewer leaks.<br />Bigger laughs.<br /><em>More confidence.</em></h1>
-          <p>Run, jump, dance and make love without a second thought. At 35 and at 75.</p>
+          <h1 className="h1">Fewer leaks.<br />Stronger body.<br /><em>More confidence.</em></h1>
+          <p>Laugh, run, jump and make love without a second thought. At 35 and at 75.</p>
           {get}
         </div>
         <HeroPhone clip="hero" alt="The app: today's lesson, then a guided squat with a count" />
