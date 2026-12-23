@@ -64,7 +64,7 @@ body::before { display: none; }
 .hero--band .hero__cat img, .hero--band > .read > [aria-hidden="true"]:has(> .cat) img { display: block; width: 100%; height: auto; }
 .hero--band .eyebrow { order: -1; margin: 0 0 18px; }
 .hero--band .hub__back { margin: 0 0 20px; font: 600 16px/1.2 var(--sans); color: inherit; }
-.hero--band .hero__form { width: 100%; margin-top: 28px; } .hero--band .nl-embed iframe { margin-inline: 0; } .hero--band .nl-embed .nl-fine { margin-left: 0; text-align: left; }
+.hero--band .hero__form { width: 100%; margin: 28px 0 0; } .hero--band .nl-embed iframe { margin-inline: 0; } .hero--band .nl-embed .nl-fine { margin-left: 0; text-align: left; }
 .hero--band .nl-fine, .hero--band .nl-fine a { color: inherit; }
 
 /* Dr. Kivlin and /live: her photo big, a flat frame */
