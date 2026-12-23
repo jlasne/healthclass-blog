@@ -240,14 +240,19 @@ In this order, one item each, each its own commit:
    format": the NHS source, the question as `seoTitle`, a decision table if it has none, 3 to 5 sources of the right
    mix, and on Q3 the options the study names (the Knack, a pessary as a question for her doctor, when to see someone).
    Note `(answer page done)` after its line in "Pages that already answer". Commit `Resources: <title>, answer page`.
-2. **The NHS source.** Then, every day: add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>`
+2. **Search Console first.** The task prompt says how to read Google Search Console (never write its numbers in this
+   repo). Pick the page at position 5 to 20 with the most impressions over the last 28 days, brand searches left out,
+   and not upgraded this way in the last 30 days (check `git log --grep "Search Console"`). Upgrade it instead of
+   items 3 and 4 today: its exact search words in the `seoTitle`, 1 H2 and 1 FAQ question, 2 links to it from related
+   pages, facts checked, `updated` set to today. Commit `Resources: <title>, Search Console`. If no page fits, go on.
+3. **The NHS source.** Then, every day: add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>`
    on the sentence it backs (read the nhs.uk page today, with a browser user agent). If no nhs.uk page fits, add
    `nhs: none` to the page's front matter so it is not picked again. Set `updated` to today. Commit
    `Resources: <title>, NHS source`. (1 page in 39 cited the NHS on December 5, 2026.)
-3. **Every page fresh within 90 days.** Besides the comparisons' `checked` rule above: the page whose `updated` is the
+4. **Every page fresh within 90 days.** Besides the comparisons' `checked` rule above: the page whose `updated` is the
    oldest and more than 90 days old gets its sources, numbers, links and app facts checked again, fixed where needed,
    and `updated` set to today. Commit `Resources: <title> checked`.
-4. **The year.** On the first run of January 2027, change "(2026)" to "(2027)" in every `seoTitle`, and only on pages
+5. **The year.** On the first run of January 2027, change "(2026)" to "(2027)" in every `seoTitle`, and only on pages
    whose facts were checked in the last 90 days (check the others first).
 
 ### For the founders
