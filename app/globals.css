@@ -1413,10 +1413,11 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
 .lnd__scan small { display: block; margin: 7px 0 9px; font: 500 16px/1.2 var(--sans); }
 .lnd__scan a { font: 600 16px/1.2 var(--sans); color: inherit; text-underline-offset: 4px; } .lnd__scan a + a { margin-left: 14px; }
 .lnd .lnd__about { background: var(--band); }
-.lnd__about .wrap { display: grid; gap: clamp(20px, 2.6vw, 34px); }
-.lnd__about .wrap > div { display: flex; align-items: flex-end; gap: clamp(16px, 2.4vw, 34px); }
-.lnd__about .wrap > div:nth-child(even) { justify-content: flex-end; }
-.lnd__about .cat { flex: none; width: clamp(56px, 7vw, 92px); height: clamp(56px, 7vw, 92px); object-fit: contain; object-position: 50% 100%; }
+/* 4 phrases, 1 line each, on a phone too (founder, 2026-12-23): 1 centered column, the cats in line on the left */
+.lnd__about .wrap { display: grid; justify-content: center; gap: clamp(18px, 2.6vw, 36px); }
+.lnd__about .wrap > div { display: flex; align-items: center; gap: clamp(12px, 2.6vw, 34px); }
+.lnd__about .cat { flex: none; width: clamp(34px, 11vw, 92px); height: clamp(34px, 11vw, 92px); object-fit: contain; }
+.lnd__about .lnd__big { font-size: clamp(22px, 7.2vw, 84px); line-height: 1; white-space: nowrap; }
 .lnd .lnd__app3 { background: var(--bg); } .lnd__app3 .lnd__big { text-align: center; }
 /* the app in motion: 3 phones, the one that plays comes forward (lib/app-show.ts) */
 /* 1 phone for every clip. All its sizes follow its own width (cqw). */
@@ -1486,7 +1487,7 @@ body:has(.storeblock) .card:hover { box-shadow: var(--shadow-lg); }
   .lnd__get:not([data-computer]) .lnd__btn { display: flex; width: 100%; } .lnd__get:not([data-computer]) .lnd__scan { display: none; }
   .lnd__phones { position: relative; inset: auto; width: 350px; height: 512px; margin: 34px auto 0; }
   .lnd__herophone { width: 216px; left: 4px; top: 6px; } .lnd__herophone + .lnd__herophone { left: 156px; top: 46px; width: 184px; }
-  .lnd__about .wrap { gap: 20px; } .lnd__about .wrap > div { gap: 14px; } .lnd__about .wrap > div:nth-child(even) { justify-content: flex-start; } .lnd__about .cat { width: 50px; height: 50px; } .lnd__about .lnd__big { font-size: clamp(33px, 9.4vw, 52px); line-height: 1; }
+
   /* 1 whole phone at a time, its neighbors behind it: swipe, or tap a title */
   .lnd__bars { gap: 6px; margin-top: 24px; } .lnd__bars button { padding: 10px 0 16px; font-size: 16.5px; text-wrap: balance; } .lnd__bars button::before, .lnd__bars button::after { width: 76px; margin-left: -38px; }
   .lnd__stage { grid-template-columns: 1fr; margin: 24px calc(var(--pad) * -1) -56px; padding: 6px 0 56px; overflow: hidden; touch-action: pan-y; }
