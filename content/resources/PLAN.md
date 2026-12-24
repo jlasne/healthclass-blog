@@ -104,7 +104,7 @@ These add to "The rules" below.
 - **The contacts doc** (link in "For the founders"): update it when one of these pages changes:
   `compare/best-pelvic-floor-app-for-women`, `compare/pelvic-floor-app-prices`, `compare/best-pelvic-floor-app-postpartum`,
   `made-for-you/postpartum`, `compare/elvie-trainer-vs-perifit`, `compare/squeezy-vs-perifit-vs-elvie`,
-  `kegel-exercises/the-knack`, `made-for-you/menopause`. Last change: December 11, 2026.
+  `kegel-exercises/the-knack`, `made-for-you/menopause`. Last change: December 24, 2026 (the app is out).
 - **January 2027, first run:** "(2026)" becomes "(2027)" in the `seoTitle`s ("The year" above).
 - **First 90-day checks due:** the comparisons' `checked` (oldest November 9, 2026) on February 7, 2027. The oldest
   `updated` (November 14, 2026) on February 12, 2027.
@@ -114,7 +114,7 @@ These add to "The rules" below.
 - **019, the weak or tight quiz:** waits for Dr. Kivlin to confirm the path for a tight pelvic floor.
 - **Her 3 unsourced numbers** ("1 in 2", "6.5 years", "6 to 7 months"): wait for her sources.
 - **The guest article:** signed December 20, 2026. Offer sent to NAFC and Bladder & Bowel Community, waiting for a yes.
-- **Google Play:** no listing yet (404). Report it, change nothing.
+- **Google Play:** the listing is live (checked December 24, 2026).
 
 ### The last 7 days (December 10 to 16, 2026)
 
