@@ -722,6 +722,19 @@ The groups below keep the lines already written, in their first order. Every unw
 
 - [x] 154 · `tools/kegel-chart` · kegel exercise chart for women (with a printable version) (done in `tools/12-week-pelvic-floor-plan`)
 
+## Reddit ideas (weekly)
+
+Ideas only, never in "The list": the founder picks, then the Friday task places the line.
+
+### 2026-12-25
+
+No Reddit file this week. These come from the Reddit threads Google shows for the 5 core keywords. Volumes: DataForSEO, 2026-12-25.
+
+- **"What is pelvic floor therapy?"** What happens at a first visit, and when it is worth it. Group C. what is pelvic floor therapy 6600/mo (also: what happens at pelvic floor therapy 210, is pelvic floor therapy worth it 110). Thread: https://www.reddit.com/r/Endo/comments/1b6obkf/what_is_pelvic_floor_therapy/
+- **"Has anyone tried leak-proof underwear for bladder ..."** How to choose it, next to pads and training. Group A. leakproof underwear 5400/mo (also: incontinence underwear for women 6600, best leakproof underwear 720). Thread seen on Google by its title, link not readable.
+- **"3 specialists say it's a mild prolapse, but it feels like ..."** Prolapse after birth: what it feels like, who to see. Symptoms go to a doctor. Group B. prolapse after birth 2400/mo (also: postpartum prolapse 2400, mild prolapse 210). Line 122 keeps the exercises. Thread: https://www.reddit.com/r/PelvicOrganProlapse/comments/1gdpho3/3_specialists_say_its_a_mild_prolapse_but_it/
+- **"I leak pee without knowing it."** Leaks with no warning, and when to see a doctor. Group B. leaking urine without knowing 20/mo (few searches). Thread: https://www.reddit.com/r/WomensHealth/comments/1f0qd1n/i_leak_pee_without_knowing_it/
+
 ## DataForSEO spend
 
 Read from the `cost` field of each API answer. Balance read right after.

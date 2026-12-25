@@ -7,7 +7,7 @@
 //   per post: title, link, subreddit, votes, comments, date, text, top 20 comments, whether the title is a question
 //   summary: posts per keyword, subreddits found by the Reddit-wide search, question titles
 const TEST = false;
-const CONFIG = {"project":"healthclass","subs":["PelvicFloor","Menopause","Perimenopause","beyondthebump","BabyBumps"],"core_keywords":["kegel","bladder leaks","prolapse","pelvic floor physio","pelvic floor app"],"test_keywords":["pee when sneeze","postpartum incontinence","bladder urgency","tight pelvic floor","perifit"]};
+const CONFIG = {"project":"healthclass","subs":["PelvicFloor","Menopause","Perimenopause","beyondthebump","BabyBumps","fitpregnancy"],"core_keywords":["kegel","bladder leaks","prolapse","pelvic floor physio","pelvic floor app"],"test_keywords":["pee when sneeze","postpartum incontinence","bladder urgency","tight pelvic floor","perifit"]};
 
 (async () => {
   if (!/(^|\.)reddit\.com$/.test(location.hostname)) { alert('Open a www.reddit.com tab first, then paste the script there.'); return; }
