@@ -62,15 +62,16 @@ export const FIGURE: Record<NonNullable<Resource['figure']>, typeof HumanBridge>
   'human-trunk-rotation': HumanTrunkRotation,
 };
 
-export function ExerciseFigure({ r }: { r: Resource }) {
+// facts: the count alone, for a page whose drawing is the guided move above it (GuidedMove.tsx)
+export function ExerciseFigure({ r, facts }: { r: Resource; facts?: boolean }) {
   const human = !!r.figure && !!r.cue?.length;
   const Fig = FIGURE[r.figure ?? 'human-breathing'];
   return (
     <section className={human ? `${s.fig} ${s.figWide}` : s.fig} aria-labelledby="fig-t">
-      <div className={s.figArt}>
+      {!facts && <div className={s.figArt}>
         {human ? <Fig id={r.slug} phases={r.cue!} /> : <Cat pose={r.cat} width={300} priority />}
         {r.cue?.length ? <CueLoop id={r.slug} phases={r.cue} words={!human} caption={human ? CAPTION[r.figure!] : undefined} /> : null}
-      </div>
+      </div>}
       <div className={s.figFacts}>
         <h2 id="fig-t" className={s.k}>The exercise</h2>
         <dl className={s.rows}>

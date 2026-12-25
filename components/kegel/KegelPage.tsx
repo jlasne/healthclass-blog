@@ -8,11 +8,14 @@ import { DoctorNote, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, LEVELS, type Resource } from '@/lib/resources';
 import { ExerciseFigure } from './ExerciseFigure';
+import { GuidedMove } from './GuidedMove';
+import { GUIDES } from './guides';
 import { LettersCard, NafcCredit } from './LettersCard';
 import s from './kegel.module.css';
 
 export function KegelPage({ r }: { r: Resource }) {
   const fam = FAMILIES[r.family];
+  const guide = GUIDES[r.slug];
   return (
     <article className={`res res--${r.family} ${s.page}`} data-hue={fam.hue}>
       <header className="post-hd">
@@ -31,7 +34,9 @@ export function KegelPage({ r }: { r: Resource }) {
 
       <div className="read">
         <ShortAnswer text={r.answer} />
-        <ExerciseFigure r={r} />
+        {/* the guided set, when the app has this move drawn: it takes the drawing's place, the count stays under it as text */}
+        {guide && r.cue && <GuidedMove slug={r.slug} phases={r.cue} guide={guide} />}
+        <ExerciseFigure r={r} facts={!!guide} />
         <div className="prose prose--res">
           <Mdx source={r.body} slug={r.slug} />
         </div>
