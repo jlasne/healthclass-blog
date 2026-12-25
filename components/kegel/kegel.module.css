@@ -119,3 +119,7 @@
 .hero .heroCat { width: min(42%, 480px); margin: 0; }
 @media (max-width: 760px) { .hero .heroCat { width: 74%; } }
 @media (max-width: 560px) { .list a, .list a:hover { padding: 14px 20px 0 34px; } .itemText { padding: 0 0 22px; } }
+/* the app's drawings are on white paper: multiply lets the page show through */
+.thumb img.thumbArt { display: block; width: 100%; max-width: 300px; height: auto; margin: 0; mix-blend-mode: multiply; }
+.thumb img.thumbArt[data-tall] { height: 156px; object-fit: cover; }
+@media (max-width: 560px) { .thumb:has([data-tall]) { height: 156px; } .thumb img.thumbArt[data-tall] { object-fit: contain; } }
