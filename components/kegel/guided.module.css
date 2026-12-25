@@ -23,6 +23,9 @@
 .her img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .her svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .her path { fill: none; stroke: var(--rose); stroke-linecap: round; }
+/* the page's own drawn woman: the big word says the phase, so the words in her drawing rest */
+.own { width: 100%; margin: 6px auto 0; }
+.own :global(svg [data-w]), .own :global(svg text) { display: none; }
 .cap { margin: 10px 0 0; font: 500 15px/1.4 var(--sans); color: var(--muted-dk); }
 .go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin-top: 18px; }
 .go :global(.btn) { min-width: 168px; }

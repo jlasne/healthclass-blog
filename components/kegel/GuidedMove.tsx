@@ -1,9 +1,9 @@
 'use client';
-// "Do it with me": the exercise as a guided set, at the top of a Kegel exercise page. The app's drawn woman does the
-// move, the app's diagram shows her pelvic floor and bladder from the side, and the count runs until the set is done.
+// "Do it with me": the exercise as a guided set, at the top of a Kegel exercise page. A drawn woman does the
+// move (the app's drawings, or the page's own as children: its CSS loop then follows this clock), the app's diagram shows her pelvic floor and bladder from the side, and the count runs until the set is done.
 // Before Start it plays the move on repeat, without counting. One clock drives both drawings and the words. All the
 // page's text stays under it, in the HTML. Nothing is sent or saved.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CuePhase } from '@/lib/resources';
 import type { Guide } from './guides';
 import s from './guided.module.css';
@@ -25,8 +25,10 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 type Mode = 'idle' | 'ready' | 'run' | 'rest' | 'done';
 const READY = 5;
 
-export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CuePhase[]; guide: Guide }) {
-  const { art, move, hints, reps, sets = 1, rest = 0, unit = 'rep', inside } = guide;
+const STAY: number[] = [];
+
+export function GuidedMove({ slug, phases, guide, children }: { slug: string; phases: CuePhase[]; guide: Guide; children?: ReactNode }) {
+  const { art, move = STAY, hints, reps, sets = 1, rest = 0, unit = 'rep', inside } = guide;
   const one = phases.reduce((a, p) => a + p.s, 0);
   const total = one * reps * sets + rest * (sets - 1);
   const [mode, setMode] = useState<Mode>('idle');
@@ -37,6 +39,7 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
   const root = useRef<HTMLDivElement>(null);
   const imgs = useRef<(HTMLImageElement | null)[]>([]);
   const own = useRef<SVGPathElement>(null);
+  const her = useRef<HTMLDivElement>(null);
   const line = useRef<SVGPathElement>(null), fill = useRef<SVGPathElement>(null), organs = useRef<SVGGElement>(null), bar = useRef<HTMLElement>(null);
   const clock = useRef({ t: 0, last: 0, key: '' });
   const audio = useRef<AudioContext | null>(null);
@@ -52,14 +55,20 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
     } catch { /* no sound here: the screen still leads */ }
   }, []);
 
+  // the page's own drawn woman: her CSS loop, held at second t of the rep
+  const pose = useCallback((t: number) => {
+    if (art) return;
+    her.current?.getAnimations?.({ subtree: true }).forEach((a) => { if (a.playState !== 'paused') a.pause(); a.currentTime = t * 1000; });
+  }, [art]);
+
   // draw one moment: f the move (0 to 1), S the sag of her pelvic floor
   const draw = useCallback((f: number, S: number) => {
-    const n = art.frames.length;
+    const n = art?.frames.length ?? 0;
     if (n > 1) {
       const t = f * (n - 1), i = Math.min(n - 2, Math.floor(t));
       imgs.current.forEach((el, k) => { if (el) el.style.opacity = String(k === 0 ? 1 : k <= i ? 1 : k === i + 1 ? r1(smooth((t - i - 0.3) / 0.4) * 100) / 100 : 0); });
     }
-    if (own.current && art.pf) {
+    if (own.current && art?.pf) {
       const g = art.pf, mx = (g[0] + g[4]) / 2, my = (g[1] + g[5]) / 2, dx = g[2] - mx, dy = g[3] - my, L = Math.hypot(dx, dy) || 1;
       const pf = S <= SAG.rest ? (SAG.rest - S) / (SAG.rest - SAG.up) : -(S - SAG.rest) / (SAG.down - SAG.rest);
       const up = pf >= 0 ? -pf * (L * 0.35 + 8) : -pf * 4, k = pf >= 0 ? 1 - pf * 0.6 : 1 - pf * 0.3, ux = (dx / L) * up, uy = (dy / L) * up;
@@ -76,11 +85,11 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
     let i = 0, a = 0;
     while (i < phases.length - 1 && t >= a + phases[i].s) { a += phases[i].s; i++; }
     const p = phases[i], q = phases[(i + phases.length - 1) % phases.length], k = t - a;
-    const from = move[(i + phases.length - 1) % phases.length];
+    const from = move[(i + phases.length - 1) % phases.length] ?? 0, to = move[i] ?? 0;
     const dur = p.to === 'up' ? Math.min(0.6, p.s) : q.to === 'up' ? Math.min(1.6, p.s) : p.s * 0.95;
     return {
       i, left: Math.max(1, Math.ceil(p.s - k)),
-      f: still ? move[i] : from + (move[i] - from) * ease(k / (p.s * 0.92)),
+      f: still ? to : from + (to - from) * ease(k / (p.s * 0.92)),
       S: still ? SAG[p.to] : SAG[q.to] + (SAG[p.to] - SAG[q.to]) * ease(k / dur),
     };
   }, [phases, move]);
@@ -104,12 +113,12 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
       c.t += dt;
       if (mode === 'idle') {
         const x = at(c.t % one, false);
-        draw(x.f, x.S);
+        draw(x.f, x.S); pose(c.t % one);
         show(`i${x.i}`, { phase: x.i, rep: 1, set: 1, left: phases[x.i].s });
         return;
       }
       if (mode === 'ready') {
-        draw(0, SAG.rest);
+        draw(0, SAG.rest); pose(0);
         const left = Math.ceil(READY - c.t);
         if (left <= 0) { c.t = 0; c.key = ''; beep(660); setMode('run'); return; }
         show(`r${left}`, { phase: 0, rep: 1, set: 1, left });
@@ -118,9 +127,9 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
       const set = Math.min(sets, Math.floor(c.t / (one * reps + rest)) + 1);
       const inSet = c.t - (set - 1) * (one * reps + rest);
       if (bar.current) bar.current.style.width = `${clamp(c.t / total) * 100}%`;
-      if (c.t >= total) { draw(0, SAG.rest); beep(880); setMode('done'); return; }
+      if (c.t >= total) { draw(0, SAG.rest); pose(0); beep(880); setMode('done'); return; }
       if (inSet >= one * reps) {
-        draw(0, SAG.rest);
+        draw(0, SAG.rest); pose(0);
         const left = Math.ceil(one * reps + rest - inSet);
         if (mode !== 'rest') setMode('rest');
         show(`z${set}${left}`, { phase: 0, rep: reps, set, left });
@@ -128,7 +137,7 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
       }
       if (mode === 'rest') { setMode('run'); beep(660); return; }
       const rep = Math.floor(inSet / one) + 1, x = at(inSet - (rep - 1) * one, still);
-      draw(x.f, x.S);
+      draw(x.f, x.S); pose(inSet - (rep - 1) * one);
       const before = c.key.split('.');
       const key = `${set}.${rep}.${x.i}.${x.left}`;
       if (c.key !== key && (before[2] !== String(x.i) || before[1] !== String(rep))) beep(phases[x.i].to === 'up' ? 660 : 440);
@@ -136,7 +145,7 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
     };
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, [mode, paused, at, draw, beep, one, phases, reps, rest, sets, total]);
+  }, [mode, paused, at, draw, pose, beep, one, phases, reps, rest, sets, total]);
 
   // keep the screen on while a set runs (where the browser allows it)
   const busy = (mode === 'ready' || mode === 'run' || mode === 'rest') && !paused;
@@ -184,14 +193,18 @@ export function GuidedMove({ slug, phases, guide }: { slug: string; phases: CueP
         </div>
       </div>
 
-      <div className={s.her} style={{ aspectRatio: `1264 / ${art.h}` }} data-tall={art.h > 600 ? '' : undefined}>
-        {art.frames.map((n, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={n} ref={(el) => { imgs.current[i] = el; }} src={`/moves/${art.key}-${n}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)}
-            alt={i === 0 ? art.alt : ''} aria-hidden={i > 0 || undefined} style={{ opacity: i ? 0 : 1 }} decoding="async" fetchPriority={i ? 'auto' : 'high'} />
-        ))}
-        {art.pf && <svg viewBox={`0 ${art.y} 1264 ${art.h}`} aria-hidden="true"><path ref={own} d={`M${art.pf[0]} ${art.pf[1]}Q${art.pf[2]} ${art.pf[3]} ${art.pf[4]} ${art.pf[5]}`} strokeWidth={art.pw} /></svg>}
-      </div>
+      {art ? (
+        <div className={s.her} style={{ aspectRatio: `1264 / ${art.h}` }} data-tall={art.h > 600 ? '' : undefined}>
+          {art.frames.map((n, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={n} ref={(el) => { imgs.current[i] = el; }} src={`/moves/${art.key}-${n}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)}
+              alt={i === 0 ? art.alt : ''} aria-hidden={i > 0 || undefined} style={{ opacity: i ? 0 : 1 }} decoding="async" fetchPriority={i ? 'auto' : 'high'} />
+          ))}
+          {art.pf && <svg viewBox={`0 ${art.y} 1264 ${art.h}`} aria-hidden="true"><path ref={own} d={`M${art.pf[0]} ${art.pf[1]}Q${art.pf[2]} ${art.pf[3]} ${art.pf[4]} ${art.pf[5]}`} strokeWidth={art.pw} /></svg>}
+        </div>
+      ) : (
+        <div ref={her} className={s.own}>{children}</div>
+      )}
       <p className={s.cap}>{inside}</p>
 
       <div className={s.go}>

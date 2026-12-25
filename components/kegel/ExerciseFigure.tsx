@@ -23,7 +23,7 @@ import { HumanTrunkRotation } from './HumanTrunkRotation';
 import s from './kegel.module.css';
 
 // under a drawn person, one line on what the smile bar is
-const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
+export const CAPTION: Record<NonNullable<Resource['figure']>, string> = {
   'human-ball-squeeze': 'The ball flattens a little as you squeeze. Your pelvic floor lifts with it, then both let go.',
   'human-breathing': 'Your pelvic floor drops a little as your belly rises.',
   'human-breathing-360': 'Your pelvic floor drops a little as your ribs widen.',

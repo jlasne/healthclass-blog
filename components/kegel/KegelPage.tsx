@@ -7,15 +7,16 @@ import { Mdx } from '@/components/Mdx';
 import { DoctorNote, ShortAnswer } from '@/components/Resource';
 import { fmtDate } from '@/lib/articles';
 import { FAMILIES, LEVELS, type Resource } from '@/lib/resources';
-import { ExerciseFigure } from './ExerciseFigure';
+import { CAPTION, ExerciseFigure, FIGURE } from './ExerciseFigure';
 import { GuidedMove } from './GuidedMove';
-import { GUIDES } from './guides';
+import { autoGuide, GUIDES } from './guides';
 import { LettersCard, NafcCredit } from './LettersCard';
 import s from './kegel.module.css';
 
 export function KegelPage({ r }: { r: Resource }) {
   const fam = FAMILIES[r.family];
-  const guide = GUIDES[r.slug];
+  const guide = r.figure && r.cue?.length ? GUIDES[r.slug] ?? autoGuide(r, CAPTION[r.figure]) : null;
+  const Fig = r.figure ? FIGURE[r.figure] : null;
   return (
     <article className={`res res--${r.family} ${s.page}`} data-hue={fam.hue}>
       <header className="post-hd">
@@ -34,8 +35,10 @@ export function KegelPage({ r }: { r: Resource }) {
 
       <div className="read">
         <ShortAnswer text={r.answer} />
-        {/* the guided set, when the app has this move drawn: it takes the drawing's place, the count stays under it as text */}
-        {guide && r.cue && <GuidedMove slug={r.slug} phases={r.cue} guide={guide} />}
+        {/* the guided set takes the drawing's place; the count stays under it as text */}
+        {guide && Fig && r.cue && (
+          <GuidedMove slug={r.slug} phases={r.cue} guide={guide}>{guide.art ? null : <Fig id={r.slug} phases={r.cue} />}</GuidedMove>
+        )}
         <ExerciseFigure r={r} facts={!!guide} />
         <div className="prose prose--res">
           <Mdx source={r.body} slug={r.slug} />
