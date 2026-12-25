@@ -68,12 +68,20 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
       const t = f * (n - 1), i = Math.min(n - 2, Math.floor(t));
       imgs.current.forEach((el, k) => { if (el) el.style.opacity = String(k === 0 ? 1 : k <= i ? 1 : k === i + 1 ? r1(smooth((t - i - 0.3) / 0.4) * 100) / 100 : 0); });
     }
-    if (own.current && art?.pf) {
-      const g = art.pf, mx = (g[0] + g[4]) / 2, my = (g[1] + g[5]) / 2, dx = g[2] - mx, dy = g[3] - my, L = Math.hypot(dx, dy) || 1;
+    // her pelvic floor on this frame: its own curve per frame (pfs), or the first frame's, which fades as the next one comes
+    let g = art?.pf, seen = n > 1 ? clamp(1 - smooth((f * (n - 1) - 0.3) / 0.4)) : 1;
+    if (art?.pfs) {
+      const i = Math.max(0, Math.min(n - 2, Math.floor(f * (n - 1)))), k = smooth((f * (n - 1) - i - 0.3) / 0.4), a = art.pfs[i], b = art.pfs[i + 1];
+      g = a && b ? a.map((x, j) => x + (b[j] - x) * k) : a ?? b ?? undefined;
+      seen = a && b ? 1 : a ? 1 - k : b ? k : 0;
+    }
+    if (own.current && !g) own.current.style.opacity = '0';
+    if (own.current && g) {
+      const mx = (g[0] + g[4]) / 2, my = (g[1] + g[5]) / 2, dx = g[2] - mx, dy = g[3] - my, L = Math.hypot(dx, dy) || 1;
       const pf = S <= SAG.rest ? (SAG.rest - S) / (SAG.rest - SAG.up) : -(S - SAG.rest) / (SAG.down - SAG.rest);
       const up = pf >= 0 ? -pf * (L * 0.35 + 8) : -pf * 4, k = pf >= 0 ? 1 - pf * 0.6 : 1 - pf * 0.3, ux = (dx / L) * up, uy = (dy / L) * up;
       own.current.setAttribute('d', `M${r1(g[0] + ux)} ${r1(g[1] + uy)}Q${r1(mx + dx * k + ux)} ${r1(my + dy * k + uy)} ${r1(g[4] + ux)} ${r1(g[5] + uy)}`);
-      own.current.style.opacity = n > 1 ? String(clamp(1 - smooth((f * (n - 1) - 0.3) / 0.4))) : '1';
+      own.current.style.opacity = String(seen);
     }
     line.current?.setAttribute('d', ham(S));
     fill.current?.setAttribute('d', band(S));
@@ -163,6 +171,7 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
   const hint = mode === 'ready' ? 'Get into position.' : mode === 'rest' ? `Set ${view.set} done. Breathe easy.` : mode === 'done' ? `${reps * sets} ${unit}s, nice work.` : hints[view.phase];
   const mins = total < 90 ? `${total} seconds` : `about ${Math.round(total / 60)} minutes`;
   const live = mode !== 'idle' && mode !== 'done';
+  const pf0 = art?.pfs?.[0] ?? art?.pf;
 
   return (
     <div ref={root} className={`tool ${s.guide}`} data-tool={`guide-${slug}`} data-mode={mode}>
@@ -200,7 +209,7 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
             <img key={n} ref={(el) => { imgs.current[i] = el; }} src={`/moves/${art.key}-${n}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)}
               alt={i === 0 ? art.alt : ''} aria-hidden={i > 0 || undefined} style={{ opacity: i ? 0 : 1 }} decoding="async" fetchPriority={i ? 'auto' : 'high'} />
           ))}
-          {art.pf && <svg viewBox={`0 ${art.y} 1264 ${art.h}`} aria-hidden="true"><path ref={own} d={`M${art.pf[0]} ${art.pf[1]}Q${art.pf[2]} ${art.pf[3]} ${art.pf[4]} ${art.pf[5]}`} strokeWidth={art.pw} /></svg>}
+          {pf0 && <svg viewBox={`0 ${art.y} 1264 ${art.h}`} aria-hidden="true"><path ref={own} d={`M${pf0[0]} ${pf0[1]}Q${pf0[2]} ${pf0[3]} ${pf0[4]} ${pf0[5]}`} strokeWidth={art.pw} /></svg>}
         </div>
       ) : (
         <div ref={her} className={s.own}>{children}</div>

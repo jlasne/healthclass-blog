@@ -8,7 +8,7 @@ import { Em } from '@/components/Resource';
 import { FAMILIES, LEVEL_IDS, LEVELS, type Resource } from '@/lib/resources';
 import { LettersCard, NafcCredit } from './LettersCard';
 import { FIGURE } from './ExerciseFigure';
-import { GUIDES } from './guides';
+import { artOf } from './guides';
 import s from './kegel.module.css';
 
 // inside a level: the place to start, then strength, then the let-go; a new page lands at the end of its level
@@ -150,14 +150,14 @@ function Items({ items }: { items: Resource[] }) {
     <ol className={s.list}>
       {items.map((r) => {
         const Fig = r.figure && r.cue?.length ? FIGURE[r.figure] : null;
-        const art = GUIDES[r.slug]?.art; // the app's drawing, at the top of the move
+        const art = artOf(r.slug); // the app's drawing, at the top of the move
         return (
           <li key={r.path}>
             <a href={r.path}>
               <span className={s.thumb} aria-hidden="true">
                 {art ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className={s.thumbArt} data-tall={art.h > 600 ? '' : undefined} src={`/moves/${art.key}-${art.frames[art.frames.length - 1]}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)} alt="" loading="lazy" />
+                  <img className={s.thumbArt} data-tall={art.h > 700 ? '' : undefined} src={`/moves/${art.key}-${art.frames[art.frames.length - 1]}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)} alt="" loading="lazy" />
                 ) : Fig ? <Fig id={`${r.slug}-mini`} phases={r.cue!} /> : <Cat pose={r.cat} width={120} />}
               </span>
               <span className={s.itemText}>
