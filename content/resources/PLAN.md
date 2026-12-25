@@ -526,7 +526,6 @@ format ("Kegel exercises: 1 page every day" and "Drawing the woman").
 ### Group B: a problem to solve now
 
 - [ ] 087 · `compare/kegels-vs-reverse-kegels` · reverse kegels · reverse kegels 9900/mo (DataForSEO, 2026-12-18; also: reverse kegel exercise 9900, how to do reverse kegels 1300, kegels vs reverse kegels 210; was: kegels vs reverse kegels) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
-- [ ] 099 · `tools/fiber-calculator` · fiber calculator · fiber calculator 2900/mo (DataForSEO, 2026-12-18; also: daily fiber intake women 210, how much fiber per day for women 140; same slug as 158, live since December 2026; was: fiber intake per day for women) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 055 · `made-for-you/nurses` · holding pee too long · holding pee too long 1000/mo (DataForSEO, 2026-12-18; also: nurse bladder 170, is holding pee bad 70; the nurse wordings had no measurable volume; was: pelvic floor for nurses / holding pee at work) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 105 · `made-for-you/overweight` · obesity and incontinence · obesity and incontinence 110/mo (DataForSEO, 2026-12-18; also: weight loss and incontinence 50; was: pelvic floor exercises for overweight women) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 065 · `made-for-you/jump-rope` · peeing when jumping rope · peeing when jumping rope 20/mo (DataForSEO, 2026-12-18; also: pee when jumping rope 20, jump rope pelvic floor 10; was: bladder leaks when jumping rope) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
@@ -594,6 +593,7 @@ Kept, not deleted. Back in a group only when the founder says so, or when a week
 - [ ] 088 · `tools/pelvic-floor-self-check` · pelvic floor self assessment · pelvic floor self assessment 10/mo (DataForSEO, 2026-12-18; also: how to check pelvic floor strength 10, how to check your pelvic floor 10; "pelvic floor exam female" has 210 but means an exam by a clinician, so it stays out; was: pelvic floor self exam) (on hold since 2026-12-23: group C under 50/mo)
 - [ ] 090 · `made-for-you/cyclists` · cycling pelvic floor · cycling pelvic floor 40/mo (DataForSEO, 2026-12-18; also: is cycling bad for pelvic floor 30, peloton pelvic floor 20; was: is cycling bad for pelvic floor) (on hold since 2026-12-23: group C under 50/mo)
 - [ ] 091 · `made-for-you/horse-riders` · horse riding pelvic floor · horse riding pelvic floor 10/mo (DataForSEO, 2026-12-18; was: pelvic floor horse riding) (on hold since 2026-12-23: group C under 50/mo)
+- [ ] 099 · `tools/fiber-calculator` · fiber calculator · fiber calculator 2900/mo (DataForSEO, 2026-12-18; also: daily fiber intake women 210, how much fiber per day for women 140; same slug as 158, live since December 2026; was: fiber intake per day for women) · intent B, difficulty 0 (DataForSEO, 2026-12-23) (on hold since 2026-12-25: repeats tools/fiber-calculator, live since December 2026, line 158)
 - [ ] 110 · `classes/bladder-leaks-week-3` · knack maneuver (title from the app) · knack maneuver 40/mo (DataForSEO, 2026-12-18; also: the knack exercise 30; "the knack pelvic floor" has 90 but `kegel-exercises/the-knack` already targets it; title stays the app's; was: Bladder leaks week 3) (on hold since 2026-12-23: group C under 50/mo)
 - [ ] 124 · `classes/breath-test` · pelvic floor breath test (in the app since November 9, 2026) · pelvic floor breath test 0/mo (DataForSEO, 2026-12-18; no measurable volume; "breath test" has 12100 but means a medical breath test, so it stays out; title stays the app's; was: breath test) (on hold since 2026-12-23: group C under 50/mo)
 - [ ] 131 · `compare/app-vs-pelvic-floor-trainer-device` · pelvic floor device · pelvic floor device 1000/mo (DataForSEO, 2026-12-18; also: do pelvic floor trainers work 210; was: pelvic floor trainer device vs app) (on hold since 2026-12-23: repeats compare/do-you-need-a-kegel-device)
@@ -729,7 +729,6 @@ Read from the `cost` field of each API answer. Balance read right after.
 | Date | What | Keywords | Cost (USD) | Balance after (USD) |
 |---|---|---|---|---|
 | 2026-12-16 | Google Ads search volume, 1 call, lines 036 to 050 | 75 | 0.09 | 49.902 |
-0.23004
 | 2026-12-18 | Google Ads search volume, 1 call, all remaining list lines (051 to 153) and Kegel lines (heel slides to side plank crunch) | 666 | 0.09 | 49.812 |
 | 2026-12-18 | Google Ads keywords for keywords, 1 call, 20 seeds for lines with no volume | 20 | 0.09 | 49.722 |
 | 2026-12-18 | Labs related keywords, 1 call (seed: postpartum pelvic floor; 9 more tasks in the same call were refused, 1 task per call) | 1 | 0.0126 | 49.7094 |
@@ -752,5 +751,6 @@ Read from the `cost` field of each API answer. Balance read right after.
 | 2026-12-18 | Labs related keywords, 1 call (seed: resistance band core exercises) | 1 | 0.01296 | 49.49244 |
 | 2026-12-18 | Labs related keywords, 1 call (seed: kegel8) | 1 | 0.01308 | 49.47936 |
 | 2026-12-23 | Intent sort: search intent and keyword difficulty for all 137 unwritten lines (2 calls), Google page 1 for the top 26 (52 calls, 26 lost to a parsing error and redone) | 137 + 26 | 0.27 | 48.91 (account shared with Hybridman) |
+| 2026-12-25 | Google page 1 for "site:reddit.com" + the 5 core Reddit keywords (5 calls, 0.10), Google Ads search volume for page ideas and Reddit keywords (1 call, 0.09). No list line needed a new volume | 5 + 45 | 0.19 | 48.4114 (account shared with Hybridman) |
 
 On 2026-12-18 the balances in between come from the cost fields; the last one (49.47936) was read from the API.
