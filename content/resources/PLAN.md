@@ -526,6 +526,7 @@ format ("Kegel exercises: 1 page every day" and "Drawing the woman").
 ### Group B: a problem to solve now
 
 - [ ] 087 · `compare/kegels-vs-reverse-kegels` · reverse kegels · reverse kegels 9900/mo (DataForSEO, 2026-12-18; also: reverse kegel exercise 9900, how to do reverse kegels 1300, kegels vs reverse kegels 210; was: kegels vs reverse kegels) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
+- [ ] 193 · `made-for-you/prolapse-after-birth` · prolapse after birth (picked by Jeremy, 2026-12-25: what it feels like, who to see; symptoms go to a doctor; line 122 keeps the exercises, so link both ways once both are live) · prolapse after birth 2400/mo (DataForSEO, 2026-12-25; also: postpartum prolapse 2400, mild prolapse 210) · intent B, difficulty 0 (DataForSEO, 2026-12-25)
 - [ ] 055 · `made-for-you/nurses` · holding pee too long · holding pee too long 1000/mo (DataForSEO, 2026-12-18; also: nurse bladder 170, is holding pee bad 70; the nurse wordings had no measurable volume; was: pelvic floor for nurses / holding pee at work) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 105 · `made-for-you/overweight` · obesity and incontinence · obesity and incontinence 110/mo (DataForSEO, 2026-12-18; also: weight loss and incontinence 50; was: pelvic floor exercises for overweight women) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 065 · `made-for-you/jump-rope` · peeing when jumping rope · peeing when jumping rope 20/mo (DataForSEO, 2026-12-18; also: pee when jumping rope 20, jump rope pelvic floor 10; was: bladder leaks when jumping rope) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
@@ -732,7 +733,7 @@ No Reddit file this week. These come from the Reddit threads Google shows for th
 
 - **"What is pelvic floor therapy?"** What happens at a first visit, and when it is worth it. Group C. what is pelvic floor therapy 6600/mo (also: what happens at pelvic floor therapy 210, is pelvic floor therapy worth it 110). Thread: https://www.reddit.com/r/Endo/comments/1b6obkf/what_is_pelvic_floor_therapy/
 - **"Has anyone tried leak-proof underwear for bladder ..."** How to choose it, next to pads and training. Group A. leakproof underwear 5400/mo (also: incontinence underwear for women 6600, best leakproof underwear 720). Thread seen on Google by its title, link not readable.
-- **"3 specialists say it's a mild prolapse, but it feels like ..."** Prolapse after birth: what it feels like, who to see. Symptoms go to a doctor. Group B. prolapse after birth 2400/mo (also: postpartum prolapse 2400, mild prolapse 210). Line 122 keeps the exercises. Thread: https://www.reddit.com/r/PelvicOrganProlapse/comments/1gdpho3/3_specialists_say_its_a_mild_prolapse_but_it/
+- **"3 specialists say it's a mild prolapse, but it feels like ..."** Prolapse after birth: what it feels like, who to see. Symptoms go to a doctor. Group B. prolapse after birth 2400/mo (also: postpartum prolapse 2400, mild prolapse 210). Line 122 keeps the exercises. Thread: https://www.reddit.com/r/PelvicOrganProlapse/comments/1gdpho3/3_specialists_say_its_a_mild_prolapse_but_it/ Picked by Jeremy on 2026-12-25: line 193.
 - **"I leak pee without knowing it."** Leaks with no warning, and when to see a doctor. Group B. leaking urine without knowing 20/mo (few searches). Thread: https://www.reddit.com/r/WomensHealth/comments/1f0qd1n/i_leak_pee_without_knowing_it/
 
 ## DataForSEO spend
@@ -765,5 +766,6 @@ Read from the `cost` field of each API answer. Balance read right after.
 | 2026-12-18 | Labs related keywords, 1 call (seed: kegel8) | 1 | 0.01308 | 49.47936 |
 | 2026-12-23 | Intent sort: search intent and keyword difficulty for all 137 unwritten lines (2 calls), Google page 1 for the top 26 (52 calls, 26 lost to a parsing error and redone) | 137 + 26 | 0.27 | 48.91 (account shared with Hybridman) |
 | 2026-12-25 | Google page 1 for "site:reddit.com" + the 5 core Reddit keywords (5 calls, 0.10), Google Ads search volume for page ideas and Reddit keywords (1 call, 0.09). No list line needed a new volume | 5 + 45 | 0.19 | 48.4114 (account shared with Hybridman) |
+| 2026-12-25 | Line 193, picked by Jeremy: intent, difficulty and Google page 1 (3 calls) | 2 | 0.03 | 48.3829 (account shared with Hybridman) |
 
 On 2026-12-18 the balances in between come from the cost fields; the last one (49.47936) was read from the API.
