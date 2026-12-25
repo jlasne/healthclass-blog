@@ -157,7 +157,7 @@ function Items({ items }: { items: Resource[] }) {
               <span className={s.thumb} aria-hidden="true">
                 {art ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className={s.thumbArt} data-tall={art.h > 700 ? '' : undefined} src={`/moves/${art.key}-${art.frames[art.frames.length - 1]}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)} alt="" loading="lazy" />
+                  <img className={s.thumbArt} data-tall={art.h > 700 && !art.wide ? '' : undefined} src={`/moves/${art.key}-${art.frames[art.frames.length - 1]}.jpg`} width={900} height={Math.round((art.h * 900) / 1264)} alt="" loading="lazy" />
                 ) : Fig ? <Fig id={`${r.slug}-mini`} phases={r.cue!} /> : <Cat pose={r.cat} width={120} />}
               </span>
               <span className={s.itemText}>

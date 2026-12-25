@@ -15,6 +15,7 @@ export type Art = {
   pf?: number[];          // her pelvic floor on the first frame, when the drawing leaves it out: x1 y1, control, x2 y2
   pw?: number;
   pfs?: (number[] | null)[]; // the same curve on each frame, for a move that carries her pelvis; null where a leg or an arm hides it
+  wide?: true;            // tall, but as wide as the mat: the list shows it whole
   alt: string;
 };
 export type Guide = {
@@ -139,6 +140,37 @@ export const GUIDES: Record<string, Guide> = {
 
 // drawings made ahead, by page slug (the page may not exist yet)
 export const READY: Record<string, Art> = {
+  'ab-bracing-sitting': { key: 'ab-bracing-sitting', y: 0, h: 813, frames: [1, 2, 3, 4], alt: 'A woman sits tall on a chair with her fingertips on her belly as it draws in.' },
+  'seated-marching': { key: 'seated-marching', y: 0, h: 812, frames: [1, 2, 3, 4], alt: 'A woman sits tall on a chair and lifts 1 knee against an elastic band.' },
+  'seated-oblique-twist': { key: 'seated-oblique-twist', y: 0, h: 808, frames: [1, 2, 3, 4], alt: 'A woman on a chair brings 1 knee and the opposite elbow together.' },
+  'wall-push-up': { key: 'wall-push-up', y: 0, h: 813, frames: [1, 2, 3, 4], alt: 'A woman leans toward a wall on bent elbows, her body in 1 straight line.' },
+  'weight-shift': { key: 'weight-shift', y: 0, h: 797, frames: [1, 2, 3, 4], alt: 'A woman stands with her hands on her hips and shifts her weight onto 1 leg.' },
+  'plie-squat': { key: 'plie-squat', y: 0, h: 846, frames: [1, 2, 3, 4], alt: 'A woman with her feet wide apart bends her knees and lowers her hips.' },
+  'bird-dog-arms': { key: 'bird-dog-arms', y: 0, h: 607, frames: [1, 2, 3, 4], alt: 'A woman on her hands and knees reaches 1 arm forward.' },
+  'straight-leg-raise': { key: 'straight-leg-raise', y: 0, h: 619, frames: [1, 2, 3, 4], alt: 'A woman on her back with 1 knee bent lifts the other leg straight.' },
+  'pelvic-tilt-crunch': { key: 'pelvic-tilt-crunch', y: 0, h: 502, frames: [1, 2, 3, 4], alt: 'A woman on her back with her arms crossed on her chest lifts her head.' },
+  'oblique-curl-up': { key: 'oblique-curl-up', y: 0, h: 508, frames: [1, 2, 3, 4], alt: 'A woman on her back curls up and reaches both hands past 1 knee.' },
+  'oblique-reach': { key: 'oblique-reach', y: 0, h: 741, frames: [1, 2, 3, 4], alt: 'A woman on her back lifts 1 straight leg and reaches the opposite hand toward that foot.', wide: true },
+  'bird-dog-leg-reach': { key: 'bird-dog-leg-reach', y: 0, h: 608, frames: [1, 2, 3, 4], alt: 'A woman on her hands and knees reaches 1 leg straight back.' },
+  'ball-arm-leg-raise': { key: 'ball-arm-leg-raise', y: 0, h: 859, frames: [1, 2, 3, 4], alt: 'A woman on an exercise ball lifts 1 arm and the opposite foot.' },
+  'single-leg-reach': { key: 'single-leg-reach', y: 0, h: 823, frames: [1, 2, 3, 4], alt: 'A woman stands on 1 leg, leans forward and reaches 1 arm in front of her.' },
+  'tabletop-toe-taps': { key: 'tabletop-toe-taps', y: 0, h: 528, frames: [1, 2, 3, 4], alt: 'A woman on her back with her knees over her hips lowers 1 foot until it almost touches the mat.' },
+  'band-knee-pull': { key: 'band-knee-pull', y: 0, h: 457, frames: [1, 2, 3, 4], alt: 'A woman on her back pulls 1 knee toward her chest against a band around her feet.' },
+  'bicycle-brace': { key: 'bicycle-brace', y: 0, h: 430, frames: [1, 2, 3, 4], alt: 'A woman on her back with her knees over her hips straightens 1 leg.' },
+  'foam-roller-march': { key: 'foam-roller-march', y: 0, h: 682, frames: [1, 2, 3, 4], alt: 'A woman lies along a foam roller and lifts 1 knee.' },
+  'dumbbell-pullover': { key: 'dumbbell-pullover', y: 0, h: 573, frames: [1, 2, 3, 4], alt: 'A woman on her back takes 2 light dumbbells up and back over her head.' },
+  'lateral-lunge': { key: 'lateral-lunge', y: 0, h: 769, frames: [1, 2, 3, 4], alt: 'A woman steps to 1 side and bends that knee into a lunge.' },
+  'band-bicycle': { key: 'band-bicycle', y: 0, h: 496, frames: [1, 2, 3, 4], alt: 'A woman on her back straightens 1 leg against a band around her feet.' },
+  'ball-crunch-touch': { key: 'ball-crunch-touch', y: 0, h: 624, frames: [1, 2, 3, 4], alt: 'A woman on her back brings a ball and both knees together over her chest.' },
+  'side-plank-crunch': { key: 'side-plank-crunch', y: 0, h: 690, frames: [1, 2, 3, 4], alt: 'A woman in a side plank brings her top elbow and her top knee together.' },
+  'ball-marching': { key: 'ball-marching', y: 20, h: 691, frames: [1, 2, 3, 4], alt: 'A woman sits tall on an exercise ball and lifts 1 foot off the mat.', pfs: [[510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452]], pw: 6 },
+  'clamshell': { key: 'clamshell', y: 464, h: 320, frames: [1, 2, 3], alt: 'A woman on her side with her feet together opens her top knee.' },
+  'standing-march': { key: 'march', y: 18, h: 776, frames: [1, 2], alt: 'A woman stands tall and lifts 1 knee.' },
+  'mini-squat': { key: 'minisquat', y: 62, h: 722, frames: [3, 2, 1], alt: 'A woman bends her knees and sits back with her arms forward.' },
+  'bridge-with-a-ball': { key: 'bridgeball', y: 286, h: 498, frames: [1, 2, 3], alt: 'A woman on her back with a ball between her knees raises her hips.' },
+  'dead-bug': { key: 'deadbug', y: 138, h: 558, frames: [1, 2], alt: 'A woman on her back straightens 1 leg as the opposite arm goes back.' },
+  'plank-on-your-knees': { key: 'plank', y: 226, h: 558, frames: [1, 2], alt: 'A woman on her forearms and knees lifts her hips into a straight line.' },
+  'bird-dog': { key: 'superman', y: 200, h: 584, frames: [1, 2], alt: 'A woman on her hands and knees reaches 1 leg back and the opposite arm forward.' },
 };
 export const artOf = (slug: string): Art | undefined => GUIDES[slug]?.art ?? READY[slug];
 
