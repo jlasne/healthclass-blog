@@ -6,6 +6,7 @@ topic: "Your questions"
 cat: "write"
 tone: "rosy"
 ask: "reply"
+app: true
 ---
 Hi {{first_name|there}},
 
@@ -38,6 +39,12 @@ It can be as short as this:
 Hit reply and send me your question. 1 line is enough, and I'll use your questions to prepare the live.
 
 And if you want to read 1 thing today, [meet your pelvic floor in 1 picture](https://www.healthclass.app/letters/what-is-the-pelvic-floor).
+
+**And about the app**
+
+I love getting your messages, in the app and by email. Thank you!
+
+If you use the Health Class app, reply and tell me how it fits in your day. If you haven't tried it yet, tell me why. I want to hear both, and I'll do everything I can to improve it.
 
 Talk soon,
 
