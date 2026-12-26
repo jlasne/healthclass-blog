@@ -10,3 +10,7 @@
 - **Done 2026-12-19:** the December 20 issue is value only (no `app: true`): issue 09, "Your dry distance: where drier
   runs start", from made-for-you/leak-when-you-run. It replaces the unsent "Squeeze before you sneeze" file (no
   MailCheap draft for it was found on December 19).
+
+- **1 of the next letters (Jeremy, December 26, 2026):** "No kids, and I still pee when I sneeze". Many women who never had
+  a baby ask if it is normal. Say why it happens, with a source for each number, and give 1 move to try today. Quote
+  no Reddit post and no person.

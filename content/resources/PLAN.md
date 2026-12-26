@@ -516,6 +516,7 @@ the Kegel format ("Kegel exercises: 1 page every 2 days" and "Drawing the woman"
 ### Group A: choosing
 
 - [ ] 112 · `compare/health-class-vs-elitone` · elitone · elitone 2400/mo (DataForSEO, 2026-12-18; also: elitone reviews 1300, elitone device 880; was: elitone reviews) · intent A, difficulty 0 (DataForSEO, 2026-12-23)
+- [ ] 194 · `made-for-you/pelvic-floor-therapy` · what is pelvic floor therapy (picked by Jeremy, 2026-12-26: his priority, it stays right after Elitone in any sort; do I need it, what happens at a first visit, what it costs, when it is worth it; link both ways with `compare/pelvic-floor-therapy-vs-kegels`, which keeps "can a program at home replace it") · what is pelvic floor therapy 6600/mo (DataForSEO, 2026-12-25; also: what happens at pelvic floor therapy 210, is pelvic floor therapy worth it 110) · placed by the founder, difficulty to check on Friday
 - [ ] 077 · `compare/health-class-vs-sword-bloom` · sword bloom · sword bloom 1000/mo (DataForSEO, 2026-12-18; also: sword health bloom 210, bloom pelvic health 210, sword bloom reviews 170; was: sword bloom reviews) · intent A, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 126 · `compare/health-class-vs-leva` · leva pelvic health system · leva pelvic health system 590/mo (DataForSEO, 2026-12-18; also: leva device 170, leva pelvic health system reviews 70; was: leva pelvic health system reviews) · intent A, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 133 · `compare/health-class-vs-yarlap` · yarlap · yarlap 480/mo (DataForSEO, 2026-12-18; also: yarlap reviews 170; was: yarlap reviews) · intent A, difficulty 0 (DataForSEO, 2026-12-23)
@@ -560,6 +561,10 @@ the Kegel format ("Kegel exercises: 1 page every 2 days" and "Drawing the woman"
 
 - [ ] 087 · `compare/kegels-vs-reverse-kegels` · reverse kegels · reverse kegels 9900/mo (DataForSEO, 2026-12-18; also: reverse kegel exercise 9900, how to do reverse kegels 1300, kegels vs reverse kegels 210; was: kegels vs reverse kegels) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 193 · `made-for-you/prolapse-after-birth` · prolapse after birth (picked by Jeremy, 2026-12-25: what it feels like, who to see; symptoms go to a doctor; line 122 keeps the exercises, so link both ways once both are live) · prolapse after birth 2400/mo (DataForSEO, 2026-12-25; also: postpartum prolapse 2400, mild prolapse 210) · intent B, difficulty 0 (DataForSEO, 2026-12-25)
+- [ ] 195 · `made-for-you/vaginal-estrogen-and-leaks` · does vaginal estrogen help bladder leaks (picked by Jeremy, 2026-12-26: medical sources opened that day; what studies found, for which leaks, how long it takes; the choice belongs to her doctor; no dose advice; link both ways with `made-for-you/menopause`) · volume and difficulty to check on Friday, then sorted in the group · intent B
+- [ ] 196 · `made-for-you/kegels-not-working` · kegels not working (picked by Jeremy, 2026-12-26: the usual reasons, technique first, how many weeks before a change, when to see a pelvic floor therapist; for a tight pelvic floor, point to a therapist and give no program: that path waits for Dr. Kivlin, like line 019) · volume and difficulty to check on Friday, then sorted in the group · intent B
+- [ ] 197 · `made-for-you/uti-symptoms-negative-test` · uti symptoms but negative test (picked by Jeremy, 2026-12-26: medical sources opened that day; the known causes, what to ask the doctor; signs that need care the same day at the top; the same tight pelvic floor rule as line 196) · volume and difficulty to check on Friday, then sorted in the group · intent B
+- [ ] 198 · `made-for-you/pregnant-pee-or-water-breaking` · pee or amniotic fluid (picked by Jeremy, 2026-12-26: medical sources opened that day; at the top: in doubt, call your doctor or midwife now; then leaks in pregnancy and what helps) · volume and difficulty to check on Friday, then sorted in the group · intent B
 - [ ] 055 · `made-for-you/nurses` · holding pee too long · holding pee too long 1000/mo (DataForSEO, 2026-12-18; also: nurse bladder 170, is holding pee bad 70; the nurse wordings had no measurable volume; was: pelvic floor for nurses / holding pee at work) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 105 · `made-for-you/overweight` · obesity and incontinence · obesity and incontinence 110/mo (DataForSEO, 2026-12-18; also: weight loss and incontinence 50; was: pelvic floor exercises for overweight women) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
 - [ ] 065 · `made-for-you/jump-rope` · peeing when jumping rope · peeing when jumping rope 20/mo (DataForSEO, 2026-12-18; also: pee when jumping rope 20, jump rope pelvic floor 10; was: bladder leaks when jumping rope) · intent B, difficulty 0 (DataForSEO, 2026-12-23)
@@ -759,6 +764,11 @@ The groups below keep the lines already written, in their first order. Every unw
 ## Reddit ideas (weekly)
 
 Ideas only, never in "The list": the founder picks, then the Friday task places the line.
+
+### 2026-12-26
+
+First full Reddit file. The founder picked all 5 on December 26, 2026: lines 194 to 198. Lines 195 to 198 need their volume and
+difficulty on the next Friday batch. Newsletter idea, picked too: "No kids, and I still pee when I sneeze".
 
 ### 2026-12-25
 
