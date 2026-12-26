@@ -4,6 +4,16 @@ Written by the write task (Tuesday and Saturday). Rates are on delivered emails,
 
 ## Lessons
 
+### 2026-12-26 (for the issue of 2026-12-27)
+
+The 4: Dec 20, 16, 13 and 10. The Dec 23 issue is left out: its numbers are not complete. Best: "It's live. And you're first." (rank sum 3, tied with "Kegels don't work unless you do them daily", wins on click rate: 14.92% against 7.39%). Worst: "56 versus 6" (rank sum 7, tied with the leak type quiz, loses on click rate: 5.57% against 6.94%).
+
+- **Keep:** a subject that speaks to "you", and 1 ask target. "It's live. And you're first." got 72.2% opens and 118 clickers of 791 on its only link. "Kegels don't work unless you do them daily" got 80.7% opens, then split its clicks between 2 asks: 35 and 33.
+- **Stop:** a trial number as the subject and a letter to read as the ask. "56 versus 6" got 52.8% opens, and 45 of 1,005 clicked its main link (4.5%).
+- **Caution:** the 2 best went to the "Newsletter readers" segment (771 and 791), the 2 others to the full list (about 1,000).
+- **Spam complaints:** Dec 20 had 1 of 771 (0.13%), above 0.08%. The Dec 27 issue keeps the fix of Dec 23: no app line, 1 ask target, and a subject the body keeps.
+- No "## Week of" sections exist yet.
+
 ### 2026-12-22 (for the issue of 2026-12-23)
 
 Ranked on open rate and click rate together (rank on each, ranks added). Best: "It's live. And you're first." (rank sum 2). Worst: "56 versus 6" (rank sum 7, tied with "Find your leak type in 3 questions", which wins the tie on click rate: 6.84% against 5.47%). The Dec 20 issue is left out: its numbers are not complete.
@@ -33,3 +43,4 @@ Ranked on open rate and click rate together (rank on each, ranks added). Best: "
 | 2026-12-10 | 56 versus 6: the Kegel number to keep | 56-versus-6 | 1,005 | 52.3% | 5.47% | 11 | 2 (0.20%) | do-kegels-work letter (44) |
 | 2026-12-13 | Find your leak type in 3 questions | leak-type-quiz | 1,023 | 49.9% | 6.74% | 10 | 2 (0.20%) | leak type quiz (52) |
 | 2026-12-16 | It's live. And you're first. | health-class-app-launch | 791 | 71.8% | 14.66% | 8 | 1 (0.13%) | app download link (116) |
+| 2026-12-20 | Kegels don't work unless you do them daily | do-you-do-your-kegels | 771 | 80.7% | 7.39% | 2 | 1 (0.13%) | app download link (35) |
