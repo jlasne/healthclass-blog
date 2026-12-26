@@ -46,6 +46,8 @@ I love getting your messages, in the app and by email. Thank you!
 
 If you use the Health Class app, reply and tell me how it fits in your day. If you haven't tried it yet, tell me why. I want to hear both, and I'll do everything I can to improve it.
 
+App members get the invite to the live.
+
 Talk soon,
 
 Dr. Kivlin

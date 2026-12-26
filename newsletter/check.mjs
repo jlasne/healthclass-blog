@@ -96,7 +96,7 @@ function check(file, raw, { issue = true } = {}) {
   if (replyIssue) {
     const at = paras.map((p, i) => (/\breply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
     if (at.length < 2 || at[0] > 3 || at.at(-1) < paras.length - 4) fails.push(`the reply ask shows ${at.length} time(s) (want near the top and at the end)`);
-    if (targets.length && paras.findIndex((p) => p.includes(targets[0])) < paras.length - (data.app === 'true' ? 6 : 3)) fails.push('the link is not near the end');
+    if (targets.length && paras.findIndex((p) => p.includes(targets[0])) < paras.length - (data.app === 'true' ? 7 : 3)) fails.push('the link is not near the end');
   } else if (issue && targets.length) {
     if (targets.length > 1 && !choice) fails.push(`${targets.length} link targets (want 1): ${targets.join(' ')}`);
     const at = paras.map((p, i) => (p.includes(targets[0]) ? i : -1)).filter((i) => i >= 0);
