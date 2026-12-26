@@ -24,8 +24,8 @@ first, then the whole file. Where this section and the task's stored prompt diff
 2. Step 0, the app check. The app repo had no commit from December 14 to 16, 2026.
 3. One new page (founder, December 23, 2026). P1 to P7 and the 4 answer pages are all done. At 06:47 ("page of the
    day"): the next unticked line of "The list", with its DataForSEO wording (below). Its first group is "Kegel
-   exercises" (lines 160 to 192, 31 left on December 25, 2026, so about January 25, 2027): 1 Kegel page a day in the
-   Kegel format, with its drawn woman, until that group is done. The 14:47 task "Kegel page" is paused.
+   exercises" (lines 160 to 192, 30 left on December 26, 2026, so about January 25, 2027): 1 Kegel page a day in the
+   Kegel format, with the drawing made ahead, until that group is done. The 14:47 task "Kegel page" is paused.
 4. After the new page, each its own commit: the NHS source on 1 older page, the 90-day checks, and in January 2027 the
    year in titles.
 5. The store check (App Store and Google Play): report only.
@@ -277,7 +277,7 @@ Since December 23, 2026 (founder), the unwritten Kegel exercises are the group "
 list" (lines 160 to 192): the 06:47 page writes 1 of them every day, in order, until the group is done. The 14:47 task
 "Healthclass · Blog · Kegel page" is paused. The rules below apply to every Kegel line, whatever task writes it.
 
-- **A figure owed first.** At 06:47, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
+- **A figure owed first.** (Off for lines 162 to 192: the drawings are ready, see the note in "Drawing the woman".) At 06:47, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
   that page's woman today in place of a new Kegel page ("Drawing the woman" below; start again from the closest
   existing figure), and publish no new page that day. Still one figure a day. Done: add `figure:` to the old page, set its `updated` to today, drop the note from its line, and
   commit `Resources: <title>, the drawn woman`. Failed again after 2 rounds: write `tries: N+1` and report it. At
@@ -303,6 +303,11 @@ list" (lines 160 to 192): the 06:47 page writes 1 of them every day, in order, u
 - **Checks and publish:** steps 2 and 4 to 7, as for any page. Commit `Resources: <title>`, and tick the line here.
 
 ### Drawing the woman
+
+**The woman is already drawn, lines 162 to 192** (founder, December 26, 2026; this wins over the steps below, the
+"Figure" rule above and each line's "figure:"). Draw no new `Human*.tsx`: no figure is owed. The drawings sit in `READY` (`components/kegel/guides.ts`, images in `public/moves`).
+On the day, move the page's line from `READY` to a full `GUIDES` entry. `figure:` stays in the front matter, but only as
+the switch of the guided tool: use an existing name. Open the images first: the text must match what they show.
 
 Read `components/kegel/FIGURES.md` first: the 3 figures, which one to copy for each planned page, how to register a
 new one, and the full quality checklist.
@@ -448,7 +453,7 @@ answer) and the balance after in "DataForSEO spend" at the end of this file. Lin
 First group of the list (founder, December 23, 2026): 1 a day at 06:47 until done, easiest first, in the Kegel
 format ("Kegel exercises: 1 page every day" and "Drawing the woman").
 
-- [ ] 162 · `kegel-exercises/clamshell` · Clamshell · clamshell exercise · Easy (no NAFC sheet: placed with the Easy moves that lie down and move 1 leg) · lying on your side, knees bent, feet together · from the classes · figure: HumanBridge.tsx, the top knee opens around the hip · clamshell exercise 33100/mo (DataForSEO, 2026-12-18; also: clam shell exercise 33100; was: clamshell exercise for the pelvic floor)
+- [x] 162 · `kegel-exercises/clamshell` · Clamshell · clamshell exercise · Easy (no NAFC sheet: placed with the Easy moves that lie down and move 1 leg) · lying on your side, knees bent, feet together · from the classes · drawing: the app's clamshell frames (`GUIDES` in `components/kegel/guides.ts`), figure name `human-kegel-lying` as the switch · live · clamshell exercise 33100/mo (DataForSEO, 2026-12-18; also: clam shell exercise 33100; was: clamshell exercise for the pelvic floor)
 - [ ] 163 · `kegel-exercises/ab-bracing-sitting` · Belly brace sitting · abdominal bracing · Easy · sitting tall on a firm chair · fingertips on your relaxed belly, 1 on each side of your belly button; breathe in and hold 5 s; breathe out and brace your belly so it firms under your fingers; 10 reps, 1 set a day (NAFC sheet: Transverse Abdominus, Bracing While Sitting) · figure: kegels-sitting once drawn, else HumanBreathing.tsx (soft tissue moves, like the belly) · abdominal bracing 1300/mo (DataForSEO, 2026-12-18; also: abdominal bracing exercise 1300, how to brace your core 590, core bracing 480; was: abdominal bracing exercise)
 - [ ] 164 · `kegel-exercises/seated-marching` · Seated marching · seated marching · Easy · sitting tall on a firm chair, an elastic band around your lower thighs · tighten your deep belly muscles and lift 1 knee up against the band, hold 2 s, set it down, then the other knee; 10 reps, 1 set a day (NAFC sheet: Seated Marching With Elastic Band) · figure: kegels-sitting once drawn, else HumanBridge.tsx, the thigh turns around the hip · seated marching 590/mo (DataForSEO, 2026-12-18; also: seated march 590, seated marching exercise 480; was: seated marching exercise)
 - [ ] 165 · `kegel-exercises/seated-oblique-twist` · Seated oblique twist · seated oblique twist · Easy · sitting tall, feet flat · tighten your deep belly muscles; as you breathe out, lift 1 foot and bring that knee to the opposite elbow; hold 1 s; 10 reps, 2 sets twice a day (NAFC sheet: Seated Oblique Rotation) · figure: kegels-sitting once drawn, else HumanBridge.tsx · seated oblique twist 170/mo (DataForSEO, 2026-12-18; also: seated oblique crunch 70; "seated twist exercise" has 320 but often means a stretch; was: seated oblique twist)

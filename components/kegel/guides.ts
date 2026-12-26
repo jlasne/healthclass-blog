@@ -136,6 +136,12 @@ export const GUIDES: Record<string, Guide> = {
     hints: ['Lower belly tight. 1 foot up about 1 inch.', 'Soften. Then the other foot.'],
     inside: 'Your pelvic floor lifts with a light Kegel as your belly tightens. Then your foot comes up.',
   },
+  'clamshell': {
+    art: { key: 'clamshell', y: 464, h: 320, frames: [1, 2, 3], alt: 'A woman on her side with her feet together opens her top knee.' },
+    move: [0, 1, 0], reps: 10, sets: 2, rest: 10,   // 1 set a side, 10 seconds to turn over
+    hints: ['Knees bent, feet together.', 'Breathe out. Lift, then open your top knee.', 'Soften. 10 on each side.'],
+    inside: 'Your pelvic floor lifts lightly as your knee opens. The muscles at the side and back of your hip raise the knee, and your hips stay still.',
+  },
 };
 
 // drawings made ahead, by page slug (the page may not exist yet)
@@ -164,7 +170,6 @@ export const READY: Record<string, Art> = {
   'ball-crunch-touch': { key: 'ball-crunch-touch', y: 0, h: 624, frames: [1, 2, 3, 4], alt: 'A woman on her back brings a ball and both knees together over her chest.' },
   'side-plank-crunch': { key: 'side-plank-crunch', y: 0, h: 690, frames: [1, 2, 3, 4], alt: 'A woman in a side plank brings her top elbow and her top knee together.' },
   'ball-marching': { key: 'ball-marching', y: 20, h: 691, frames: [1, 2, 3, 4], alt: 'A woman sits tall on an exercise ball and lifts 1 foot off the mat.', pfs: [[510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452], [510, 446, 532, 480, 560, 452]], pw: 6 },
-  'clamshell': { key: 'clamshell', y: 464, h: 320, frames: [1, 2, 3], alt: 'A woman on her side with her feet together opens her top knee.' },
   'standing-march': { key: 'march', y: 18, h: 776, frames: [1, 2], alt: 'A woman stands tall and lifts 1 knee.' },
   'mini-squat': { key: 'minisquat', y: 62, h: 722, frames: [3, 2, 1], alt: 'A woman bends her knees and sits back with her arms forward.' },
   'bridge-with-a-ball': { key: 'bridgeball', y: 286, h: 498, frames: [1, 2, 3], alt: 'A woman on her back with a ball between her knees raises her hips.' },
