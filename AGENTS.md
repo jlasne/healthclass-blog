@@ -11,3 +11,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Brand
 
 Before you design, write copy, name Dr. Kivlin or change a color, read `brand/VOICE.md`, `brand/VISUAL.md` and `brand/tokens.json`. This repo is PUBLIC: it holds only those 3 files (a synced partial copy, `npm run brand:sync`). The full kit (identity, decisions, channels, playbooks, open questions) is private in `jlasne/healthclass`, folder `brand/`: attach that repo to read it. `npm run brand:check` compares the site colors with `brand/tokens.json`. A hidden, password-protected page at `/brand` shows the brand visually. Never commit secrets, numbers, inbox details, or partner or reader information here.
+
+## The guide voice
+
+Every timer and guided tool speaks (`components/kegel/voice.ts`, `public/voice/`). A new one needs its clips: list its lines for the founder and record them after the founder's OK. In public it is "the voice": it has no name, and it is never presented as Dr. Kivlin.
