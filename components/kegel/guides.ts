@@ -137,7 +137,7 @@ export const GUIDES: Record<string, Guide> = {
     inside: 'Your pelvic floor lifts with a light Kegel as your belly tightens. Then your foot comes up.',
   },
   'clamshell': {
-    art: { key: 'clamshell', y: 464, h: 320, frames: [1, 2, 3], alt: 'A woman on her side with her feet together opens her top knee.' },
+    art: { key: 'clamshell-bent', y: 0, h: 471, frames: [1, 2, 3, 4], alt: 'A woman on her side, knees bent and feet together, opens her top knee.' },
     move: [0, 1, 0], reps: 10, sets: 2, rest: 10,   // 1 set a side, 10 seconds to turn over
     hints: ['Knees bent, feet together.', 'Breathe out. Lift, then open your top knee.', 'Soften. 10 on each side.'],
     inside: 'Your pelvic floor lifts lightly as your knee opens. The muscles at the side and back of your hip raise the knee, and your hips stay still.',
