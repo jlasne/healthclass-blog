@@ -450,6 +450,17 @@ woman from an earlier line of this list: copy her if she exists by then, else th
 
 ## The list
 
+**For the Friday task (founder, December 26, 2026; it wins over the task's stored prompt).**
+- Next pages: follow "The order of the day" (top of this file), so the 10 next pages take turns, 1 Kegel exercise then
+  1 Group A page. Send for volumes the next 7 lines of each group that have none from the last 60 days. The Kegel group
+  keeps its own order. Groups A to C are still sorted by intent, then difficulty, then searches.
+- Search Console report, in the chat only (never a number in this repo). Lead with 3 readings, last 7 days against the 7
+  before: the clicks outside the home page, the impressions at position 1 to 10, and the average position of the pages
+  seen in both weeks. The site's average alone misleads: each new page starts low and pulls it down.
+- Pages upgraded 14 to 45 days ago (`git log --grep "Search Console"`): impressions, clicks and position before and
+  after, so we see which upgrades work. First one to judge: `tools/weeks-postpartum-calculator`, upgraded December 24, 2026.
+- Compare the average position of the Kegel exercises and of the comparisons over 28 days. Say if the turns should change.
+
 **DataForSEO wording (founder, December 16, 2026).** **Order by intent (founder, December 23, 2026; it replaces "keep the order" and "biggest search first").** After
 the group "Kegel exercises", every unwritten line sits in a group: A = the reader is choosing (best, vs, price,
 review, app, plan, a brand or a device), B = she has a problem to solve now, C = she is curious. Inside a group:
