@@ -1,11 +1,18 @@
 # Resources: the daily plan
 
 One new page a day under `/resources` (founder, December 23, 2026; it replaces the 2 pages a day of December 16): at
-06:47 Paris the next unticked line of "The list". The Kegel exercises open "The list", so a new Kegel exercise goes
-out every day until they are done, then the other lines follow. Never 2 in a day. Each page targets a search that
+06:47 Paris, picked by "The order of the day" just below. Never 2 in a day. Then 1 older page is upgraded, every day. Each page targets a search that
 Google suggests (checked on November 4, 2026), links to the other 3 families, and ends on the free letters form. The comparisons and the
 urologist program page also carry the app block above it (founder, 2026-12-23): see "The app is out" below.
 The founders do not review each page: the rules and the check below are the review. Publish straight to `main`.
+
+**The order of the day (founder, December 26, 2026; it wins over every "Kegel first" or "1 Kegel a day" line below).**
+From December 28, 2026, the new page alternates: 1 Kegel exercise, then 1 page of "Group A: choosing", and so on.
+- Look at the newest page by `date` in `content/resources`, before today. It is a Kegel exercise: today is the first
+  unticked line of Group A (then Group B when Group A is done). It is anything else: today is the first unticked line of
+  "Kegel exercises". A day without a new page changes nothing: the rule still reads the newest page.
+- December 27 is the Kegel page 163, so December 28 opens Group A with line 112, `compare/health-class-vs-elitone`.
+- When the Kegel group is done, every day takes the next line of groups A, B, then C. Lines on hold are skipped.
 
 **Hands off the landing page (founder, 2026-12-06).** Since December 23, 2026 the home page is the landing page, with no
 redirect to `/letters`. Never change it (`app/page.tsx`, `components/AppShow.tsx`, `public/media/app`), the links in
@@ -23,11 +30,11 @@ first, then the whole file. Where this section and the task's stored prompt diff
 1. Pull jlasne/healthclass-blog (`main`, then `npm ci`) and jlasne/healthclass (the app).
 2. Step 0, the app check. The app repo had no commit from December 14 to 16, 2026.
 3. One new page (founder, December 23, 2026). P1 to P7 and the 4 answer pages are all done. At 06:47 ("page of the
-   day"): the next unticked line of "The list", with its DataForSEO wording (below). Its first group is "Kegel
-   exercises" (lines 160 to 192, 30 left on December 26, 2026, so about January 25, 2027): 1 Kegel page a day in the
-   Kegel format, with the drawing made ahead, until that group is done. The 14:47 task "Kegel page" is paused.
-4. After the new page, each its own commit: the NHS source on 1 older page, the 90-day checks, and in January 2027 the
-   year in titles.
+   day"): the line given by "The order of the day" (top of this file), with its DataForSEO wording (below): 1 Kegel
+   exercise, then 1 Group A page, in turn. 30 Kegel lines were left on December 26, 2026, so about February 23, 2027.
+   A Kegel page uses the Kegel format, with the drawing and the voice made ahead. The 14:47 task "Kegel page" is paused.
+4. After the new page, each its own commit: 1 older page upgraded every day ("Every day, after the new page"), the
+   90-day checks, and in January 2027 the year in titles.
 5. The store check (App Store and Google Play): report only.
 6. The live check (below), then a short report for the founders in French.
 7. Mondays: visits of the last 7 days and the 3 most visited pages.
@@ -153,7 +160,7 @@ All pages answered 200 and showed in the sitemap.
    - a class that opens in the app: set its page to `status: live` and update `programs` in `lib/site.ts`; a new
      class or feature: add it to the classes and to the list below if it deserves a page;
    - commit `Resources: app facts updated (<what changed>)` and say it in the report.
-1. **Pick** the first unchecked line of "Priority pages" (in "The AEO plan" below), then of the list below, that is not marked "on hold". Skip a line marked "ONLY if the module ships" when the module is
+1. **Pick** the line given by "The order of the day" (top of this file), not marked "on hold" ("Priority pages" are all done). Skip a line marked "ONLY if the module ships" when the module is
    not in the app's current content (`www/js/content-*.js` in jlasne/healthclass, not `www/js/next/`); tick it as skipped.
 2. **Research** the search: read the top results, note the questions people ask (the FAQ), and find 2 to 5 sources
    (guidelines, PubMed, the app store listing, the maker's own site). For a comparison, check every fact about the other
@@ -210,7 +217,7 @@ Q4 `compare/pelvic-floor-therapy-vs-kegels` (answer page done), Q7 `compare/best
 
 ### Priority pages
 
-Taken before "The list", one a day, with the same routine. The Kegel pages are the first group of "The list".
+Taken before "The list", one a day, with the same routine. The Kegel pages take turns with Group A of "The list" ("The order of the day").
 
 - [x] P1 · `compare/pelvic-floor-app-prices` · are pelvic floor apps worth it / how much do pelvic floor apps cost (Q9) · a price table checked today: Squeezy, Perifit, Elvie Trainer, Emy, Every Mother, Expecting and Empowered, a free app and Health Class; what each price buys; when a free plan is enough; the Tät trial (an app tested in a randomized trial, check it on PubMed) as proof that an app can help; link it from `compare/best-pelvic-floor-app-for-women`
 - [x] P2 · `compare/do-you-need-a-kegel-device` · do I need a kegel device (Q6) · what the NHS, NICE and Cochrane say about devices and biofeedback; with a device or without, Health Class as one side
@@ -246,11 +253,16 @@ In this order, one item each, each its own commit:
    format": the NHS source, the question as `seoTitle`, a decision table if it has none, 3 to 5 sources of the right
    mix, and on Q3 the options the study names (the Knack, a pessary as a question for her doctor, when to see someone).
    Note `(answer page done)` after its line in "Pages that already answer". Commit `Resources: <title>, answer page`.
-2. **Search Console first.** The task prompt says how to read Google Search Console (never write its numbers in this
-   repo). Pick the page at position 5 to 20 with the most impressions over the last 28 days, brand searches left out,
-   and not upgraded this way in the last 30 days (check `git log --grep "Search Console"`). Upgrade it instead of
-   items 3 and 4 today: its exact search words in the `seoTitle`, 1 H2 and 1 FAQ question, 2 links to it from related
-   pages, facts checked, `updated` set to today. Commit `Resources: <title>, Search Console`. If no page fits, go on.
+2. **Search Console first, 1 page upgraded every day** (founder, December 26, 2026). The task prompt says how to read
+   Google Search Console (never write its numbers in this repo). Last 28 days, resource pages only, brand searches left
+   out, and not upgraded this way in the last 30 days (check `git log --grep "Search Console"`). Pick, in this order:
+   a. **Seen, not clicked:** a page at position 1 to 10 with 50 impressions or more and a click rate under 1%, the most
+      impressions first. Rewrite its `seoTitle` (the exact question, then what she gets) and its `description` (the
+      answer in 1 line, then a reason to open the page), and put the direct answer first on the page.
+   b. **Close to the top 10:** else the page at position 5 to 20 with the most impressions. Its exact search words in
+      the `seoTitle`, 1 H2 and 1 FAQ question, and 2 links to it from related pages.
+   Both: facts checked, `updated` set to today. It replaces items 3 and 4 today. Commit `Resources: <title>, Search
+   Console`. If no page fits, do item 3, so 1 older page is still upgraded that day.
 3. **The NHS source.** Then, every day: add the NHS to 1 older page that lacks it, oldest page first, with a `<Ref>`
    on the sentence it backs (read the nhs.uk page today, with a browser user agent). If no nhs.uk page fits, add
    `nhs: none` to the page's front matter so it is not picked again. Set `updated` to today. Commit
@@ -272,10 +284,11 @@ In this order, one item each, each its own commit:
   yes. Facts from the site's pages only, every number with its source, no medical advice, "Education, not medical
   advice" at the end. When a site picks topic 2 or 3, write that one next.
 
-## Kegel exercises: 1 page every day
+## Kegel exercises: 1 page every 2 days
 
-Since December 23, 2026 (founder), the unwritten Kegel exercises are the group "Kegel exercises" at the top of "The
-list" (lines 160 to 192): the 06:47 page writes 1 of them every day, in order, until the group is done. The 14:47 task
+The unwritten Kegel exercises are the group "Kegel exercises" at the top of "The list" (lines 160 to 192). Since
+December 28, 2026 (founder), the 06:47 page writes 1 of them every 2 days, in order, in turn with Group A ("The order
+of the day", top of this file). The 14:47 task
 "Healthclass · Blog · Kegel page" is paused. The rules below apply to every Kegel line, whatever task writes it.
 
 - **A figure owed first.** (Off for lines 162 to 192: the drawings are ready, see the note in "Drawing the woman".) At 06:47, if a ticked line below says `(figure owed, tries: 1)` or `tries: 2`, draw
@@ -454,8 +467,8 @@ answer) and the balance after in "DataForSEO spend" at the end of this file. Lin
 
 ### Kegel exercises
 
-First group of the list (founder, December 23, 2026): 1 a day at 06:47 until done, easiest first, in the Kegel
-format ("Kegel exercises: 1 page every day" and "Drawing the woman").
+1 every 2 days at 06:47 until done, easiest first, in turn with Group A ("The order of the day", top of this file), in
+the Kegel format ("Kegel exercises: 1 page every 2 days" and "Drawing the woman").
 
 - [x] 162 · `kegel-exercises/clamshell` · Clamshell · clamshell exercise · Easy (no NAFC sheet: placed with the Easy moves that lie down and move 1 leg) · lying on your side, knees bent, feet together · from the classes · drawing: the app's clamshell frames (`GUIDES` in `components/kegel/guides.ts`), figure name `human-kegel-lying` as the switch · live · clamshell exercise 33100/mo (DataForSEO, 2026-12-18; also: clam shell exercise 33100; was: clamshell exercise for the pelvic floor)
 - [ ] 163 · `kegel-exercises/ab-bracing-sitting` · Belly brace sitting · abdominal bracing · Easy · sitting tall on a firm chair · fingertips on your relaxed belly, 1 on each side of your belly button; breathe in and hold 5 s; breathe out and brace your belly so it firms under your fingers; 10 reps, 1 set a day (NAFC sheet: Transverse Abdominus, Bracing While Sitting) · figure: kegels-sitting once drawn, else HumanBreathing.tsx (soft tissue moves, like the belly) · abdominal bracing 1300/mo (DataForSEO, 2026-12-18; also: abdominal bracing exercise 1300, how to brace your core 590, core bracing 480; was: abdominal bracing exercise)
