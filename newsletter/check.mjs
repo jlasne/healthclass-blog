@@ -83,13 +83,21 @@ function check(file, raw, { issue = true } = {}) {
   }
   const urls = [...body.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((m) => m[1]);
   const links = urls.length + (issue && hasSources ? 1 : 0);
-  if (issue && (links < 2 || links > 5)) fails.push(`${links} links (want 2 to 5, the sources link included)`);
+  // ask: reply in the front matter (Jeremy, 2026-12-26): the 1 action is a reply, asked near the top and at the end, with at
+  // most 1 link, a read near the end
+  const replyIssue = issue && data.ask === 'reply';
+  if (replyIssue && links > 2) fails.push(`${links} links in a reply issue (want 1 read, plus the sources link)`);
+  if (issue && !replyIssue && (links < 2 || links > 5)) fails.push(`${links} links (want 2 to 5, the sources link included)`);
   // 1 action: 1 link target, asked near the top and again at the end (a choice of letters for 1 question counts as 1)
   const targets = [...new Set(urls)];
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   // a choice: every target sits in 1 list (issue 12: "the 3 letters I would read first")
   const choice = targets.length > 1 && paras.some((p) => targets.every((t) => p.includes(t)));
-  if (issue && targets.length) {
+  if (replyIssue) {
+    const at = paras.map((p, i) => (/\breply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
+    if (at.length < 2 || at[0] > 3 || at.at(-1) < paras.length - 4) fails.push(`the reply ask shows ${at.length} time(s) (want near the top and at the end)`);
+    if (targets.length && paras.findIndex((p) => p.includes(targets[0])) < paras.length - 3) fails.push('the link is not near the end');
+  } else if (issue && targets.length) {
     if (targets.length > 1 && !choice) fails.push(`${targets.length} link targets (want 1): ${targets.join(' ')}`);
     const at = paras.map((p, i) => (p.includes(targets[0]) ? i : -1)).filter((i) => i >= 0);
     if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
@@ -112,7 +120,7 @@ function check(file, raw, { issue = true } = {}) {
     if (m && !/^["“]/.test(m[1])) fails.push(`a question answered right away: "${line.trim()}"`);
   }
   const replies = sentences(body).filter((s) => /\breply\b/i.test(s));
-  if (issue && replies.length && targets.length) fails.push(`a reply ask next to a link ask (2 actions): "${replies[0]}"`);
+  if (issue && !replyIssue && replies.length && targets.length) fails.push(`a reply ask next to a link ask (2 actions): "${replies[0]}"`);
   // waves: never 3 sentences in a row in the same length band. A list, a bold heading or the greeting starts a new run.
   // The greeting line is taken out first, so the prose right after it is checked too.
   const runs = body.replace(/^\s*Hi \{\{[^\n]*\n/, '')

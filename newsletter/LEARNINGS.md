@@ -11,7 +11,8 @@ The 4: Dec 20, 16, 13 and 10. The Dec 23 issue is left out: its numbers are not 
 - **Keep:** a subject that speaks to "you", and 1 ask target. "It's live. And you're first." got 72.2% opens and 118 clickers of 791 on its only link. "Kegels don't work unless you do them daily" got 80.7% opens, then split its clicks between 2 asks: 35 and 33.
 - **Stop:** a trial number as the subject and a letter to read as the ask. "56 versus 6" got 52.8% opens, and 45 of 1,005 clicked its main link (4.5%).
 - **Caution:** the 2 best went to the "Newsletter readers" segment (771 and 791), the 2 others to the full list (about 1,000).
-- **Spam complaints:** Dec 20 had 1 of 771 (0.13%), above 0.08%. The Dec 27 issue keeps the fix of Dec 23: no app line, 1 ask target, and a subject the body keeps.
+- **Spam complaints:** Dec 20 had 1 of 771 (0.13%), above 0.08%. The Dec 27 issue keeps the fix of Dec 23: no app line, 1 ask, and a subject the body keeps.
+- **Test (Jeremy):** the Dec 27 issue asks for a reply, not a click. Judge it on the number of replies and the open rate. Leave its click rate out of the ranking.
 - No "## Week of" sections exist yet.
 
 ### 2026-12-22 (for the issue of 2026-12-23)

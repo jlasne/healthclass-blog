@@ -7,7 +7,7 @@ Front matter: `topic` (1 to 2 words), `cat` (a cat pose: laugh, lift, think, cal
 2. **Preview adds 1 new fact** from the body. It never repeats the subject.
 3. **First line about her**: "you" or "your" with a number, a result or a tension.
 4. **Value before the ask.** The idea and the exercise come first.
-5. **1 action per issue**: read the full letter, use the tool the issue is about, or reply with 1 word. Ask it near the top (in the first 3 paragraphs) and again at the end, with the same link. A choice of letters that answers 1 question counts as 1 action (issue 12).
+5. **1 action per issue**: read the full letter, use the tool the issue is about, or reply with 1 word. Ask it near the top (in the first 3 paragraphs) and again at the end, with the same link. A choice of letters that answers 1 question counts as 1 action (issue 12). A reply issue sets `ask: "reply"` in its front matter: the reply is asked near the top and at the end, with 1 link to read near the end (Jeremy, December 26, 2026).
 6. **2 to 5 links**, the "Want the sources?" link the sender adds included. Link text says what happens next: "Read the full letter, with the sketch", never "click here".
 7. **Sentences of 25 words or fewer, with 1 comma at most.** Write in waves: never 3 sentences in a row of the same length band (short 3 to 8 words, medium 9 to 16, long 17 to 25). The ask line counts as a sentence, and a paragraph break does not start a new run (only a list, a bold heading or the greeting does).
 8. **No em dashes, no en dashes, no semicolons.** Use "to" for ranges: "3 to 6 months".
