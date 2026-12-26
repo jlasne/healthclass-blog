@@ -2,8 +2,9 @@
 // Urge wave timer: when a sudden urge hits, it walks you through the app's "When an urge comes" steps (bladder training):
 // stop and stay still, 5 quick squeezes, slow breaths, then distract yourself, about 80 seconds in all. Then it asks if
 // the urge eased: yes ends on "walk calmly to the toilet", not yet runs the squeezes and breaths again. Built from the
-// Kegel timer (same ring and card). Nothing is sent or saved.
-import { useEffect, useRef, useState } from 'react';
+// Kegel timer (same ring and card). The guide voice says each step (kegel/useVoice.tsx). Nothing is sent or saved.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useVoice, VoiceButton } from '../kegel/useVoice';
 import { GetApp } from '../Waitlist';
 
 type Step = { id: string; label: string; sec: number; cue: string };
@@ -13,6 +14,9 @@ const STEPS: Step[] = [
   { id: 'breathe', label: 'Breathe', sec: 30, cue: 'Breathe in for 4, out for 6. Let your belly soften.' },
   { id: 'distract', label: 'Distract', sec: 30, cue: 'Count back from 100 by 3, or name 5 things you can see.' },
 ];
+// what the circle shows at second `sec` of a step: the 5 quick squeezes, then the slow breaths (in for 4, out for 6)
+const word = (s: Step, sec: number) => s.id === 'flicks' ? (sec % 2 === 0 ? 'Lift' : 'Let go') : s.id === 'breathe' && sec >= 10 ? (sec % 10 < 4 ? 'Breathe in' : 'Breathe out') : s.label;
+const LINES = [...STEPS.filter((s) => s.id !== 'flicks').map((s) => s.cue), 'Stop', 'Distract', 'Lift', 'Let go', 'Breathe in', 'Breathe out', 'Has the urge eased?', 'Now walk calmly to the toilet.'];
 export type UrgeLinks = { diary?: string; leaks: string; oab?: string };
 
 export function UrgeTimer({ links }: { links: UrgeLinks }) {
@@ -21,23 +25,39 @@ export function UrgeTimer({ links }: { links: UrgeLinks }) {
   const [el, setEl] = useState(0);          // ms into this step
   const [round, setRound] = useState(1);
   const t0 = useRef(0);
+  const said = useRef('');
+  const voice = useVoice(LINES);
+  const { say } = voice;
+
+  // the voice, each time the words in the circle change
+  const speak = useCallback((n: number, sec: number) => {
+    const s = STEPS[n], w = word(s, sec), key = `${n}${w}`;
+    if (said.current === key) return;
+    said.current = key;
+    if (s.id === 'flicks') say([w], 1);
+    else if (s.id === 'breathe') say([w === s.label ? s.cue : w]);
+    else say([w, s.cue]);
+  }, [say]);
 
   useEffect(() => {
     if (state !== 'run') return;
     const id = window.setInterval(() => {
       const ms = Date.now() - t0.current;
       if (ms >= STEPS[i].sec * 1000) {
-        if (i < STEPS.length - 1) { setI(i + 1); t0.current = Date.now(); setEl(0); }
-        else setState('ask');
+        if (i < STEPS.length - 1) { setI(i + 1); t0.current = Date.now(); setEl(0); speak(i + 1, 0); }
+        else ask();
         return;
       }
       setEl(ms);
+      speak(i, Math.floor(ms / 1000));
     }, 100);
     return () => window.clearInterval(id);
-  }, [state, i]);
+  }, [state, i, speak]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const go = (from: number) => { setI(from); setEl(0); t0.current = Date.now(); setState('run'); };
-  const restart = () => { setState('idle'); setI(0); setEl(0); setRound(1); };
+  const go = (from: number) => { setI(from); setEl(0); t0.current = Date.now(); setState('run'); voice.load(); said.current = ''; speak(from, 0); };
+  const ask = () => { setState('ask'); say(['Has the urge eased?']); };
+  const eased = () => { setState('done'); say(['Now walk calmly to the toilet.']); };
+  const restart = () => { voice.hush(); setState('idle'); setI(0); setEl(0); setRound(1); };
 
   if (state === 'done') {
     return (
@@ -77,7 +97,7 @@ export function UrgeTimer({ links }: { links: UrgeLinks }) {
         <h2 className="h3 tool__t">Has the urge <em>eased</em>?</h2>
         <div className="tool__nav">
           <button type="button" className="btn btn--quiet" onClick={() => { setRound(round + 1); go(1); }}>Not yet: once more</button>
-          <button type="button" className="btn" onClick={() => setState('done')}>Yes, it eased</button>
+          <button type="button" className="btn" onClick={eased}>Yes, it eased</button>
         </div>
       </div>
     );
@@ -90,7 +110,7 @@ export function UrgeTimer({ links }: { links: UrgeLinks }) {
     const sec = Math.floor(el / 1000);
     const flick = s.id === 'flicks';
     const lift = flick && sec % 2 === 0;
-    const big = flick ? (lift ? `Lift ${Math.min(5, Math.floor(sec / 2) + 1)}` : 'Let go') : s.label;
+    const big = flick ? (lift ? `Lift ${Math.min(5, Math.floor(sec / 2) + 1)}` : 'Let go') : word(s, sec);
     return (
       <div className="tool" aria-label="Urge wave timer running">
         <div className="tool__top">
@@ -107,7 +127,8 @@ export function UrgeTimer({ links }: { links: UrgeLinks }) {
         <p className="timer__cue">{s.cue}</p>
         <div className="tool__nav">
           <button type="button" className="tool__back" onClick={restart}>Stop</button>
-          <button type="button" className="btn btn--quiet" onClick={() => setState('ask')}>The urge eased</button>
+          <VoiceButton on={voice.on} toggle={voice.toggle} />
+          <button type="button" className="btn btn--quiet" onClick={ask}>It eased</button>
         </div>
       </div>
     );
@@ -124,7 +145,7 @@ export function UrgeTimer({ links }: { links: UrgeLinks }) {
         {STEPS.map((s) => (<li key={s.id}><b>{s.label}, {s.sec} seconds</b><span>{s.cue}</span></li>))}
       </ol>
       <div className="tool__nav">
-        <span />
+        <VoiceButton on={voice.on} toggle={voice.toggle} />
         <button type="button" className="btn" onClick={() => go(0)}>An urge just hit</button>
       </div>
       <p className="tool__privacy">Nothing is sent or saved. Works with the screen on.</p>

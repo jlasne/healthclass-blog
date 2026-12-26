@@ -41,3 +41,4 @@
 .sound[aria-pressed="false"] { color: var(--muted-dk); }
 .sound[aria-pressed="false"] i { background: var(--plum-mist); color: var(--muted-dk); }
 @media (max-width: 480px) { .guide:not([data-mode="idle"], [data-mode="done"]) .sound span { display: none; } }
+@media (max-width: 480px) { .small span { display: none; } }   /* the timers: the icon alone on a phone */

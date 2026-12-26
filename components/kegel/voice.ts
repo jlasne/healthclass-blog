@@ -174,4 +174,11 @@ export const VOICE: Record<string, readonly [file: string, seconds: number]> = {
   "Belly tight. Top elbow to top knee.": ["belly-tight-top-elbow-to-top-knee-3fa1", 3.19],
   "Hips stay up. Keep breathing.": ["hips-stay-up-keep-breathing-4436", 2.4],
   "Back to your side plank.": ["back-to-your-side-plank-e819", 1.45],
+  "Breathe out, then lift.": ["breathe-out-then-lift-8563", 2.2],
+  "Let go fully. Breathe in.": ["let-go-fully-breathe-in-9f7f", 2.73],
+  "Has the urge eased?": ["has-the-urge-eased-02a5", 1.52],
+  "Now walk calmly to the toilet.": ["now-walk-calmly-to-the-toilet-32d0", 2.34],
+  "Stay still. Sit down if you can. Hold off on rushing to the toilet.": ["stay-still-sit-down-if-you-can-hold-off-on-r-e63d", 4.71],
+  "Breathe in for 4, out for 6. Let your belly soften.": ["breathe-in-for-4-out-for-6-let-your-belly-so-35c8", 4.92],
+  "Count back from 100 by 3, or name 5 things you can see.": ["count-back-from-100-by-3-or-name-5-things-yo-109c", 4.66],
 };

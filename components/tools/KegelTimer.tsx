@@ -1,8 +1,9 @@
 'use client';
 // Kegel timer: pick a routine, press Start, squeeze while the circle fills, let go while it empties. The routines follow
 // Dr. Kivlin's progression from her reels (Dr. Hapee Bladder on Instagram) (3, then 5, then 10 seconds; quick flicks of 1 second). Built from LeakQuiz:
-// the same card, option tiles and result block. Nothing is sent or saved.
+// the same card, option tiles and result block. The guide voice says each squeeze and let-go (kegel/useVoice.tsx). Nothing is sent or saved.
 import { useEffect, useRef, useState } from 'react';
+import { useVoice, VoiceButton } from '../kegel/useVoice';
 import { GetApp } from '../Waitlist';
 
 type Routine = { id: string; label: string; sub: string; on: number; off: number; reps: number };
@@ -16,6 +17,8 @@ const length = (x: Routine) => { const s = (x.on + x.off) * x.reps; return s < 6
 export type TimerLinks = { classes: string; letter?: string };
 
 type Phase = 'squeeze' | 'relax';
+const UP = 'Breathe out, then lift.', DOWN = 'Let go fully. Breathe in.';
+const LINES = ['Squeeze', 'Let go', UP, DOWN, 'Nice work.'];
 
 export function KegelTimer({ links }: { links: TimerLinks }) {
   const [pick, setPick] = useState('start');
@@ -26,21 +29,16 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
   const [rep, setRep] = useState(1);
   const [left, setLeft] = useState(0);       // seconds left in this phase
   const [frac, setFrac] = useState(0);       // 0 to 1 through this phase
-  const [sound, setSound] = useState(false);
   const t0 = useRef(0);                      // when this phase started (ms), moved forward on resume
   const pausedAt = useRef(0);
-  const audio = useRef<AudioContext | null>(null);
+  const voice = useVoice(LINES);
   const r = ROUTINES.find((x) => x.id === pick)!;
 
-  const beep = (high: boolean) => {
-    if (!sound) return;
-    try {
-      const ctx = audio.current ?? new AudioContext();
-      audio.current = ctx;
-      const o = ctx.createOscillator(); const g = ctx.createGain();
-      o.frequency.value = high ? 660 : 440; g.gain.value = 0.06;
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.12);
-    } catch { /* no sound on this browser: the screen still leads */ }
+  // the first squeeze and let-go come with their short line, the next ones with the word alone
+  const cue = (p: Phase, n: number) => {
+    const line = p === 'squeeze' ? UP : DOWN, len = p === 'squeeze' ? r.on : r.off;
+    if (n > 1 || r.on < 3) voice.say([p === 'squeeze' ? 'Squeeze' : 'Let go'], len);
+    else voice.say(p === 'squeeze' && len >= 5 ? ['Squeeze', line] : [line]);   // in 3 seconds, the line alone fits
   };
 
   useEffect(() => {
@@ -49,9 +47,9 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
       const len = (phase === 'squeeze' ? r.on : r.off) * 1000;
       const el = Date.now() - t0.current;
       if (el >= len) {
-        if (phase === 'squeeze') { setPhase('relax'); beep(false); }
-        else if (rep >= r.reps) { setRunning(false); setDone(true); return; }
-        else { setPhase('squeeze'); setRep((n) => n + 1); beep(true); }
+        if (phase === 'squeeze') { setPhase('relax'); cue('relax', rep); }
+        else if (rep >= r.reps) { setRunning(false); setDone(true); voice.say(['Nice work.']); return; }
+        else { setPhase('squeeze'); setRep((n) => n + 1); cue('squeeze', rep + 1); }
         t0.current = Date.now();
         setFrac(0);
         return;
@@ -62,9 +60,9 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
     return () => window.clearInterval(id);
   }, [running, paused, phase, rep, r]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = () => { setDone(false); setPhase('squeeze'); setRep(1); setFrac(0); setLeft(r.on); t0.current = Date.now(); setPaused(false); setRunning(true); beep(true); };
-  const pause = () => { if (paused) { t0.current += Date.now() - pausedAt.current; setPaused(false); } else { pausedAt.current = Date.now(); setPaused(true); } };
-  const stop = () => { setRunning(false); setPaused(false); setFrac(0); };
+  const start = () => { setDone(false); setPhase('squeeze'); setRep(1); setFrac(0); setLeft(r.on); t0.current = Date.now(); setPaused(false); setRunning(true); voice.load(); cue('squeeze', 1); };
+  const pause = () => { voice.hold(!paused); if (paused) { t0.current += Date.now() - pausedAt.current; setPaused(false); } else { pausedAt.current = Date.now(); setPaused(true); } };
+  const stop = () => { voice.hush(); setRunning(false); setPaused(false); setFrac(0); };
 
   if (done) {
     return (
@@ -105,9 +103,10 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
             <span>{paused ? 'Paused' : `${left} s`}</span>
           </div>
         </div>
-        <p className="timer__cue">{squeeze ? 'Breathe out, then lift.' : 'Let go fully. Breathe in.'}</p>
+        <p className="timer__cue">{squeeze ? UP : DOWN}</p>
         <div className="tool__nav">
           <button type="button" className="tool__back" onClick={stop}>Stop</button>
+          <VoiceButton on={voice.on} toggle={voice.toggle} />
           <button type="button" className="btn btn--quiet" onClick={pause}>{paused ? 'Resume' : 'Pause'}</button>
         </div>
       </div>
@@ -129,7 +128,7 @@ export function KegelTimer({ links }: { links: TimerLinks }) {
         </div>
       </fieldset>
       <div className="tool__nav">
-        <label className="check"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> Sound</label>
+        <VoiceButton on={voice.on} toggle={voice.toggle} />
         <button type="submit" className="btn">Start</button>
       </div>
       <p className="tool__privacy">Nothing is sent or saved. Works with the screen on.</p>
