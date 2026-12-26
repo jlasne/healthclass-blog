@@ -20,6 +20,7 @@ const cats = JSON.parse(fs.readFileSync(path.join(root, 'lib/cats.json'), 'utf8'
 // the app facts pages can show as {app.key} (lib/app-facts.ts)
 const facts = new Set([...fs.readFileSync(path.join(root, 'lib/app-facts.ts'), 'utf8').matchAll(/^\s{2}([a-zA-Z]+): /gm)].map((m) => m[1]));
 const letters = new Set(fs.readdirSync(path.join(root, 'content/articles')).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, '')));
+const NEXT = JSON.parse(fs.readFileSync(path.join(root, 'components/kegel/next.json'), 'utf8'));
 // the drawn women (components/kegel/FIGURES.md): the ids registered in FIGURE and CAPTION in ExerciseFigure.tsx
 const figSrc = fs.readFileSync(path.join(root, 'components/kegel/ExerciseFigure.tsx'), 'utf8');
 const figKeys = (name) => [...(figSrc.match(new RegExp(`const ${name}[^=]*= \\{([\\s\\S]*?)\\n\\};`))?.[1] ?? '').matchAll(/^\s*'([a-z0-9-]+)':/gm)].map((m) => m[1]);
@@ -107,6 +108,9 @@ for (const p of pages) {
     // a drawn person in place of the cat: only the figures that exist in components/kegel/
     if (data.figure && !FIGURES.includes(data.figure)) fails.push(`${file}: figure ${data.figure} is not drawn yet (known: ${FIGURES.join(', ')})`);
     if (data.figure && !CAPTIONS.includes(data.figure)) fails.push(`${file}: figure ${data.figure} has no caption in CAPTION (components/kegel/ExerciseFigure.tsx)`);
+    // the voice was recorded for this cue (components/kegel/next.json): the page says the same words, for the same seconds
+    const said = NEXT[data.slug ?? path.basename(file, '.mdx')]?.cue;
+    if (said && JSON.stringify(said.map((c) => [c.word, c.s, c.to])) !== JSON.stringify((data.cue ?? []).map((c) => [c.word, c.s, c.to]))) fails.push(`${file}: copy its cue from components/kegel/next.json (the voice is recorded for it)`);
     for (const c of data.cue ?? []) if (!c.word || !(c.s > 0) || !['up', 'down', 'rest'].includes(c.to)) fails.push(`${file}: each cue phase needs a word, seconds (s) and to: up, down or rest`);
   }
   if (fam === 'made-for-you') { need('goal'); need('fit'); if (data.fit && !known.has(data.fit)) warns.push(`${file}: fit ${data.fit} is not written yet`); }

@@ -1,0 +1,472 @@
+{
+ "ab-bracing-sitting": {
+  "cue": [
+   { "word": "Breathe in", "s": 3, "to": "rest" },
+   { "word": "Hold", "s": 5, "to": "rest" },
+   { "word": "Brace", "s": 3, "to": "up" },
+   { "word": "Let go", "s": 2, "to": "rest" }
+  ],
+  "move": [0, 0, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Fingertips on your relaxed belly.",
+   "Your belly stays soft.",
+   "Breathe out. Your belly firms under your fingers.",
+   "Soften your belly."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "seated-marching": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Set down", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Deep belly tight. 1 knee up against the band.",
+   "Sit tall. Keep breathing.",
+   "Then the other knee."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "seated-oblique-twist": {
+  "cue": [
+   { "word": "Breathe in", "s": 2, "to": "rest" },
+   { "word": "Twist", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Set down", "s": 2, "to": "rest" }
+  ],
+  "move": [0, 1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Sit tall. Tighten your deep belly.",
+   "Breathe out. 1 knee to the opposite elbow.",
+   "Keep breathing.",
+   "Then the other side."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "ball-marching": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Set down", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Deep belly tight. 1 foot off the floor.",
+   "Only your leg moves. Sit tall.",
+   "Then the other foot."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "wall-push-up": {
+  "cue": [
+   { "word": "Bend", "s": 2, "to": "up" },
+   { "word": "Push back", "s": 2, "to": "up" },
+   { "word": "Let go", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 0, 0],
+  "reps": 10,
+  "hints": [
+   "Lift your pelvic floor. Bend your elbows toward the wall.",
+   "Hands and feet stay put.",
+   "Soften and breathe."
+  ],
+  "inside": "Your pelvic floor lifts first and stays up through the move. Then it lets go."
+ },
+ "standing-march": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Set down", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "sets": 2,
+  "rest": 10,
+  "hints": [
+   "Deep belly tight. 1 knee up.",
+   "Stand tall. Keep breathing.",
+   "Belly still braced."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "weight-shift": {
+  "cue": [
+   { "word": "Shift", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Let go", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Slowly onto 1 leg. Lift your pelvic floor.",
+   "Knees a little bent. Keep breathing.",
+   "Back to the middle. Then the other side."
+  ],
+  "inside": "Your pelvic floor lifts as you shift, and drops as you come back."
+ },
+ "mini-squat": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Sit back", "s": 2, "to": "up" },
+   { "word": "Stand", "s": 2, "to": "up" },
+   { "word": "Let go", "s": 2, "to": "rest" }
+  ],
+  "move": [0, 1, 0, 0],
+  "reps": 10,
+  "hints": [
+   "Lift your pelvic floor first.",
+   "As low as a chair seat. Knees over your toes.",
+   "Keep the lift as you stand.",
+   "Soften all the way down."
+  ],
+  "inside": "Your pelvic floor lifts first and stays up through the move. Then it lets go."
+ },
+ "plie-squat": {
+  "cue": [
+   { "word": "Breathe in", "s": 2, "to": "rest" },
+   { "word": "Squat", "s": 2, "to": "up" },
+   { "word": "Stand", "s": 2, "to": "rest" }
+  ],
+  "move": [0, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Feet wide. Weight in your heels.",
+   "Lift your pelvic floor. Sit as if onto a bench.",
+   "Soften as you come up."
+  ],
+  "inside": "Your pelvic floor lifts as you squat, and drops as you stand."
+ },
+ "bird-dog-arms": {
+  "cue": [
+   { "word": "Reach", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Belly in, a light lift. 1 arm forward.",
+   "Back flat. Keep breathing.",
+   "Soften. Then the other arm."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "straight-leg-raise": {
+  "cue": [
+   { "word": "Lift", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Knee straight. Raise the whole leg.",
+   "Keep breathing.",
+   "Slowly down. Then the other leg."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "pelvic-tilt-crunch": {
+  "cue": [
+   { "word": "Press", "s": 2, "to": "up" },
+   { "word": "Head up", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Let go", "s": 3, "to": "rest" }
+  ],
+  "move": [0, 1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Low back into the floor. Draw your deep belly in.",
+   "Breathe out. Arms stay crossed.",
+   "Low back still down. Keep breathing.",
+   "Rest your head. Soften."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "oblique-curl-up": {
+  "cue": [
+   { "word": "Curl up", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Deep belly in. Both hands reach past 1 knee.",
+   "Keep breathing.",
+   "Rest your head. Soften."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "oblique-reach": {
+  "cue": [
+   { "word": "Reach", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "sets": 2,
+  "rest": 10,
+  "hints": [
+   "1 leg up. Opposite hand toward that foot.",
+   "Keep breathing.",
+   "Leg and shoulders down. Soften."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "bridge-with-a-ball": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Hips up", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Let go", "s": 3, "to": "rest" }
+  ],
+  "move": [0, 1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Draw your deep belly in. Lift your pelvic floor.",
+   "The ball stays in place.",
+   "A straight line from shoulders to knees.",
+   "Lower your hips and soften."
+  ],
+  "inside": "Your pelvic floor lifts first. Then your hips rise."
+ },
+ "dead-bug": {
+  "cue": [
+   { "word": "Breathe in", "s": 2, "to": "rest" },
+   { "word": "Reach", "s": 2, "to": "up" },
+   { "word": "Come back", "s": 2, "to": "rest" }
+  ],
+  "move": [0, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Arms up. Knees over your hips.",
+   "Breathe out. 1 leg long, the opposite arm back.",
+   "Low back stays down. Then the other pair."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "bird-dog-leg-reach": {
+  "cue": [
+   { "word": "Slide back", "s": 2, "to": "up" },
+   { "word": "Lift", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [0.34, 1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Belly in, a light lift. Toes on the floor.",
+   "Breathe in. Squeeze your buttock. Your leg goes straight.",
+   "Back flat. Keep breathing.",
+   "Breathe out. Then the other leg."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "plank-on-your-knees": {
+  "cue": [
+   { "word": "Hips up", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 15, "to": "up" },
+   { "word": "Let go", "s": 8, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 3,
+  "hints": [
+   "Elbows under your shoulders. Weight on your knees.",
+   "A long line from knees to head. Keep breathing.",
+   "Hips down. Rest and breathe."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "ball-arm-leg-raise": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Deep belly tight. 1 arm and the opposite leg.",
+   "Sit tall on the ball.",
+   "Then the other pair."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "single-leg-reach": {
+  "cue": [
+   { "word": "Lift", "s": 1, "to": "up" },
+   { "word": "Reach", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Let go", "s": 3, "to": "rest" }
+  ],
+  "move": [0, 1, 1, 0],
+  "reps": 10,
+  "sets": 2,
+  "rest": 10,
+  "hints": [
+   "Stand on 1 leg. Lift your pelvic floor.",
+   "The opposite arm goes forward, as far as you stay steady.",
+   "Keep a chair in reach.",
+   "Come back and soften."
+  ],
+  "inside": "Your pelvic floor lifts first and stays up through the move. Then it lets go."
+ },
+ "tabletop-toe-taps": {
+  "cue": [
+   { "word": "Lower", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Come back", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "1 foot down, until it almost touches the floor.",
+   "Low back down.",
+   "Then the other leg."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "band-knee-pull": {
+  "cue": [
+   { "word": "Knee in", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Pull 1 knee toward your chest, against the band.",
+   "Keep breathing.",
+   "Then the other knee."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "bicycle-brace": {
+  "cue": [
+   { "word": "Straighten", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Bend", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "1 leg long. The other knee stays bent.",
+   "Low back down.",
+   "Then the other leg."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "foam-roller-march": {
+  "cue": [
+   { "word": "Lift", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 1, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Low back onto the roller. 1 foot up.",
+   "Keep breathing.",
+   "Then the other foot."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "dumbbell-pullover": {
+  "cue": [
+   { "word": "Arms back", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Come back", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Draw your deep belly in. Elbows a little bent.",
+   "Keep breathing.",
+   "Shoulders down. Belly firm."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "bird-dog": {
+  "cue": [
+   { "word": "Reach", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Belly in, a light lift. 1 leg back, the opposite arm forward.",
+   "Your pelvis and back stay still.",
+   "Then the other pair."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "lateral-lunge": {
+  "cue": [
+   { "word": "Step out", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Let go", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Lift your pelvic floor. Bend that knee over your toes.",
+   "Keep breathing.",
+   "Step back in. Then the other side."
+  ],
+  "inside": "Your pelvic floor lifts as you lunge, and drops as you come back."
+ },
+ "band-bicycle": {
+  "cue": [
+   { "word": "Straighten", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 2, "to": "up" },
+   { "word": "Bend", "s": 2, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Low back flat. 1 leg long, against the band.",
+   "Keep breathing.",
+   "Then the other leg, like pedaling."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "ball-crunch-touch": {
+  "cue": [
+   { "word": "Crunch", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Lower", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Bring your knees and the ball together over your chest.",
+   "Keep breathing.",
+   "Slowly back to the start."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ },
+ "side-plank-crunch": {
+  "cue": [
+   { "word": "Crunch", "s": 2, "to": "up" },
+   { "word": "Hold", "s": 3, "to": "up" },
+   { "word": "Come back", "s": 3, "to": "rest" }
+  ],
+  "move": [1, 1, 0],
+  "reps": 10,
+  "hints": [
+   "Belly tight. Top elbow to top knee.",
+   "Hips stay up. Keep breathing.",
+   "Back to your side plank."
+  ],
+  "inside": "Your pelvic floor lifts lightly as your belly tightens, and drops as you let go."
+ }
+}

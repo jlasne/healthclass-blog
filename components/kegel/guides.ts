@@ -6,7 +6,8 @@
 // its guide from its front matter (autoGuide), so a new exercise page has one from day 1. The drawing must show the
 // position the page teaches. Drawings: the app's loops (www/img/loops, copied to
 // public/moves), frame sizes and pelvic floor curves from the app's js/poses.js.
-import type { Resource } from '@/lib/resources';
+import type { CuePhase, Resource } from '@/lib/resources';
+import next from './next.json';
 
 export type Art = {
   key: string;            // public/moves/<key>-<frame>.jpg, drawn 1264 wide and cropped to y, h
@@ -177,6 +178,10 @@ export const READY: Record<string, Art> = {
   'plank-on-your-knees': { key: 'plank', y: 226, h: 558, frames: [1, 2], alt: 'A woman on her forearms and knees lifts her hips into a straight line.' },
   'bird-dog': { key: 'superman', y: 200, h: 584, frames: [1, 2], alt: 'A woman on her hands and knees reaches 1 leg back and the opposite arm forward.' },
 };
+// the 30 pages to come (next.json), with the lines the voice already says (voice.ts, 2026-12-26): each guide with its
+// drawing. The page copies the `cue` from there word for word (npm run check:resources compares them).
+for (const [slug, { cue: _cue, ...g }] of Object.entries(next as Record<string, Guide & { cue: CuePhase[] }>)) GUIDES[slug] ??= { ...g, art: READY[slug] };
+
 export const artOf = (slug: string): Art | undefined => GUIDES[slug]?.art ?? READY[slug];
 
 // a page with no line above: the count and the hints from its own rows, the caption of its drawn woman

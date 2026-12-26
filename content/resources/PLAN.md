@@ -307,7 +307,10 @@ list" (lines 160 to 192): the 06:47 page writes 1 of them every day, in order, u
 
 **The woman is already drawn, lines 162 to 192** (founder, December 26, 2026; this wins over the steps below, the
 "Figure" rule above and each line's "figure:"). Draw no new `Human*.tsx`: no figure is owed. The drawings sit in `READY` (`components/kegel/guides.ts`, images in `public/moves`).
-On the day, move the page's line from `READY` to a full `GUIDES` entry. `figure:` stays in the front matter, but only as
+**The voice is recorded too, lines 163 to 192** (founder, December 26, 2026). `components/kegel/next.json` holds each
+page's guide: its cue, its reps and the short lines the voice says. On the day, copy the `cue` into the front matter word
+for word, and write `counts` and the steps to match it. Leave `guides.ts`, `next.json` and `voice.ts` as they are: the
+page picks up its drawing, its lines and its voice by itself. `figure:` stays in the front matter, but only as
 the switch of the guided tool: use an existing name. Open the images first: the text must match what they show.
 
 Read `components/kegel/FIGURES.md` first: the 3 figures, which one to copy for each planned page, how to register a
