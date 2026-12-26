@@ -7,7 +7,7 @@
 //   per post: title, link, subreddit, votes, comments, date, text, top 20 comments, whether the title is a question
 //   summary: posts per keyword, subreddits found by the Reddit-wide search, question titles
 const TEST = false;
-const CONFIG = {"project":"healthclass","subs":["PelvicFloor","Menopause","Perimenopause","beyondthebump","BabyBumps","fitpregnancy"],"core_keywords":["kegel","bladder leaks","prolapse","pelvic floor physio","pelvic floor app"],"test_keywords":["pee when sneeze","postpartum incontinence","bladder urgency","tight pelvic floor","perifit"]};
+const CONFIG = {"project":"healthclass","subs":["PelvicFloor","Menopause","Perimenopause","beyondthebump","BabyBumps","fitpregnancy"],"core_keywords":["kegel","bladder leaks","prolapse","postpartum incontinence","bladder urgency"],"test_keywords":["perifit","peed myself","leaking running postpartum","UTI symptoms negative test","vaginal estrogen leaks"],"subs_only_keywords":["kegel","prolapse","peed myself"]};
 
 (async () => {
   if (!/(^|\.)reddit\.com$/.test(location.hostname)) { alert('Open a www.reddit.com tab first, then paste the script there.'); return; }
@@ -99,7 +99,7 @@ const CONFIG = {"project":"healthclass","subs":["PelvicFloor","Menopause","Perim
     console.log(`r/${sub} done, posts picked so far: ${picks.size}`);
   }
   // 2. All of Reddit, per keyword: where the intent lives, including subreddits we do not follow yet
-  for (const kw of KEYWORDS) {
+  for (const kw of KEYWORDS.filter((k) => !(CONFIG.subs_only_keywords || []).includes(k))) {
     const q = encodeURIComponent(kw);
     await listing(`https://www.reddit.com/search.json?q=${q}&sort=relevance&t=year&limit=${N.all}`, `https://www.reddit.com/search/?q=${q}&sort=relevance&t=year`, 'search', N.all, `all:${kw}`);
   }

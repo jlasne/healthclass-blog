@@ -1,7 +1,7 @@
 {
  "project": "healthclass",
- "updated": "2026-12-25",
- "note": "2026-12-25: subreddit fitpregnancy added (7 Google results this week for the core keywords, women in pregnancy and after birth). No Reddit file this week, so no keyword was judged: all core and test keywords stay. 2026-12-21 after the test file: 'leaking' replaced by 'bladder leaks' (5 of 6 'leaking' posts were anal or off topic); 'diastasis recti' swapped for 'perifit' to catch app and device talk; test run showed 9 of 19 r/PelvicFloor posts are male, the other 4 subs are women-focused. 2026-12-21: Reddit-wide search per keyword added (finds new subreddits and question titles for FAQ sections).",
+ "updated": "2026-12-26",
+ "note": "2026-12-26, after the first full file: 'postpartum incontinence' and 'bladder urgency' move to core. 'pelvic floor physio', 'pelvic floor app' and 'tight pelvic floor' returned mostly the same posts, many by men; 'pee when sneeze' brought few useful posts. subs_only_keywords are searched in our subreddits only, since the Reddit-wide search is mostly men or off topic. 2026-12-25: subreddit fitpregnancy added (7 Google results this week for the core keywords, women in pregnancy and after birth). No Reddit file this week, so no keyword was judged: all core and test keywords stay. 2026-12-21 after the test file: 'leaking' replaced by 'bladder leaks' (5 of 6 'leaking' posts were anal or off topic); 'diastasis recti' swapped for 'perifit' to catch app and device talk; test run showed 9 of 19 r/PelvicFloor posts are male, the other 4 subs are women-focused. 2026-12-21: Reddit-wide search per keyword added (finds new subreddits and question titles for FAQ sections).",
  "subs": [
   "PelvicFloor",
   "Menopause",
@@ -14,15 +14,15 @@
   "kegel",
   "bladder leaks",
   "prolapse",
-  "pelvic floor physio",
-  "pelvic floor app"
+  "postpartum incontinence",
+  "bladder urgency"
  ],
  "test_keywords": [
-  "pee when sneeze",
-  "postpartum incontinence",
-  "bladder urgency",
-  "tight pelvic floor",
-  "perifit"
+  "perifit",
+  "peed myself",
+  "leaking running postpartum",
+  "UTI symptoms negative test",
+  "vaginal estrogen leaks"
  ],
  "history": [
   {
@@ -42,6 +42,26 @@
     "r/fitpregnancy"
    ],
    "dropped": []
+  },
+  {
+   "date": "2026-12-26",
+   "added": [
+    "peed myself",
+    "leaking running postpartum",
+    "UTI symptoms negative test",
+    "vaginal estrogen leaks"
+   ],
+   "dropped": [
+    "pelvic floor physio",
+    "pelvic floor app",
+    "pee when sneeze",
+    "tight pelvic floor"
+   ]
   }
+ ],
+ "subs_only_keywords": [
+  "kegel",
+  "prolapse",
+  "peed myself"
  ]
 }
