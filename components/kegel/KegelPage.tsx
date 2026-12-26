@@ -1,7 +1,7 @@
 // A Kegel exercises page (content/resources/kegel-exercises/<slug>.mdx): the resource template, kept simple for an
 // exercise. The header (with the level), the short answer, the exercise at a glance (the cat in the position, the cue loop, the count),
-// the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the free letters.
-// No app call to action: the app is not out yet.
+// the steps and fixes from the page, the doctor note, quick answers, sources, the NAFC credit, and the app
+// (founder, 2026-12-26: the Kegel pages point to the app, in the top bar and at the end).
 import { ResourceByline } from '@/components/ResourceByline';
 import { Mdx } from '@/components/Mdx';
 import { DoctorNote, ShortAnswer } from '@/components/Resource';
@@ -10,7 +10,7 @@ import { FAMILIES, LEVELS, type Resource } from '@/lib/resources';
 import { CAPTION, ExerciseFigure, FIGURE } from './ExerciseFigure';
 import { GuidedMove } from './GuidedMove';
 import { autoGuide, GUIDES } from './guides';
-import { LettersCard, NafcCredit } from './LettersCard';
+import { AppCard, NafcCredit } from './AppCard';
 import s from './kegel.module.css';
 
 export function KegelPage({ r }: { r: Resource }) {
@@ -75,8 +75,8 @@ export function KegelPage({ r }: { r: Resource }) {
         </div>
       </div>
 
-      {/* a page whose figure is a drawn person keeps its cat here, by the free letters */}
-      <LettersCard title={r.cta.title} pose={r.figure ? r.cat : undefined} />
+      {/* a page whose figure is a drawn person keeps its cat here, by the app */}
+      <AppCard title={r.cta.title} pose={r.figure ? r.cat : undefined} />
     </article>
   );
 }

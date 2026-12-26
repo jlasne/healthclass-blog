@@ -52,6 +52,7 @@
 /* ---------------------------------------------------------------- the end of a page */
 .credit { margin: 28px 0 0; padding-top: 18px; box-shadow: inset 0 .5px 0 var(--hair); font: 400 15px/1.5 var(--sans); color: var(--muted-dk); }
 .credit a { color: var(--plum); text-underline-offset: 3px; }
+.stores { margin-top: 20px; }
 .ctaCat { display: grid; place-items: end center; height: 300px; padding-bottom: 20px; }
 .ctaCat img { width: 230px; height: auto; }
 @media (max-width: 760px) {

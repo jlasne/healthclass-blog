@@ -57,7 +57,8 @@ These add to "The rules" below.
   write "not out yet", "launch price" or "at launch". The site's app switch stays off.
 - **The app block.** Every new `compare` page sets `appBlock: true` in its front matter (`components/StoreBlock.tsx`:
   the cat with a phone, the 2 store buttons, no small text, no outline). The letters form stays under it. Every other
-  resource page keeps the letters as its only call to action. Its clicks are `store_click` in PostHog, by page.
+  resource page keeps the letters as its only call to action, except the Kegel exercises: since December 26, 2026 the top
+  button and the end card of each Kegel page and of the hub are the app (components/kegel/AppCard.tsx, place `kegel`). Its clicks are `store_click` in PostHog, by page.
 - **The app on the comparisons** (founder, 2026-12-23): "Get the app" in the top bar, the 2 store buttons under the
   short answer and the linked name come by themselves on every `compare` page. Write *Health Class* in the short answer.
 - **Her role.** "Created by Dr. Kivlin" is fine. Avoid "taught by" on new pages. Never write that she wrote, reviewed

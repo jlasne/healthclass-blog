@@ -1,12 +1,12 @@
 // The Kegel exercises hub (/resources/kegel-exercises): what a Kegel is, the exercises grouped by level (Easy first,
 // each group with who it is for; each exercise with its title, one line and the position), the questions people ask
-// (HUB_FAQ, also the page's FAQPage structured data), what comes next, the sources, the NAFC credit and the free
-// letters. The cat lies on the paper, with no band and no disc behind it. The list fills itself from
+// (HUB_FAQ, also the page's FAQPage structured data), what comes next, the sources, the NAFC credit and the
+// app. The cat lies on the paper, with no band and no disc behind it. The list fills itself from
 // content/resources/kegel-exercises: only live pages show, and a level with no live page shows no group.
 import { Cat } from '@/components/Cat';
 import { Em } from '@/components/Resource';
 import { FAMILIES, LEVEL_IDS, LEVELS, type Resource } from '@/lib/resources';
-import { LettersCard, NafcCredit } from './LettersCard';
+import { AppCard, NafcCredit } from './AppCard';
 import { FIGURE } from './ExerciseFigure';
 import { artOf } from './guides';
 import s from './kegel.module.css';
@@ -136,7 +136,7 @@ export function KegelHub({ items }: { items: Resource[] }) {
         <NafcCredit />
       </div>
 
-      <LettersCard title="1 exercise in every *letter*." />
+      <AppCard title="Your exercise of the day, on your *phone*." />
     </>
   );
 }

@@ -2,10 +2,14 @@
 // "Do it with me": the exercise as a guided set, at the top of a Kegel exercise page. A drawn woman does the
 // move (the app's drawings, or the page's own as children: its CSS loop then follows this clock), the app's diagram shows her pelvic floor and bladder from the side, and the count runs until the set is done.
 // Before Start it plays the move on repeat, without counting. One clock drives both drawings and the words. All the
-// page's text stays under it, in the HTML. Nothing is sent or saved.
+// page's text stays under it, in the HTML. A voice says the words on time (voice.ts; founder, 2026-12-26): on by default
+// once she taps Start, off with the speaker button, and her choice stays in this browser. First the sentences too long
+// for their moment, then the first rep with its short sentences, then the words alone. Nothing is sent.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CuePhase } from '@/lib/resources';
+import { Icon } from '@/components/Icon';
 import type { Guide } from './guides';
+import { VOICE } from './voice';
 import s from './guided.module.css';
 
 // ---- the diagram, seen from the side (geometry of the app's player: the pubic bone, the tailbone, the bladder)
@@ -27,13 +31,32 @@ const READY = 5;
 
 const STAY: number[] = [];
 
+const MUTED = 'hc_voice_off';
+const secs = (t: string) => VOICE[t]?.[1] ?? 0;
+const GAP = 0.25;   // between a word and the sentence after it
+// a sentence that ends before its phase does, after its word
+const fits = (p: CuePhase, hint: string) => secs(p.word) + GAP + secs(hint) <= p.s - 0.1;
+type Line = { at: number; text: string; phase: number };
+// what she hears before the first rep: get into position, then each sentence too long for its moment, then get ready
+function introOf(phases: CuePhase[], hints: string[]) {
+  const lines: Line[] = [{ at: 0, text: 'Get into position.', phase: -1 }];
+  let t = secs('Get into position.') + 0.9;
+  phases.forEach((p, i) => {
+    if (!hints[i] || !VOICE[hints[i]] || fits(p, hints[i])) return;
+    lines.push({ at: t, text: hints[i], phase: i });
+    t += secs(hints[i]) + 0.55;
+  });
+  lines.push({ at: t + 0.3, text: 'Get ready', phase: -1 });
+  return { lines, s: Math.max(READY, t + 2.3) };
+}
+
 export function GuidedMove({ slug, phases, guide, children }: { slug: string; phases: CuePhase[]; guide: Guide; children?: ReactNode }) {
   const { art, move = STAY, hints, reps, sets = 1, rest = 0, unit = 'rep', inside } = guide;
   const one = phases.reduce((a, p) => a + p.s, 0);
   const total = one * reps * sets + rest * (sets - 1);
   const [mode, setMode] = useState<Mode>('idle');
   const [paused, setPaused] = useState(false);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const [view, setView] = useState({ phase: 0, rep: 1, set: 1, left: phases[0].s });
 
   const root = useRef<HTMLDivElement>(null);
@@ -42,17 +65,35 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
   const her = useRef<HTMLDivElement>(null);
   const line = useRef<SVGPathElement>(null), fill = useRef<SVGPathElement>(null), organs = useRef<SVGGElement>(null), bar = useRef<HTMLElement>(null);
   const clock = useRef({ t: 0, last: 0, key: '' });
-  const audio = useRef<AudioContext | null>(null);
-  const soundOn = useRef(false);
+  const player = useRef<HTMLAudioElement | null>(null);
+  const clips = useRef<Record<string, string>>({});
+  const soundOn = useRef(true), heard = useRef(false);
+  const next = useRef<{ at: number; text: string } | null>(null);          // the sentence after the word
+  const intro = useRef<{ lines: Line[]; s: number }>({ lines: [], s: READY });
 
-  const beep = useCallback((hz: number) => {
-    if (!soundOn.current) return;
-    try {
-      const c = audio.current ?? new AudioContext(); audio.current = c;
-      const o = c.createOscillator(), g = c.createGain();
-      o.frequency.value = hz; g.gain.setValueAtTime(0.07, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.22);
-      o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.24);
-    } catch { /* no sound here: the screen still leads */ }
+  // 1 audio element, first played in her tap: phones then let it play the next clips
+  const say = useCallback((text: string, room = 99) => {
+    const v = VOICE[text];
+    if (!soundOn.current || !v) return;
+    const a = player.current ?? new Audio(); player.current = a;
+    a.src = clips.current[text] ?? `/voice/${v[0]}.mp3`;
+    a.defaultPlaybackRate = a.playbackRate = Math.max(1, v[1] / (room * 0.84));   // a word ends inside a 1-second phase
+    a.play().catch(() => { /* no sound here: the screen still leads */ });
+  }, []);
+  const hush = useCallback(() => { next.current = null; player.current?.pause(); }, []);
+  // the clips of this exercise, loaded once, so each word starts on its beat
+  const load = useCallback(() => {
+    const all = ['Get into position.', 'Get ready', 'Nice work.', ...(sets > 1 ? ['Rest', 'Set done. Breathe easy.'] : []), ...phases.map((p) => p.word), ...hints];
+    for (const t of new Set(all)) {
+      if (!VOICE[t] || clips.current[t]) continue;
+      fetch(`/voice/${VOICE[t][0]}.mp3`).then((x) => (x.ok ? x.blob() : null)).then((b) => { if (b) clips.current[t] = URL.createObjectURL(b); }).catch(() => {});
+    }
+  }, [phases, hints, sets]);
+
+  useEffect(() => {
+    try { if (localStorage.getItem(MUTED)) { soundOn.current = false; setSound(false); } } catch { /* private mode */ }
+    const urls = clips.current;
+    return () => { player.current?.pause(); Object.values(urls).forEach((u) => URL.revokeObjectURL(u)); };
   }, []);
 
   // the page's own drawn woman: her CSS loop, held at second t of the rep
@@ -125,35 +166,46 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
         show(`i${x.i}`, { phase: x.i, rep: 1, set: 1, left: phases[x.i].s });
         return;
       }
+      if (next.current && mode !== 'ready' && c.t >= next.current.at) { const n = next.current; next.current = null; say(n.text); }
       if (mode === 'ready') {
-        draw(0, SAG.rest); pose(0);
-        const left = Math.ceil(READY - c.t);
-        if (left <= 0) { c.t = 0; c.key = ''; beep(660); setMode('run'); return; }
-        show(`r${left}`, { phase: 0, rep: 1, set: 1, left });
+        const { lines, s: len } = intro.current, left = Math.ceil(len - c.t);
+        if (left <= 0) { c.t = 0; c.key = ''; setMode('run'); return; }
+        let k = 0;
+        while (k < lines.length - 1 && c.t >= lines[k + 1].at) k++;
+        // she sees the move while the voice explains it
+        const ph = lines[k]?.phase ?? -1;
+        if (ph >= 0 && !still) { const x = at(c.t % one, false); draw(x.f, x.S); pose(c.t % one); } else { draw(0, SAG.rest); pose(0); }
+        if (k > 0 && c.key.split('.')[1] !== String(k)) say(lines[k].text);
+        show(`r${left}.${k}`, { phase: ph, rep: 1, set: 1, left });
         return;
       }
       const set = Math.min(sets, Math.floor(c.t / (one * reps + rest)) + 1);
       const inSet = c.t - (set - 1) * (one * reps + rest);
       if (bar.current) bar.current.style.width = `${clamp(c.t / total) * 100}%`;
-      if (c.t >= total) { draw(0, SAG.rest); pose(0); beep(880); setMode('done'); return; }
+      if (c.t >= total) { draw(0, SAG.rest); pose(0); if (c.key !== 'done') { c.key = 'done'; next.current = null; say('Nice work.'); setMode('done'); } return; }
       if (inSet >= one * reps) {
         draw(0, SAG.rest); pose(0);
         const left = Math.ceil(one * reps + rest - inSet);
-        if (mode !== 'rest') setMode('rest');
+        if (mode !== 'rest') { if (c.key[0] === 'z') return; say('Rest'); next.current = { at: c.t + secs('Rest') + GAP, text: 'Set done. Breathe easy.' }; setMode('rest'); }
+        else if (left === 2 && c.key !== `z${set}2`) say('Get ready');
         show(`z${set}${left}`, { phase: 0, rep: reps, set, left });
         return;
       }
-      if (mode === 'rest') { setMode('run'); beep(660); return; }
+      if (mode === 'rest') { setMode('run'); return; }
       const rep = Math.floor(inSet / one) + 1, x = at(inSet - (rep - 1) * one, still);
       draw(x.f, x.S); pose(inSet - (rep - 1) * one);
       const before = c.key.split('.');
       const key = `${set}.${rep}.${x.i}.${x.left}`;
-      if (c.key !== key && (before[2] !== String(x.i) || before[1] !== String(rep))) beep(phases[x.i].to === 'up' ? 660 : 440);
+      if (c.key !== key && (before[2] !== String(x.i) || before[1] !== String(rep))) {
+        const p = phases[x.i], hint = hints[x.i];
+        say(p.word, p.s);
+        next.current = set === 1 && rep === 1 && hint && VOICE[hint] && fits(p, hint) ? { at: c.t + secs(p.word) + GAP, text: hint } : null;
+      }
       show(key, { phase: x.i, rep, set, left: x.left });
     };
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, [mode, paused, at, draw, pose, beep, one, phases, reps, rest, sets, total]);
+  }, [mode, paused, at, draw, pose, say, one, phases, hints, reps, rest, sets, total]);
 
   // keep the screen on while a set runs (where the browser allows it)
   const busy = (mode === 'ready' || mode === 'run' || mode === 'rest') && !paused;
@@ -164,11 +216,31 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
     return () => { off = true; lock?.release().catch(() => {}); };
   }, [busy]);
 
-  const start = () => { clock.current = { t: 0, last: 0, key: '' }; setPaused(false); setMode('ready'); setView({ phase: 0, rep: 1, set: 1, left: READY }); };
-  const stop = () => { clock.current = { t: 0, last: 0, key: '' }; setPaused(false); setMode('idle'); };
-  const p = phases[view.phase];
+  const start = () => {
+    const first = soundOn.current && !heard.current;
+    intro.current = first ? introOf(phases, hints) : { lines: [{ at: 0, text: 'Get ready', phase: -1 }], s: READY };
+    if (soundOn.current) { load(); heard.current = true; }
+    clock.current = { t: 0, last: 0, key: '' }; next.current = null; setPaused(false); setMode('ready');
+    setView({ phase: -1, rep: 1, set: 1, left: Math.ceil(intro.current.s) });
+    say(intro.current.lines[0].text);
+  };
+  const stop = () => { hush(); clock.current = { t: 0, last: 0, key: '' }; setPaused(false); setMode('idle'); setView({ phase: 0, rep: 1, set: 1, left: phases[0].s }); };
+  const pause = () => {
+    const a = player.current;
+    if (paused) { if (a && !a.ended && soundOn.current) a.play().catch(() => {}); } else a?.pause();
+    setPaused(!paused);
+  };
+  const toggle = () => {
+    const on = !sound;
+    setSound(on); soundOn.current = on;
+    try { if (on) localStorage.removeItem(MUTED); else localStorage.setItem(MUTED, '1'); } catch { /* private mode */ }
+    if (!on) { hush(); return; }
+    load();
+    if (mode === 'run' && !paused) say(phases[Math.max(0, view.phase)].word);   // she hears it is on
+  };
+  const p = phases[Math.max(0, view.phase)];
   const word = mode === 'ready' ? 'Get ready' : mode === 'rest' ? 'Rest' : mode === 'done' ? 'Done' : p.word;
-  const hint = mode === 'ready' ? 'Get into position.' : mode === 'rest' ? `Set ${view.set} done. Breathe easy.` : mode === 'done' ? `${reps * sets} ${unit}s, nice work.` : hints[view.phase];
+  const hint = mode === 'ready' ? hints[view.phase] ?? 'Get into position.' : mode === 'rest' ? `Set ${view.set} done. Breathe easy.` : mode === 'done' ? `${reps * sets} ${unit}s, nice work.` : hints[Math.max(0, view.phase)];
   const mins = total < 90 ? `${total} seconds` : `about ${Math.round(total / 60)} minutes`;
   const live = mode !== 'idle' && mode !== 'done';
   const pf0 = art?.pfs?.[0] ?? art?.pf;
@@ -219,13 +291,15 @@ export function GuidedMove({ slug, phases, guide, children }: { slug: string; ph
       <div className={s.go}>
         {live ? (
           <>
-            <button type="button" className="btn" onClick={() => setPaused((x) => !x)}>{paused ? 'Resume' : 'Pause'}</button>
+            <button type="button" className="btn" onClick={pause}>{paused ? 'Resume' : 'Pause'}</button>
             <button type="button" className={s.stop} onClick={stop}>Stop</button>
           </>
         ) : (
           <button type="button" className="btn" onClick={start}>{mode === 'done' ? 'Do it again' : 'Start'}</button>
         )}
-        <label className={s.sound}><input type="checkbox" checked={sound} onChange={(e) => { setSound(e.target.checked); soundOn.current = e.target.checked; }} /> Sound</label>
+        <button type="button" className={s.sound} onClick={toggle} aria-pressed={sound} aria-label="Voice">
+          <i><Icon name={sound ? 'sound' : 'mute'} /></i><span aria-hidden="true">{sound ? 'Voice on' : 'Voice off'}</span>
+        </button>
       </div>
     </div>
   );
