@@ -26,6 +26,7 @@ export function Footer() {
             <PreferredSource tone="dark" />
             <div className="ft__social">
               <a href={dana.socials[0].url} rel="me noopener" target="_blank" aria-label="Dr. Hapee Bladder on Instagram"><Icon name="instagram" /></a>
+              <a href="https://www.reddit.com/r/healthclass/" rel="noopener" target="_blank" aria-label="Ask us on Reddit"><Icon name="reddit" /></a>
               <a href={`mailto:${site.email}`} aria-label="Email us"><Icon name="mail" /></a>
             </div>
           </div>
