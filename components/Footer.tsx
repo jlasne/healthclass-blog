@@ -51,6 +51,7 @@ export function Footer() {
               <li><AppLink place="footer" /></li>
               <li><a href="/letters">Get the free letters</a></li>
               <li><a href="/faq">FAQ and help</a></li>
+              <li><a href="https://www.reddit.com/r/healthclass/" target="_blank" rel="noopener">Ask us on Reddit</a></li>
             </ul>
           </div>
           <div>
