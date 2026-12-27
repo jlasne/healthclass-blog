@@ -13,10 +13,12 @@
 // a page under a main page: no page view there. cta_click with cta 'get_app' is "Get the app" in the top bar or the
 // footer on a computer (it goes to the QR code); on a phone the same link opens her store and sends store_click.
 // qr_scan comes from proxy.ts: a scan of the QR code of the home page.
+// $exception (founder, 2026-12-27): the site's own code broke, on any page (components/site-errors.ts).
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import type { PostHog } from 'posthog-js';
 import { lettersCta } from '@/lib/site';
+import { scrubErrors, watchErrors } from '@/components/site-errors';
 
 const KEY = 'phc_wdCrnPX4bPB5W4UL6Mb9Swc9f8ju4FAexMo6N5sarv5U';
 const HOST = 'https://eu.i.posthog.com';
@@ -48,12 +50,16 @@ function load() {
       mask_all_text: true,
       mask_all_element_attributes: true,
       advanced_disable_flags: true,
+      capture_exceptions: false,   // our own listener does it, with its filters
+      before_send: scrubErrors,
     });
     ph = posthog;
     return posthog;
   });
   return loading;
 }
+
+if (typeof window !== 'undefined' && process.env.HC_LIVE) watchErrors(load);
 
 // the page leaves for the store at once, before posthog-js could load: this one event goes out as a plain beacon.
 // Anonymous like the rest: the random id of this visit (memory only, gone when she leaves), or a new one, no profile.
