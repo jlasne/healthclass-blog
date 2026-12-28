@@ -1,15 +1,15 @@
 import { run } from '@/lib/newsletter-status';
 
-// The subscriber statuses of both newsletters (lib/newsletter-status.ts), every hour from the Worker's cron (worker.ts).
+// The subscriber statuses of the 3 newsletters (lib/newsletter-status.ts), every hour from the Worker's cron (worker.ts).
 // Lists in ON are changed; the others are only reported. Preview without changing anything: ?dry=1.
 // Env: MAILCHEAP_API_KEY (Full access, the same key as /api/cron/newsletter), CRON_SECRET,
 // TAGS_BUDGET (optional: MailCheap calls per run, 45 by default, under Cloudflare's 50 per request on the free plan).
 export const dynamic = 'force-dynamic';
 
-const LISTS = ['letters', 'hybridman']; // Class Notes, Hybridman
+const LISTS = ['letters', 'hybridman', 'livio']; // Class Notes, Hybridman, Livio Hans
 // Switched on by the founder on 2026-12-14: Hybridman (pilot) then Class Notes, once each list was placed
 // with scripts/newsletter-status-migrate.mjs.
-const ON: string[] = ['hybridman', 'letters'];
+const ON: string[] = ['hybridman', 'letters', 'livio']; // livio: 2026-12-28
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
