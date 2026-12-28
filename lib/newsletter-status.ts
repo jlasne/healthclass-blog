@@ -1,5 +1,6 @@
 // One status per subscriber, the same rules on both newsletters of the MailCheap account (Class Notes and Hybridman),
 // designed with the founder on 2026-12-14. Exactly 1 of 4 tags: new, newsletter, second chance, email list.
+// 1 label can sit next to the status (founder, 2026-12-28): "replier", she wrote back to a letter. It changes no rule.
 //
 //   signup (any form)              -> new             (MailCheap's own welcome email goes out at once)
 //   new + sign of life             -> newsletter      (gets every issue: issues go to the "Newsletter readers" segment)
@@ -20,7 +21,9 @@
 export const STATUS = ['new', 'newsletter', 'second chance', 'email list'] as const;
 export type Status = (typeof STATUS)[number];
 // tags of the earlier Class Notes set-up (taken off like any tag that is not a status)
-export const OLD_TAGS = ['clicker', 'replier', 'inactive', 'yahoo-family', 'yahoo-hold', 'app', 'app-onboarding'];
+export const OLD_TAGS = ['clicker', 'inactive', 'yahoo-family', 'yahoo-hold', 'app', 'app-onboarding'];
+// labels kept next to the status, added by hand
+export const KEEP_TAGS = ['replier'];
 export const AUTOMATION_1 = 'Last chance (status)';
 export const AUTOMATION_2 = 'Last chance, 2nd time (status)';
 export const READERS_SEGMENT = 'Newsletter readers';
@@ -47,7 +50,7 @@ export function decide(c: Contact, now: number, issue4: number): Change | null {
   const since = t(c.fields?.stage_since as string) || t(c.subscribedAt);
   const life = Math.max(t(c.lastOpenAt), t(c.lastClickAt));
   const base = { id: c.id, email: c.email, from };
-  const extra = c.tags.some((x) => x !== from); // exactly 1 tag: any other tag comes off (the signup page is the source)
+  const extra = c.tags.some((x) => x !== from && !KEEP_TAGS.includes(x)); // 1 status, plus the labels we keep: any other tag comes off
 
   if (!from) return { ...base, to: 'new', why: 'no status yet' };
   if (from !== 'new' && t(c.subscribedAt) > since + 60_000) return { ...base, to: 'new', why: 'signed up again' };
@@ -135,7 +138,7 @@ export async function run(key: string, newsletter: string, opts: { apply: boolea
       try {
         // 1 contact at a time: this update starts the tag automation (checked 2026-12-14); bulk tagging would not
         calls++;
-        await mc(key, `/contacts/${c.id}/details`, { method: 'PATCH', body: JSON.stringify({ tags: [ch.to], fields }) });
+        await mc(key, `/contacts/${c.id}/details`, { method: 'PATCH', body: JSON.stringify({ tags: [ch.to, ...c.tags.filter((x) => KEEP_TAGS.includes(x))], fields }) });
         if (ch.round === 2) { calls++; await mc(key, `/automations/${a2!.id}/people`, { method: 'POST', body: JSON.stringify({ contact: c.id }) }); }
         done.push(ch);
       } catch (e) {
