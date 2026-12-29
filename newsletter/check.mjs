@@ -30,7 +30,8 @@ const AVOID = [
   // fake contrast
   'not just', 'more than just', 'the real question is', 'the best part?', 'the result?',
 ];
-const AVOID_RE = new RegExp(`(?<![\\w'-])(${AVOID.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w'-])`, 'gi');
+// "how often" asks for a number, so it stays allowed (a letter on the dose, Jeremy, December 29, 2026)
+const AVOID_RE = new RegExp(`(?<![\\w'-])(?<!\\bhow (?=often\\b))(${AVOID.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w'-])`, 'gi');
 const APP_RE = /\b(the app|our app|app opens|launch-day|iphone|android|app store|google play)\b|#get\b/i;
 
 function emailPart(raw) {

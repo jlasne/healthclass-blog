@@ -15,5 +15,6 @@
   a baby ask if it is normal. Say why it happens, with a source for each number, and give 1 move to try today. Quote
   no Reddit post and no person.
 
-- **Done 2026-12-29:** "No kids, and I still pee when I sneeze" is issue 12, for December 30, 2026, from
-  kegel-exercises/the-knack. It replaces the unsent "Start Class Notes with these 3 letters" file.
+- **Done 2026-12-29:** issue 12, for December 30, 2026, answers "how often and how hard should I do pelvic floor
+  exercises" (Jeremy, December 29), from tools/kegel-plan-by-age.
+- **Ready, not sent:** "No kids, and I still pee when I sneeze" is written as issue 13, from kegel-exercises/the-knack.

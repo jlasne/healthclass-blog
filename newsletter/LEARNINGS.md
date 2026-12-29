@@ -12,7 +12,7 @@ The 4: Dec 23, 20, 16 and 13. The Dec 27 issue is left out: its numbers are not 
 - **Stop:** a subject that names a tool. "Find your leak type in 3 questions" got the lowest open rate of the 4 (50.7%), and 53 of 1,023 clicked the quiz (5.2%). Open with a moment she lives instead.
 - **Caution:** the quiz went to the full list (1,023). The 3 others went to the "Newsletter readers" segment (771 to 791).
 - **Spam complaints:** 0 on Dec 23 (776 delivered). 0 so far on Dec 27 (782 delivered).
-- **What the Dec 30 issue does:** topic asked for by Jeremy on December 26, 1 move, 1 link to the page that teaches it, no app line.
+- **What the Dec 30 issue does:** topic asked for by Jeremy on December 29 (how often, how hard), 1 link to the 12-week plan at the top and at the end, no app line.
 - No "## Week of" sections exist yet.
 
 ### 2026-12-26 (for the issue of 2026-12-27)
