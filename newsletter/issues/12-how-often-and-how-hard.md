@@ -5,20 +5,19 @@ slug: "how-often-and-how-hard"
 topic: "Your dose"
 cat: "calendar"
 tone: "sky"
+app: true
 ---
 Hi {{first_name|there}},
 
 How often should you train your pelvic floor, and how hard should you squeeze?
 
-Your starting hold depends on you, so answer 2 questions first: [get my free 12-week plan](https://www.healthclass.app/resources/tools/kegel-plan-by-age)
+Here is the dose I give. If you want it guided day by day, [get the Health Class app](https://healthclass.app/nl).
 
 **How often: 8 squeezes, 3 times a day**
 
-That is the minimum in the NICE guideline, for at least 3 months [1]. It makes 24 squeezes a day.
+That is the minimum in the NICE guideline, for at least 3 months [1]. It makes 24 a day, and in 1 analysis the gains stopped growing past that number [2].
 
-So save your energy if you heard 100 a day. When researchers pooled the trials, the gains stopped growing past about 24 [2].
-
-After 3 months you can ease off to 3 days a week, the lowest dose published to keep what you gained [3].
+Past month 3, train 3 days a week [3].
 
 **How hard: it changes as you learn**
 
@@ -26,25 +25,27 @@ After 3 months you can ease off to 3 days a week, the lowest dose published to k
 - **Once it feels easy, hold longer.** Go to 5 seconds and then to 10.
 - **Then add quick ones.** Squeeze as hard as you can for 1 second and rest for 1. Do 10 after your slow holds.
 
-Your last squeeze should feel as clean as your first. If it fades, stop there.
-
 **Try it today: your first 8**
 
 1. Lie on your back with your knees bent.
 2. Breathe out and lift for 3 seconds, as if you hold in gas.
 3. Let go fully for 3 seconds. Repeat 8 times.
 
-It takes under 1 minute.
+**See a doctor or a pelvic floor physical therapist first if** you have pain with sex or trouble starting to pee. Your muscles may be too tight, and more squeezing can add to the problem.
 
-**A question I hear in clinic**
+**Thank you for your feedback**
 
-"Does the dose change with age?"
+To everyone who tried the app and wrote to us: my team reads every message, and your words are already changing it.
 
-The dose stays the same at 30 and at 70. What changes is where you start. Begin lying down, then move to sitting and standing as your hold gets stronger.
+You told us the sessions go too fast. So the next update gives you 30% more time to read and to do each exercise. You also showed us a screen that went blank on iPhone, and that fix comes in the same update.
 
-**See a doctor or a pelvic floor physical therapist first if** you have pain with sex or trouble starting to pee. Go too if pain gets worse after Kegels. Your muscles may be too tight, and more squeezing can add to the problem.
+Keep writing to us in the "Ask us" chat.
 
-Start with 2 questions: [get my free 12-week plan](https://www.healthclass.app/resources/tools/kegel-plan-by-age)
+**Let the app count for you**
+
+It guides each squeeze and each let-go, and your holds grow week by week. Week 1 is open to everyone.
+
+Do your first 8 with me today: [get the Health Class app](https://healthclass.app/nl)
 
 Dr. Kivlin
 
