@@ -34,19 +34,17 @@ Ask 2 things: when can I start, and which exercises fit my operation? Then follo
 
 If it hurts, stop and call your doctor.
 
-**Thank you for your feedback**
+**The hard part is to keep going**
 
-To everyone who tried the app and wrote to us: my team reads every message, and your words are changing it.
+8 squeezes are easy today. The results come from doing them again tomorrow, for 3 months.
 
-You told us the sessions go too fast. So the next update gives you 30% more time to read and do each exercise. You also showed us a screen that went blank on iPhone, and that fix comes in the same update.
+So we built the app around that. You get 1 short guided session a day and a reminder at the time you choose. If you miss a day, it waits for you. Week 1 is open to everyone.
 
-Keep writing to us in the "Ask us" chat.
+Start your first day: [get the Health Class app](https://healthclass.app/nl)
 
-**Let the app count for you**
+**And thank you for your feedback**
 
-It guides each squeeze and each let-go, and your holds grow week by week. Week 1 is open to everyone.
-
-Do your first 8 with me today: [get the Health Class app](https://healthclass.app/nl)
+We heard you, and you helped us tweak the app. The next update gives you 30% more time to read and do each exercise, and it fixes the blank screen on iPhone. Keep telling us what to improve!
 
 Dr. Kivlin
 
