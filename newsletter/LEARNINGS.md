@@ -4,6 +4,17 @@ Written by the write task (Tuesday and Saturday). Rates are on delivered emails,
 
 ## Lessons
 
+### 2026-12-29 (for the issue of 2026-12-30)
+
+The 4: Dec 23, 20, 16 and 13. The Dec 27 issue is left out: its numbers are not complete. Best: "It's live. And you're first." (rank sum 3: 72.4% opens, 15.3% clicks). Worst: "Find your leak type in 3 questions" (rank sum 8: 50.7% opens, 6.94% clicks).
+
+- **Keep:** 1 ask target, the same link at the top and at the end. "It's live. And you're first." got 121 clickers of 791 on its only link. The fiber issue did the same and got 101 of 776 on its main link (13.0%), the best of the letters with no app news.
+- **Stop:** a subject that names a tool. "Find your leak type in 3 questions" got the lowest open rate of the 4 (50.7%), and 53 of 1,023 clicked the quiz (5.2%). Open with a moment she lives instead.
+- **Caution:** the quiz went to the full list (1,023). The 3 others went to the "Newsletter readers" segment (771 to 791).
+- **Spam complaints:** 0 on Dec 23 (776 delivered). 0 so far on Dec 27 (782 delivered).
+- **What the Dec 30 issue does:** topic asked for by Jeremy on December 26, 1 move, 1 link to the page that teaches it, no app line.
+- No "## Week of" sections exist yet.
+
 ### 2026-12-26 (for the issue of 2026-12-27)
 
 The 4: Dec 20, 16, 13 and 10. The Dec 23 issue is left out: its numbers are not complete. Best: "It's live. And you're first." (rank sum 3, tied with "Kegels don't work unless you do them daily", wins on click rate: 14.92% against 7.39%). Worst: "56 versus 6" (rank sum 7, tied with the leak type quiz, loses on click rate: 5.57% against 6.94%).
@@ -45,3 +56,4 @@ Ranked on open rate and click rate together (rank on each, ranks added). Best: "
 | 2026-12-13 | Find your leak type in 3 questions | leak-type-quiz | 1,023 | 49.9% | 6.74% | 10 | 2 (0.20%) | leak type quiz (52) |
 | 2026-12-16 | It's live. And you're first. | health-class-app-launch | 791 | 71.8% | 14.66% | 8 | 1 (0.13%) | app download link (116) |
 | 2026-12-20 | Kegels don't work unless you do them daily | do-you-do-your-kegels | 771 | 80.7% | 7.39% | 2 | 1 (0.13%) | app download link (35) |
+| 2026-12-23 | Fiber is key. Here's what I give every patient | fiber-what-i-give-every-patient | 776 | 67.5% | 13.66% | 1 | 0 (0%) | fiber guide (101) |

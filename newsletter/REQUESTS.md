@@ -14,3 +14,6 @@
 - **1 of the next letters (Jeremy, December 26, 2026):** "No kids, and I still pee when I sneeze". Many women who never had
   a baby ask if it is normal. Say why it happens, with a source for each number, and give 1 move to try today. Quote
   no Reddit post and no person.
+
+- **Done 2026-12-29:** "No kids, and I still pee when I sneeze" is issue 12, for December 30, 2026, from
+  kegel-exercises/the-knack. It replaces the unsent "Start Class Notes with these 3 letters" file.
