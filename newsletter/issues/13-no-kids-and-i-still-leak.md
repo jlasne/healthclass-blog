@@ -10,9 +10,7 @@ Hi {{first_name|there}},
 
 You never had a baby, so why do you pee when you sneeze? You are not the odd one.
 
-There is a move for that exact second: [practice the Knack with me](https://www.healthclass.app/resources/kegel-exercises/the-knack)
-
-We talk about leaks as a mom thing. The numbers tell a wider story.
+We talk about leaks as a mom thing, but the numbers tell a wider story.
 
 In a US survey of 1,961 women, 6.5% of those with no births had moderate to severe leaks [1]. That is about 1 in 15.
 

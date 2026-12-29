@@ -10,8 +10,6 @@ Hi {{first_name|there}},
 
 Did you learn to find your Kegel by stopping your pee midstream? You have read it in magazines. As a urologist, I would like to retire it.
 
-Here is why, with the sketch: [read the full letter](https://www.healthclass.app/letters/stop-peeing-midstream-myth)
-
 Peeing is teamwork. Your bladder squeezes while your pelvic floor relaxes to open the exit. Stop midstream, and you slam the exit shut while your bladder still squeezes.
 
 Why I would skip it:

@@ -10,8 +10,6 @@ Hi {{first_name|there}},
 
 Plan on 12 weeks for your Kegels to work, and feel changes along the way.
 
-See the sketch: [read the full letter](https://www.healthclass.app/letters/how-long-do-kegels-take-to-work)
-
 The trials that show pelvic floor training works ran 3 to 6 months [1]. So NICE asks for at least 3 months of training as the first treatment for stress or mixed leaks [2].
 
 **The daily dose**

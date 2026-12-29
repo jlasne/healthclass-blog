@@ -12,9 +12,7 @@ Do you like a sheet of paper more than a screen? This one is for you.
 
 The National Association For Continence (NAFC) is a US non-profit for bladder and bowel health. It offers free pelvic floor exercise sheets you can download and print.
 
-Get them here: [download the NAFC exercise sheets](https://nafc.org/downloadable-pelvic-floor-exercises/)
-
-A sheet works best with a plan around it. Here is what I would tape next to it, from Class Notes so far:
+A sheet needs a plan around it. Tape this next to yours:
 
 - **Lift on the out-breath.** Let go on the in-breath. A held breath pushes down.
 - **Let go for twice as long as you lift,** while you learn. The let-go is half the exercise.

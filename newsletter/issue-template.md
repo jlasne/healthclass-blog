@@ -7,8 +7,6 @@ Hi {{first_name|there}},
 
 [The first line: about her, with a number, a result or a tension. "If you keep 1 number from my letters, make it 56%."]
 
-[The ask, near the top, 1 line: "The full letter has the sketch: [read 56 versus 6](link)". The same link comes back at the end.]
-
 [The idea: 3 to 6 short paragraphs. 25 words or fewer a sentence, 1 comma at most. A number instead of an adjective.
 Each number gets a source mark: [1]. Waves: short, medium, long, never 3 of the same length in a row.]
 
@@ -22,7 +20,7 @@ Each number gets a source mark: [1]. Waves: short, medium, long, never 3 of the 
 [Only when the topic calls for it:]
 **See a doctor if** [the 2 to 4 signs].
 
-[The ask again, same link: "[Read the full letter, with the sketch](link)". 1 action per issue. No app line until the app is out.]
+[The ask, once, at the end only: "[Read the full letter, with the sketch](link)". 1 action per issue. No app line until the app is out.]
 
 Dr. Kivlin
 

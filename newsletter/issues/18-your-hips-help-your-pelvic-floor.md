@@ -10,8 +10,6 @@ Hi {{first_name|there}},
 
 1 muscle in your hip connects to your pelvic floor. It is the one that turns your thigh out when you open your knee.
 
-So here is a hip move to add to your Kegels: [do the clamshell with the voice guide](https://www.healthclass.app/resources/kegel-exercises/clamshell)
-
 Press Start and close your eyes. The voice tells you when to breathe, open and lower.
 
 Why would a urologist talk about hips?

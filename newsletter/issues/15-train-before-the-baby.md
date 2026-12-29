@@ -10,8 +10,6 @@ Hi {{first_name|there}},
 
 Are you pregnant, or planning to be? This one is for you.
 
-The full letter has the sketch: [read Train before the baby](https://www.healthclass.app/letters/pelvic-floor-exercises-pregnancy)
-
 Pregnancy puts 9 months of growing load on your pelvic floor. Then birth stretches it. You can train for that, the way you would train for a long hike.
 
 A Cochrane review pooled 11 trials and 3,307 pregnant women [1]. Women who did pelvic floor training during pregnancy were 22% less likely to report leaks in late pregnancy. The authors rate the evidence as moderate quality.

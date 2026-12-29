@@ -8,11 +8,12 @@ Written by the write task (Tuesday and Saturday). Rates are on delivered emails,
 
 The 4: Dec 23, 20, 16 and 13. The Dec 27 issue is left out: its numbers are not complete. Best: "It's live. And you're first." (rank sum 3: 72.4% opens, 15.3% clicks). Worst: "Find your leak type in 3 questions" (rank sum 8: 50.7% opens, 6.94% clicks).
 
-- **Keep:** 1 ask target, the same link at the top and at the end. "It's live. And you're first." got 121 clickers of 791 on its only link. The fiber issue did the same and got 101 of 776 on its main link (13.0%), the best of the letters with no app news.
+- **Rule from Jeremy (December 29):** the ask shows once, at the end only. It wins over any Keep below that asks near the top. Compare the click rate with the letters that asked twice.
+- **Keep:** 1 ask target. "It's live. And you're first." got 121 clickers of 791 on its only link. The fiber issue did the same and got 101 of 776 on its main link (13.0%), the best of the letters with no app news.
 - **Stop:** a subject that names a tool. "Find your leak type in 3 questions" got the lowest open rate of the 4 (50.7%), and 53 of 1,023 clicked the quiz (5.2%). Open with a moment she lives instead.
 - **Caution:** the quiz went to the full list (1,023). The 3 others went to the "Newsletter readers" segment (771 to 791).
 - **Spam complaints:** 0 on Dec 23 (776 delivered). 0 so far on Dec 27 (782 delivered).
-- **What the Dec 30 issue does:** topic asked for by Jeremy on December 29 (how often, how hard), value first, then a thank you for the app feedback. 1 link to the app at the top and at the end, as Jeremy asked. The last app pitch (Dec 20) had 1 complaint of 771, so watch this one.
+- **What the Dec 30 issue does:** topic asked for by Jeremy on December 29 (how often, how hard), value first, then a thank you for the app feedback. 1 link to the app, at the end only. The last app pitch (Dec 20) had 1 complaint of 771, so watch this one.
 - No "## Week of" sections exist yet.
 
 ### 2026-12-26 (for the issue of 2026-12-27)

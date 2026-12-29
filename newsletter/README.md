@@ -41,7 +41,7 @@ Use `issue-template.md` and the rules in `issues/README.md`, then run `node news
 | A source for every number | A numbered source list at the end, links to the studies |
 | Honest size of the evidence | "1 small study", "11 trials, 3,307 women" |
 | A safety line | "See a doctor if..." when the topic calls for it |
-| One clear ask | 1 action, asked near the top and at the end: read the full letter, use the tool, or reply with 1 word. No app line until the app is out |
+| One clear ask | 1 action, asked once, at the end: read the full letter, use the tool, or reply with 1 word. No app line until the app is out |
 | A reader question | Answered by Dr. Kivlin, published without a name, with permission |
 | Easy exit | 1-click unsubscribe, the postal address (required by CAN-SPAM) |
 | Same days, same time | Wednesday and Sunday, 12:00 PM Eastern |

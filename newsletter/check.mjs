@@ -89,19 +89,23 @@ function check(file, raw, { issue = true } = {}) {
   const replyIssue = issue && data.ask === 'reply';
   if (replyIssue && links > 2) fails.push(`${links} links in a reply issue (want 1 read, plus the sources link)`);
   if (issue && !replyIssue && (links < 2 || links > 5)) fails.push(`${links} links (want 2 to 5, the sources link included)`);
-  // 1 action: 1 link target, asked near the top and again at the end (a choice of letters for 1 question counts as 1)
+  // 1 action: 1 link target, asked once at the end from issue 12 on (a choice of letters for 1 question counts as 1)
   const targets = [...new Set(urls)];
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   // a choice: every target sits in 1 list (issue 12: "the 3 letters I would read first")
   const choice = targets.length > 1 && paras.some((p) => targets.every((t) => p.includes(t)));
   if (replyIssue) {
     const at = paras.map((p, i) => (/\breply\b/i.test(p) ? i : -1)).filter((i) => i >= 0);
-    if (at.length < 2 || at[0] > 3 || at.at(-1) < paras.length - 4) fails.push(`the reply ask shows ${at.length} time(s) (want near the top and at the end)`);
+    // from issue 12 on, the reply ask is at the end only (Jeremy, December 29, 2026)
+    if (Number(file.slice(0, 2)) >= 12 ? !at.length || at[0] < paras.length - 4 : at.length < 2 || at[0] > 3 || at.at(-1) < paras.length - 4) fails.push(`the reply ask shows ${at.length} time(s) (want near the top and at the end)`);
     if (targets.length && paras.findIndex((p) => p.includes(targets[0])) < paras.length - (data.app === 'true' ? 7 : 3)) fails.push('the link is not near the end');
   } else if (issue && targets.length) {
     if (targets.length > 1 && !choice) fails.push(`${targets.length} link targets (want 1): ${targets.join(' ')}`);
     const at = paras.map((p, i) => (p.includes(targets[0]) ? i : -1)).filter((i) => i >= 0);
-    if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
+    // from issue 12 on, the ask shows once, at the end (Jeremy, December 29, 2026)
+    if (Number(file.slice(0, 2)) >= 12) {
+      if (at.length !== 1 || at[0] < paras.length - 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want once, at the end)`);
+    } else if (at.length < 2 || at[0] > 3) fails.push(`the ask shows ${at.length} time(s), first in paragraph ${at[0] + 1} (want near the top and at the end)`);
     else if (at.at(-1) < paras.length - 3) fails.push('the last ask is not at the end');
   }
   // welcome: the 1 action is a reply, asked near the top (and again at the end when the email runs past 60 words).

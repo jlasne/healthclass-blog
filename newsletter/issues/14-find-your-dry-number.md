@@ -10,8 +10,6 @@ Hi {{first_name|there}},
 
 Your kids beg you to jump on the trampoline with them. 1 minute in, you feel a leak.
 
-Count your dry bounces with me: [find your dry number, step by step](https://www.healthclass.app/resources/made-for-you/trampoline-moms)
-
 Here is why it happens. Each landing sends a jolt of pressure down onto your bladder. On a trampoline the next jolt comes before your pelvic floor gets a rest. When it tires, a few drops get out.
 
 A 2026 review pooled 19 studies of women performers and artistic athletes. Trampoline athletes leaked most: 87% reported urine leaks [1].
