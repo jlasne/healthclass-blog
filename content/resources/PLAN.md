@@ -416,6 +416,22 @@ woman from an earlier line of this list: copy her if she exists by then, else th
   "Dr. Kivlin, board-certified urologist. Instagram reels on <topic> (@dr_hapee_bladder), <months>". Use her
   bladder, pelvic floor, core, breathing and gut tips. Never use her treatment tips (medicines, estrogen, injections,
   surgery, pessaries): no medical advice anywhere on the site, the founders' rule.
+- **1 sentence to keep, in her words (founder, December 31, 2026).** When Dr. Kivlin said something of her own on the exact
+  topic of a page, show it with `<Kivlin reel="<reel id>" date="Month D, 2026">` and 1 short line before it that sets the scene.
+  Her exact words, 1 or 2 sentences, never joined or fixed. 1 quote a page, each quote on 1 page only, and none when nothing fits:
+  a page without it is fine. A fact in the quote needs its source next to it. Her confirmed positions win over a reel. Chosen for
+  the lines to come:
+  - 195 · `DcEA3RGxL-d`, August 15, 2026 · "Why do we women care about a six step routine for our skin here, but never even give a
+    thought to our skin routine down below?" (before it, say that "here" is the face)
+  - 196 · `DapzRYbRN9V`, July 11, 2026 · "Are Kegels a powerful tool when done correctly? Yes. In isolation, are they enough? No."
+  - 197 · `DYZr8ITxlIG`, May 16, 2026 · "I hate the word contaminated because it makes women feel dirty. It doesn't mean you're
+    dirty." (for the part on a contaminated sample)
+  - 193 · `DX1cQP8xMDl`, May 2, 2026 · "It can feel really scary, it can be very distressing and very uncomfortable. but it is not a
+    life-threatening issue." (with the signs that need a doctor next to it)
+  - 101 · `DbioKVhRFNR`, August 2, 2026 · "You can poop every day and still be constipated" (source: NIDDK)
+  - 100 · `DbioKVhRFNR`, August 2, 2026 · "Your poop should be large, satisfying, predictable and clean."
+  - 050 · `DadE4WvxmJZ`, July 6, 2026 · "...if you keep reinforcing the wrong ones, you're going to train your bladder to respond the
+    way that you're teaching it to respond."
 - **Honest comparisons.** At least 2 points where the other side wins, true and useful (price, a device, a physio, a
   feature). Then where Health Class wins. No attack on a brand. Facts dated (`checked`) and sourced. Never mention our
   store ratings or review count.
