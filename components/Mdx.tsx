@@ -4,6 +4,7 @@
 //   <Try title="...">        a sky box with the cat lifting: an exercise to try today
 //   <Doctor>                 the rose box: see a doctor if...
 //   <Remember>               the plum box: 3 things to remember
+//   <Kivlin reel="..." date="...">   1 sentence to keep, in Dr. Kivlin's exact words, with the link to her reel. A quote, never a review of the page
 //   <Letter />               the newsletter, mid-letter
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
@@ -11,6 +12,7 @@ import { Bars, Dots, Hammock, Rhythm, Steps, Weeks } from './Sketch';
 import { Cat, type Pose } from './Cat';
 import { Icon } from './Icon';
 import { Newsletter } from './Newsletter';
+import { dana } from '@/lib/site';
 
 function Ref({ n }: { n: number }) {
   return <sup><a href={`#src-${n}`} aria-label={`Source ${n}`}>[{n}]</a></sup>;
@@ -40,6 +42,18 @@ function Remember({ children, title = '3 things to remember' }: { children: Reac
     </aside>
   );
 }
+function Kivlin({ reel, date, children }: { reel: string; date: string; children: React.ReactNode }) {
+  const url = `https://www.instagram.com/reel/${reel}/`;
+  return (
+    <figure className="kq">
+      <blockquote cite={url}>{children}</blockquote>
+      <figcaption>
+        <img src={dana.avatar} alt="" width={56} height={56} loading="lazy" />
+        <span><b>{dana.name}, board-certified urologist</b><a href={url} target="_blank" rel="noopener">Watch her video, {date}</a></span>
+      </figcaption>
+    </figure>
+  );
+}
 function Letter({ slug }: { slug?: string }) {
   return (
     <div style={{ margin: '2.4em 0' }}>
@@ -48,7 +62,7 @@ function Letter({ slug }: { slug?: string }) {
   );
 }
 
-const components = { Ref, Bars, Dots, Weeks, Rhythm, Hammock, Steps, Try, Doctor, Remember, Letter };
+const components = { Ref, Bars, Dots, Weeks, Rhythm, Hammock, Steps, Try, Doctor, Remember, Kivlin, Letter };
 
 export async function Mdx({ source, slug }: { source: string; slug: string }) {
   const { default: Content } = await evaluate(source, { ...runtime, baseUrl: import.meta.url });
