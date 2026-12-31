@@ -781,6 +781,39 @@ The groups below keep the lines already written, in their first order. Every unw
 
 Ideas only, never in "The list": the founder picks, then the Friday task places the line.
 
+### 2026-12-31, from Dr. Kivlin's own videos
+
+Not picked yet: the founder's rule for these is "no searches, no page" (December 31, 2026). The Friday task of January 1 adds the words
+below to its one volume batch, then reports in the chat, per idea: total searches a month, intent, difficulty, who holds Google page 1.
+Under 100 searches a month for all the words of an idea together: drop it. The rest waits for the founder's pick: do not place them in
+"The list" before. Google already suggests all these words to US searchers, except where noted.
+
+- **Nervous pee.** Slug idea: `made-for-you/nervous-pee`. She has the urge before a flight, a talk, an exam: why, and what to do in the
+  moment. Words: why do i pee when nervous, nervous pee, anxiety bladder, anxiety and frequent urination, does anxiety make you pee more.
+  Quote: "When people are about to get on stage and give a big talk in front of a huge audience, what do they do? They go back and forth
+  to the bathroom." (`DdJTBLbRmms`, September 11, 2026)
+- **Pushing and hovering.** Slug idea: `made-for-you/hovering-or-pushing-to-pee`. Is it a bad habit, and how to sit. Words: is it bad to push
+  when you pee, pushing to pee, pushing hard to pee female, hovering over toilet, is it bad to hover over toilet, squatting to pee pelvic
+  floor. Quote: "My PSA for today, don't squat on the toilet and don't push to pee." (`DXz5Uk7RhjA`, May 1, 2026)
+- **Bladder lift or sling.** Slug idea: `compare/bladder-lift-vs-sling`. What each word means, and which problem each one is for. No advice on
+  the choice. If it overlaps with `compare/bulking-injections-vs-sling`, make it a part of that page. Words: bladder lift, bladder lift
+  surgery, bladder lift vs sling, bladder sling vs bladder tack, dropped bladder. Quote: "Bladder lift does not mean, "I fixed my bladder
+  leaks."" (`Dd8-JFDR4mU`, October 1, 2026)
+- **Sucking in your stomach.** Slug idea: `made-for-you/stomach-gripping`. Thin proof: articles quoting clinicians, no trial found. Words:
+  stomach gripping, stomach gripping syndrome, hourglass syndrome, hourglass syndrome exercises, sucking in stomach. Quote: "I still felt
+  the need to walk around sucking in my gut all the time" (`DaF6hnpRDk2`, June 27, 2026)
+- **Weighted vest.** Slug idea: `made-for-you/weighted-vest`. Few suggestions on Google: the first to drop. Words: weighted vest pelvic floor,
+  weighted vest bad for pelvic floor, weighted vest prolapse, weighted vest incontinence. Quote: "I would not wear a weighted vest when
+  walking" (`DXX-aW5jIye`, April 21, 2026)
+
+No new page, 2 lines already planned gain from her videos:
+
+- **051, waking up to pee.** Add a part on sleep apnea (source: Umlauf 2003) and the words: sleep apnea and peeing at night, why do i wake up to
+  pee every night, why do i wake up to pee every 2 hours. Quote: "Waking up at night to pee might actually be a breathing issue."
+  (`DalDel_RLXu`, July 9, 2026)
+- **197, UTI symptoms, negative test.** Add the words: burning when peeing no uti, contaminated urine sample, blood in urine no infection female
+  (blood: her doctor, at the top of the page).
+
 ### 2026-12-31
 
 The founder picked all 3 on December 31, 2026. The Friday task of January 1 adds them to the volume batch, then places them in
