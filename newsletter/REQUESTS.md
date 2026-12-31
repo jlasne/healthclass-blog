@@ -18,3 +18,7 @@
 - **Done 2026-12-29:** issue 12, for December 30, 2026, answers "how often and how hard should I do pelvic floor
   exercises" (Jeremy, December 29). It leads to the app and thanks the women who gave feedback.
 - **Ready, not sent:** "No kids, and I still pee when I sneeze" is written as issue 13, from kegel-exercises/the-knack.
+- **1 of the next letters (Jeremy, December 31, 2026):** wetting the bed in menopause, and hiding it. Subject idea: "I said it
+  was water". Say it is a medical topic to bring to a doctor, why it can happen, with a source for each number, and 1
+  thing to try tonight. Quote no Reddit post and no person, and never tell it as a real patient's story. Sunday's letter
+  stays "No kids, and I still pee when I sneeze".
