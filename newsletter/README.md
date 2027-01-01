@@ -7,7 +7,7 @@ is being set up.
 
 ## Set up MailCheap (once)
 
-1. Create the newsletter "Class Notes", sender **Dr. Hapee Bladder · Class Notes**, from `DrDana@healthclass.app`; replies go to info@healthclass.app.
+1. Create the newsletter "Class Notes", sender **Dr. Hapee Bladder · Class Notes**, from `DrDana@healthclass.app`; replies go to info@healthclass.app. Each reader who writes back gets the status "newsletter" and the label "replier", every time, with no need to ask (Jeremy, January 1, 2027).
    Naming: the sender is Dr. Hapee Bladder; the letters name her Dr. Kivlin and sign "Dr. Kivlin". Never Dr. Dana.
    Authenticate the domain (SPF, DKIM, DMARC) in MailCheap's deliverability settings.
 2. Turn on confirmed opt-in if you want it (MailCheap sends the confirmation email itself).
