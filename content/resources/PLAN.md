@@ -830,7 +830,12 @@ The founder picked all 3 on December 31, 2026. The Friday task of January 1 adds
 - **"Therapy was not enough: bulking injection or sling?"** Slug idea: `compare/bulking-injections-vs-sling`. What each one is, what
   studies found, what recovery looks like, and questions for the surgeon. The choice belongs to her and her doctor.
 
-Test subreddits for the next collection: r/utis, r/CUTI and r/Incontinence came up in the Reddit-wide search. Newsletter idea,
+1 more idea from the full reading (January 1, 2027), not picked yet:
+
+- **"I can't pee after giving birth."** Slug idea: `made-for-you/cannot-pee-after-birth`. At the top: call your doctor, midwife or maternity
+  ward now. Then why it happens and what the ward does. Group B. Volume to check on the next Friday batch.
+
+r/PelvicOrganProlapse, r/CUTI and r/Incontinence came up in the Reddit-wide search and on Google: they wait for a free place (6 max). Newsletter idea,
 picked too: in `newsletter/REQUESTS.md`.
 
 ### 2026-12-26
