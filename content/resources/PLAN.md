@@ -113,7 +113,7 @@ These add to "The rules" below.
   `compare/best-pelvic-floor-app-for-women`, `compare/pelvic-floor-app-prices`, `compare/best-pelvic-floor-app-postpartum`,
   `made-for-you/postpartum`, `compare/elvie-trainer-vs-perifit`, `compare/squeezy-vs-perifit-vs-elvie`,
   `kegel-exercises/the-knack`, `made-for-you/menopause`. Last change: December 24, 2026 (the app is out).
-- **January 2027, first run:** "(2026)" becomes "(2027)" in the `seoTitle`s ("The year" above).
+- **January 2027, first run:** "(2026)" becomes "(2027)" in the `seoTitle`s ("The year" above). Done January 1, 2027: 13 comparisons. New ones carry "(2027)".
 - **First 90-day checks due:** the comparisons' `checked` (oldest November 9, 2026) on February 7, 2027. The oldest
   `updated` (November 14, 2026) on February 12, 2027.
 
@@ -231,7 +231,7 @@ Taken before "The list", one a day, with the same routine. The Kegel pages take 
 
 For every new page, and for an older page each time it is touched:
 - Before writing, check that no page answers the same question already: if one does, improve that page instead.
-- `seoTitle` is the exact question when the search is a question. Comparisons carry the year, "(2026)".
+- `seoTitle` is the exact question when the search is a question. Comparisons carry the year, "(2027)".
 - The `answer` gives the answer in 2 lines. A table when the page compares, or a decision table ("if this, then that").
 - Say what the other side does better (the honesty rule already asks it).
 - 3 to 5 sources, up to 8 on a long page: 1 official recommendation (the NHS or NICE), 1 study (Cochrane or PubMed),
